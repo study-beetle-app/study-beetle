@@ -972,7 +972,21 @@ h2{padding-left:0!important}
 .mini{display:inline-flex;align-items:center;gap:6px;margin-right:auto}
 .mb{display:inline-flex;align-items:center;gap:5px;height:32px;min-width:32px;padding:0 9px!important;border-radius:99px!important;border:1px solid rgba(255,255,255,.2)!important;background:rgba(255,255,255,.08)!important;color:var(--tx)!important;font:700 12px var(--hd)!important;box-shadow:none!important}
 .mb.on{color:#ff5c7a!important;background:rgba(255,92,122,.14)!important;border-color:rgba(255,92,122,.35)!important}
-</style></head><body><div class="w" id="app">Loading…</div><div id="rc"></div>
+
+/* v121: still logo, instant loader on refresh, premium star rating */
+#spl .spp,#spl .spp img{animation:spIn .9s cubic-bezier(.22,.9,.3,1) both!important}
+#boot{position:fixed;inset:0;z-index:500;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:radial-gradient(circle at 50% 30%,#0f6f86,#041018 75%);font-family:"Hind Siliguri",system-ui,sans-serif;color:#e6fbff;transition:opacity .25s}
+#boot img{width:92px;height:92px;border-radius:26px;box-shadow:0 0 40px rgba(39,196,216,.5);animation:bootPulse 1.4s ease-in-out infinite}
+#boot b{font-weight:800;letter-spacing:3px;font-size:15px}
+@keyframes bootPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.stars{display:flex;gap:6px;align-items:center;justify-content:center;padding:6px 0 4px}
+.st{font-size:34px!important;line-height:1;background:none!important;border:0!important;box-shadow:none!important;padding:2px 4px!important;color:rgba(255,255,255,.18)!important;transition:transform .2s cubic-bezier(.22,.8,.25,1),color .2s ease}
+.st:hover{transform:translateY(-2px)}
+.st:active{transform:scale(.82)}
+.st.on{background:linear-gradient(180deg,#fff6c2 0%,#ffd45c 45%,#ff9f1a 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:transparent!important;filter:drop-shadow(0 0 6px rgba(255,200,60,.65)) drop-shadow(0 0 14px rgba(255,160,30,.35));animation:starPop .38s cubic-bezier(.22,.9,.3,1.3)}
+@keyframes starPop{0%{transform:scale(.5) rotate(-12deg)}60%{transform:scale(1.22) rotate(4deg)}100%{transform:scale(1) rotate(0)}}
+@media (prefers-reduced-motion:reduce){#boot img,.st.on{animation:none!important}}
+</style></head><body><div id="boot" aria-hidden="true"><img src="icon-192.png" alt=""><b>STUDY BEETLE</b></div><div class="w" id="app">Loading…</div><div id="rc"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,GoogleAuthProvider,signInWithPopup,createUserWithEmailAndPassword,signInWithEmailAndPassword,updateProfile,setPersistence,browserLocalPersistence,browserSessionPersistence,sendEmailVerification,sendPasswordResetEmail,onAuthStateChanged,signOut,signInAnonymously,deleteUser,reauthenticateWithPopup,reauthenticateWithCredential,EmailAuthProvider,updatePassword,updateEmail,verifyBeforeUpdateEmail} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
@@ -995,9 +1009,9 @@ const IMGC={};const img=u=>{if(!/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.tes
 const watchLes=id=>{if(S.wl[id])return;S.wl[id]=1;db.doc("lessons/"+id).onSnapshot(x=>{S.les[id]=x.exists?norm(x.data()):[];render()},()=>{})};
 
 function render(){if(S._raf)return;S._raf=requestAnimationFrame(()=>{S._raf=0;renderNow()})}
-function renderNow(){try{renderInner();lcLabels()}catch(e){showErr(e)}}
+function renderNow(){try{document.getElementById("boot").remove()}catch(_){}try{renderInner();lcLabels()}catch(e){showErr(e)}}
 function lcLabels(){document.querySelectorAll("#ed input[placeholder]:not([type=checkbox]):not([type=file]),#ed textarea[placeholder]").forEach(el=>{if(el.previousElementSibling&&el.previousElementSibling.classList.contains("flb"))return;const l=document.createElement("small");l.className="flb";l.textContent=el.getAttribute("placeholder")||"";el.parentNode.insertBefore(l,el)})}
-function showErr(e){try{const A2=document.getElementById("app");if(A2)A2.innerHTML=`<div class="card" style="margin-top:24px"><b>অ্যাপে একটা সমস্যা হয়েছে</b><p class="mu">পেজটা রিফ্রেশ করুন। আবার হলে এই লেখাটা স্ক্রিনশট দিন।</p><pre style="white-space:pre-wrap;font-size:12px;color:#ffb4b4">${String(e&&e.message||e).replace(/[<>&]/g,"")}</pre><button onclick="location.href=location.pathname+'?v=53'">রিফ্রেশ</button></div>`}catch(_){}}
+function showErr(e){try{document.getElementById("boot").remove()}catch(_){}try{const A2=document.getElementById("app");if(A2)A2.innerHTML=`<div class="card" style="margin-top:24px"><b>অ্যাপে একটা সমস্যা হয়েছে</b><p class="mu">পেজটা রিফ্রেশ করুন। আবার হলে এই লেখাটা স্ক্রিনশট দিন।</p><pre style="white-space:pre-wrap;font-size:12px;color:#ffb4b4">${String(e&&e.message||e).replace(/[<>&]/g,"")}</pre><button onclick="location.href=location.pathname+'?v=53'">রিফ্রেশ</button></div>`}catch(_){}}
 window.addEventListener("error",ev=>{if(!document.querySelector(".card b")||!/এর সমস্যা/.test(document.getElementById("app")?document.getElementById("app").innerHTML:""))showErr(ev.error||{message:ev.message})});
 function renderInner(){
  try{document.body.classList.toggle("isAdm",!!S.admin);const sn=document.querySelector("#spl .spn");if(sn){const un=((S.allReq||[]).find(x=>x.id===S.uid)||{}).name||(auth.currentUser&&auth.currentUser.displayName)||"";sn.textContent=un?("স্বাগতম, "+un):""}}catch(_){}try{applyTheme();const r0=document.documentElement.style;r0.setProperty("--lc",S.set.lineC||"#27c4d8");r0.setProperty("--off",S.set.offC||"#12b886");r0.setProperty("--sc",S.set.subC||"#c9dcea");r0.setProperty("--hfs",(S.set.hFs||27)+"px");r0.setProperty("--sfs",(S.set.sFs||15)+"px");r0.setProperty("--hbg",S.set.hBg||"#0f6f86");r0.setProperty("--hop",String((S.set.hOp||100)/100))}catch(_){}
