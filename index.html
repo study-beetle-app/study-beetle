@@ -902,6 +902,14 @@ button.sm{box-shadow:0 6px 14px rgba(0,0,0,.16)}
 .sdr span{color:var(--mu)}
 .sdl{padding:12px 4px;color:var(--tx)}
 .sdl span{color:var(--mu);display:block;margin-bottom:6px}
+
+/* v116: premium course page, fast save feedback */
+.cta{position:relative;overflow:hidden;background:linear-gradient(120deg,#ffb800 0%,#ffd84d 55%,#ffb800 100%)!important;color:#2b1b00!important;font:800 17px var(--hd)!important;padding:16px 22px!important;border-radius:20px!important;box-shadow:0 16px 34px rgba(255,184,0,.38),inset 0 1px 0 rgba(255,255,255,.55)!important;letter-spacing:.3px}
+.cta::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);background-size:250% 100%;animation:tshine 3.2s linear infinite;pointer-events:none}
+.chips span,.chips b{border-radius:99px!important;background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.04))!important;border:1px solid rgba(255,255,255,.16)!important;box-shadow:0 6px 16px rgba(0,0,0,.18)!important;padding:8px 14px!important;font-weight:700}
+h2{position:relative;padding-left:14px;letter-spacing:.2px}
+h2::before{content:"";position:absolute;left:0;top:.18em;bottom:.18em;width:4px;border-radius:4px;background:linear-gradient(180deg,#27c4d8,#ffc83d)}
+#app .sec-note{color:var(--mu)}
 </style></head><body><div class="w" id="app">Loading…</div><div id="rc"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -1296,7 +1304,7 @@ document.addEventListener("click",async e=>{if(e.target.closest("a.pdf"))return;
  else if(a==="nc")S.scr=1,S.edit={at:Date.now(),id:"c"+Date.now(),title:"",titleBn:"",desc:"",price:"",ch:[]};
  else if(a==="ec")S.scr=1,S.edit={...S.courses.find(x=>x.id===id),ch:JSON.parse(JSON.stringify(S.les[id]||[]))};
  else if(a==="dc"){await db.doc("courses/"+id).delete();await db.doc("lessons/"+id).delete();await db.doc("outline/"+id).delete();return}
- else if(a==="sc"){snapEdit();const e=S.edit,cid=e.id;{const seen=new Set();(e.ch||[]).forEach(k=>{k.ls=k.ls.filter(l=>{const key=lkey(l);if(seen.has(key))return false;seen.add(key);return true})})}if(!(e.title||"").trim())return lcAlert(S.lang==="bn"?"কোর্সের নাম দিন":"Enter the course title");const {id:_i,ch,lessons,...d}=e;await db.doc("courses/"+cid).set(d);await db.doc("lessons/"+cid).set({ch});await db.doc("outline/"+cid).set({ch:ch.map(k=>({id:k.id,t:k.t,ls:k.ls.map(l=>({id:l.id,t:l.t,du:l.du,fr:!!l.fr,...(l.fr?{yt:l.yt,pdf:l.pdf,d:l.d}:{})}))}))});if(e.ann&&!e.annDone){const c0={...e,id:cid};for(const r of S.allReq){if(r.id===S.uid||!r.phone)continue;await qAdmin(r.id,r,c0,"ann_"+cid+"_"+r.id,"announce",{course_price:c0.free?"0":eff(c0)||""})}await db.doc("courses/"+cid).set({...d,annDone:true})}S.edit=null;lcAlert(S.lang==="bn"?"সেভ হয়েছে ✓":"Saved ✓")}
+ else if(a==="sc"){snapEdit();const e=S.edit,cid=e.id;{const seen=new Set();(e.ch||[]).forEach(k=>{k.ls=k.ls.filter(l=>{const key=lkey(l);if(seen.has(key))return false;seen.add(key);return true})})}if(!(e.title||"").trim())return lcAlert(S.lang==="bn"?"কোর্সের নাম দিন":"Enter the course title");const {id:_i,ch,lessons,...d}=e;await Promise.all([db.doc("courses/"+cid).set(d),db.doc("lessons/"+cid).set({ch}),db.doc("outline/"+cid).set({ch:ch.map(k=>({id:k.id,t:k.t,ls:k.ls.map(l=>({id:l.id,t:l.t,du:l.du,fr:!!l.fr,...(l.fr?{yt:l.yt,pdf:l.pdf,d:l.d}:{})}))}))})]);if(e.ann&&!e.annDone){const c0={...e,id:cid};(async()=>{for(const r of S.allReq){if(r.id===S.uid||!r.phone)continue;await qAdmin(r.id,r,c0,"ann_"+cid+"_"+r.id,"announce",{course_price:c0.free?"0":eff(c0)||""})}await db.doc("courses/"+cid).set({...d,annDone:true})})().catch(()=>{})}S.edit=null;lcAlert(S.lang==="bn"?"সেভ হয়েছে ✓":"Saved ✓")}
  else if(a==="ss"){S.set={...S.set,upi:val("s1"),payee:val("s2"),wa:val("s3"),appName:val("s4").trim(),mail:val("s5").trim(),ver:val("s6").trim(),vapid:val("s10").trim(),ytKey:val("s11").trim(),pdfDl:document.getElementById("s8").checked,wm:document.getElementById("s9").checked};await db.doc("settings/main").set(S.set);return}
  else if(a==="db"){await db.doc("banners/"+S.bn[+b.dataset.i].id).delete();return}
  }catch(x){lcAlert(x.message||"Error")}render()});
