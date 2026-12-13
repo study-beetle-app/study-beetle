@@ -1258,7 +1258,7 @@ onAuthStateChanged(auth,u=>{S.ready=1;SUBS.splice(0).forEach(f=>f());
  S.wasAnon=an;S.authPop=0;S.uid=u.uid;S.prog={};S.reqs=[];S.allReq=[];S.allGr={};S.grants={};S.loaded=0;S.mk=0;S.owner=null;S.adm=[];S.admLoaded=0;S.ownerLoaded=0;S.admin=false;
  let st=0;
  const mk=async()=>{if(an)return;if(!me()&&!S.mk){S.mk=1;if(S.wcons!==undefined){try{await db.doc("waOpt/"+S.uid).set({optIn:!!S.wcons,ts:Date.now(),phone:S.ph||"",src:"signup"})}catch(_){}}await db.doc("requests/"+S.uid).set({name:S.pn||u.displayName||"Student",phone:S.ph||((u.email||"").endsWith("@lastchance.app")?u.email.slice(2,12):""),joined:Date.now(),reqs:{}})}};
- db.doc("settings/main").onSnapshot(x=>{{const d=x.exists?x.data():{};d.appName="STUDY BEETLE";S.set={upi:"suvojeetsingha7@okicici",payee:"Suvojeet Singha",...d,wa:typeof d.wa==="string"?d.wa:"917319142946"};if(d.wa&&typeof d.wa==="object"&&!d.waAuto)S.set.waAuto=d.wa}render()});
+ db.doc("settings/main").onSnapshot(x=>{{const d=x.exists?x.data():{};d.appName="STUDY BEETLE";S.set={upi:"suvojeetsingha7@okicici",payee:"Suvojeet Singha",...d,wa:typeof d.wa==="string"?d.wa:"919434345989"};if(d.wa&&typeof d.wa==="object"&&!d.waAuto)S.set.waAuto=d.wa}render()});
  db.collection("outline").onSnapshot(y=>{y.docs.forEach(d=>S.out[d.id]=norm(d.data()));render()});
  db.collection("notices").onSnapshot(y=>{S.nt=y.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.ts||0)-(a.ts||0));render()});
  if(!an)db.doc("waOpt/"+S.uid).onSnapshot(x=>{S.wopt=x.exists?x.data():null;render()});
@@ -1266,7 +1266,7 @@ onAuthStateChanged(auth,u=>{S.ready=1;SUBS.splice(0).forEach(f=>f());
  db.collection("banners").onSnapshot(y=>{S.bn=y.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>ordOf(a)-ordOf(b));render()});
  db.collection("courses").onSnapshot(x=>{S.courses=x.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.order||0)-(b.order||0));render()});
  db.doc("grants/"+S.uid).onSnapshot(x=>{S.grants[S.uid]=x.exists?x.data().ids||[]:[];render()});
- const upd=()=>{S.admin=!an&&!!document.documentElement.dataset.admOnly&&(S.owner===S.uid||S.adm.includes(S.uid));
+ const upd=()=>{S.admin=!an&&(S.owner===S.uid||S.adm.includes(S.uid));
   if(!st&&S.ownerLoaded&&S.admLoaded){st=1;
    if(S.admin){
     db.collection("requests").onSnapshot(y=>{S.allReq=y.docs.map(d=>({id:d.id,...d.data()}));S.reqs=S.allReq;S.loaded=1;mk();render()});
