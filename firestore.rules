@@ -1,0 +1,55 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{d}/documents {
+    function signed() { return request.auth != null; }
+    function isOwner() {
+      return signed() && exists(/databases/$(d)/documents/meta/owner)
+        && get(/databases/$(d)/documents/meta/owner).data.uid == request.auth.uid;
+    }
+    function isAdmin() {
+      return isOwner() || (signed() && exists(/databases/$(d)/documents/meta/admins)
+        && request.auth.uid in get(/databases/$(d)/documents/meta/admins).data.uids);
+    }
+    function isFree(cid) {
+      return signed() && exists(/databases/$(d)/documents/courses/$(cid))
+        && get(/databases/$(d)/documents/courses/$(cid)).data.free == true;
+    }
+    function granted(cid) {
+      return signed() && exists(/databases/$(d)/documents/grants/$(request.auth.uid))
+        && cid in get(/databases/$(d)/documents/grants/$(request.auth.uid)).data.ids;
+    }
+    // Prothom je admin hishebe claim korbe se-i owner (ekbar-i hoy)
+    match /meta/owner {
+      allow read: if signed();
+      allow create: if signed() && !exists(/databases/$(d)/documents/meta/owner)
+        && request.resource.data.uid == request.auth.uid;
+      allow update: if isOwner();
+    }
+    match /meta/admins { allow read: if signed(); allow write: if isOwner(); }
+    match /waQueue/{id} {
+      allow read, update, delete: if isAdmin();
+      allow create: if isAdmin() || (signed() && request.resource.data.uid == request.auth.uid
+        && request.resource.data.type in ['welcome','pending','ticket']);
+    }
+    match /waTemplates/{id} { allow read, write: if isAdmin(); }
+    match /waOpt/{uid}      { allow read: if signed() && (request.auth.uid == uid || isAdmin()); allow create, update: if signed() && request.auth.uid == uid; }
+    match /notices/{id}  { allow read: if signed(); allow write: if isAdmin(); }
+    match /tokens/{uid}  { allow read: if isAdmin(); allow create, update, delete: if signed() && request.auth.uid == uid; }
+    match /outline/{cid}  { allow read: if signed(); allow write: if isAdmin(); }
+    match /progress/{uid} { allow read, write: if signed() && request.auth.uid == uid; }
+    match /support/{id} {
+      allow create: if signed() && request.resource.data.uid == request.auth.uid;
+      allow read, update, delete: if isAdmin();
+    }
+    match /banners/{id}  { allow read: if signed(); allow write: if isAdmin(); }
+    match /courses/{id}  { allow read: if signed(); allow write: if isAdmin(); }
+    match /settings/{id} { allow read: if signed(); allow write: if isAdmin(); }
+    match /lessons/{cid} { allow read: if isAdmin() || granted(cid) || isFree(cid); allow write: if isAdmin(); }
+    match /grants/{uid}  { allow read: if signed() && (request.auth.uid == uid || isAdmin()); allow write: if isAdmin(); }
+    match /requests/{uid} {
+      allow read: if signed() && (request.auth.uid == uid || isAdmin());
+      allow create, update: if signed() && (request.auth.uid == uid || isAdmin());
+      allow delete: if signed() && (request.auth.uid == uid || isAdmin());
+    }
+  }
+}
