@@ -1028,6 +1028,14 @@ h2{padding-left:0!important}
 .vmb::before{content:"";position:absolute;left:14%;right:14%;top:6%;height:40%;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.6),rgba(255,255,255,0));pointer-events:none}
 .vmb svg{position:relative;z-index:1;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
 .vmb[disabled]{opacity:.35}
+
+/* v130: smaller, more transparent centre controls; shown only on tap */
+.vmid{gap:16px!important}
+.vmb{width:44px!important;height:44px!important;background:linear-gradient(135deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,.04) 60%,rgba(255,255,255,.12) 100%)!important;border:1px solid rgba(255,255,255,.35)!important;backdrop-filter:blur(10px) saturate(160%)!important;-webkit-backdrop-filter:blur(10px) saturate(160%)!important;box-shadow:inset 0 1px 1px rgba(255,255,255,.45),0 6px 16px rgba(0,0,0,.22)!important}
+.vmb.vmp{width:54px!important;height:54px!important}
+.vmb svg{width:18px;height:18px}
+.vmb.vmp svg{width:22px;height:22px}
+.vmb::before{background:linear-gradient(180deg,rgba(255,255,255,.4),rgba(255,255,255,0))!important}
 </style></head><body><div id="boot" aria-hidden="true"><img src="icon-192.png" alt=""><b>STUDY BEETLE</b></div><div class="w" id="app">Loading…</div><div id="rc"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
