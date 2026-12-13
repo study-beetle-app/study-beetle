@@ -1,6 +1,6 @@
 try{
 importScripts("https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js","https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js");
-firebase.initializeApp({apiKey:"AIzaSyA4hSHUUa-682dcZlZjER7oEXOJp2OhTow",authDomain:"last-chance-7c44b.firebaseapp.com",projectId:"last-chance-7c44b",storageBucket:"last-chance-7c44b.firebasestorage.app",messagingSenderId:"724649749624",appId:"1:724649749624:web:f9b8993d3827b69386d18d"});
+firebase.initializeApp({apiKey:"AIzaSyAY5RqYDs4_UxsYUJjrDtop8wK-teZ8J1U",authDomain:"study-beetle1.firebaseapp.com",projectId:"study-beetle1",storageBucket:"study-beetle1.firebasestorage.app",messagingSenderId:"830469105622",appId:"1:830469105622:web:7b3bf79069099f9a506677"});
 firebase.messaging();
 }catch(e){}
 const C="lc-v1";
