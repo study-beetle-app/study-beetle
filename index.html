@@ -1018,7 +1018,7 @@ h2{padding-left:0!important}
 .vctl button{width:40px!important;height:40px!important;border-radius:50%!important;background:linear-gradient(135deg,rgba(255,255,255,.38) 0%,rgba(255,255,255,.08) 55%,rgba(255,255,255,.22) 100%)!important;border:1px solid rgba(255,255,255,.55)!important;backdrop-filter:blur(16px) saturate(180%)!important;-webkit-backdrop-filter:blur(16px) saturate(180%)!important;box-shadow:inset 0 1px 1px rgba(255,255,255,.7),inset 0 -1px 2px rgba(255,255,255,.2),0 8px 22px rgba(0,0,0,.28)!important;color:#fff!important;opacity:1}
 .vctl button::before{display:block!important;content:"";position:absolute;left:14%;right:14%;top:6%;height:38%;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0));pointer-events:none}
 .vctl button{position:relative;overflow:hidden}
-.vw.cshow .vctl,.vw .vctl{opacity:1}
+.vw.cshow .vctl{opacity:1}
 
 /* v129: liquid glass centre controls, CTA lower */
 .vmid{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:flex;justify-content:center;align-items:center;gap:26px;z-index:7;opacity:0;pointer-events:none;transition:opacity .25s ease}
@@ -1041,6 +1041,20 @@ h2{padding-left:0!important}
 .vmid{gap:30px!important}
 .vctl button{width:44px!important;height:44px!important;background:linear-gradient(135deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,.04) 60%,rgba(255,255,255,.12) 100%)!important;border:1px solid rgba(255,255,255,.35)!important;backdrop-filter:blur(10px) saturate(160%)!important;-webkit-backdrop-filter:blur(10px) saturate(160%)!important;box-shadow:inset 0 1px 1px rgba(255,255,255,.45),0 6px 16px rgba(0,0,0,.22)!important;color:#fff!important}
 .vctl button::before{background:linear-gradient(180deg,rgba(255,255,255,.4),rgba(255,255,255,0))!important}
+
+/* v132: controls hidden until tap; no stray red box; smaller on small phones */
+.vmid{background:none!important;box-shadow:none!important}
+.vmid button::before,.vmid button::after,.vmb::after{display:none!important}
+.vw:not(.cshow) .vctl{opacity:0!important;pointer-events:none!important}
+.vw:not(.cshow) .vmid{opacity:0!important;pointer-events:none!important}
+@media (max-width:480px){
+  .vmid{gap:20px!important}
+  .vmb{width:38px!important;height:38px!important}
+  .vmb.vmp{width:48px!important;height:48px!important}
+  .vctl button{width:36px!important;height:36px!important}
+  .vmb svg{width:16px;height:16px}
+  .vmb.vmp svg{width:20px;height:20px}
+}
 </style></head><body><div id="boot" aria-hidden="true"><img src="icon-192.png" alt=""><b>STUDY BEETLE</b></div><div class="w" id="app">Loading…</div><div id="rc"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
