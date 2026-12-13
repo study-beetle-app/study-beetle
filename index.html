@@ -934,6 +934,16 @@ h2{padding-left:0!important}
 .rvh{display:flex;justify-content:space-between;align-items:center;color:var(--tx)}
 .rvh span{color:#ffc83d;letter-spacing:1px}
 .rvi p{margin:6px 0 0;color:var(--mu);line-height:1.5}
+
+/* v118: accent lines only on the course page, glowing course button, spacing above the button */
+#app:has(.cta-w) h2{position:relative;padding-left:16px!important}
+#app:has(.cta-w) h2::before{display:block!important;content:""!important;position:absolute;left:0;top:.2em;bottom:.2em;width:4px;border-radius:4px;background:linear-gradient(180deg,#27c4d8,#ffc83d)}
+.cta-w{position:relative;z-index:2;margin:26px 0 22px;clear:both}
+.cta-w .cta{position:relative;overflow:hidden;width:100%;padding:18px 22px!important;border-radius:22px!important;background:linear-gradient(120deg,#ffb800 0%,#ffe066 50%,#ffb800 100%)!important;background-size:200% 100%!important;color:#2b1b00!important;font:800 18px var(--hd)!important;letter-spacing:.3px;border:1px solid rgba(255,255,255,.45)!important;animation:ctaGrad 4s linear infinite,ctaPulse 2.4s ease-in-out infinite!important}
+.cta-w .cta::after{display:block!important;content:""!important;position:absolute;inset:0;background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.7) 50%,transparent 65%);background-size:250% 100%;animation:tshine 2.8s linear infinite!important;pointer-events:none}
+@keyframes ctaGrad{from{background-position:0% 50%}to{background-position:200% 50%}}
+@keyframes ctaPulse{0%,100%{box-shadow:0 10px 26px rgba(255,184,0,.35),inset 0 1px 0 rgba(255,255,255,.6)}50%{box-shadow:0 0 0 4px rgba(255,216,77,.18),0 16px 44px rgba(255,200,60,.65),inset 0 1px 0 rgba(255,255,255,.6)}}
+@media (prefers-reduced-motion:reduce){.cta-w .cta,.cta-w .cta::after{animation:none!important}}
 </style></head><body><div class="w" id="app">Loading…</div><div id="rc"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
