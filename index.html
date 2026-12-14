@@ -1196,6 +1196,21 @@ input:focus,textarea:focus,select:focus{border-color:#27c4d8!important;box-shado
 /* profile name glows softly */
 #app h2,#app h3{text-shadow:0 0 18px rgba(127,227,240,.25)}
 @media (prefers-reduced-motion:reduce){.pav,.av.big,.avb,.pav img{animation:none!important}}
+
+/* v147: smaller bottom bar; cleaner premium profile */
+.nv{padding:8px 10px!important;gap:8px!important}
+.nv .ni{flex:0 0 62px!important;width:62px!important;min-height:56px!important;max-height:60px!important;padding:6px 2px!important;gap:2px!important;border-radius:20px!important}
+.nv .ni svg{width:20px!important;height:20px!important}
+.nv .ni span,.nv .ni b,.nv .ni small{font-size:9.5px!important;line-height:1.15!important}
+/* profile: one calm hero card, then a clean form */
+.card:has(.pav){background:linear-gradient(160deg,rgba(15,111,134,.55) 0%,rgba(8,26,44,.75) 70%)!important;text-align:center!important;padding:30px 20px 24px!important;border:1px solid rgba(127,227,240,.25)!important;box-shadow:0 20px 44px rgba(15,111,134,.28)!important}
+.card:has(.pav) b,.card:has(.pav) h2,.card:has(.pav) h3{font:800 22px/1.2 var(--hd)!important;margin:14px 0 4px!important;color:#fff!important}
+.card:has(.pav) p,.card:has(.pav) .mu{margin:0 0 14px!important;color:rgba(230,250,255,.8)!important;font-size:14px!important}
+.card:has(.pav) button{border-radius:99px!important;padding:10px 20px!important;font-size:14px!important}
+.card:has(input){padding:22px 20px!important}
+.card:has(input) h2,.card:has(input) b{font:800 18px var(--hd)!important;margin:0 0 14px!important;color:var(--tx)!important}
+.card:has(input) input{margin:6px 0 10px!important}
+.card:has(input) button{margin-top:8px!important}
 </style></head><body><div id="boot" aria-hidden="true"><img src="icon-192.png" alt=""><b>STUDY BEETLE</b></div><div class="w" id="app">Loading…</div><div id="rc"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
