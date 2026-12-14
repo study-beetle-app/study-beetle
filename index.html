@@ -1359,6 +1359,20 @@ label.btn{position:relative;display:inline-flex;align-items:center;gap:6px}
 /* discount sits under the price */
 .cc2 .tr{display:flex!important;flex-wrap:wrap!important;align-items:center!important}
 .cc2 .tr .off,.cc2 .tr .disc,.cc2 .tr span[class*="off"]{flex-basis:100%!important;order:3!important;width:max-content!important;margin-top:2px!important}
+
+/* v153: crop box laid out properly with premium buttons; discount back beside the price */
+.md{display:flex!important;align-items:center!important;justify-content:center!important;position:fixed!important;inset:0!important;z-index:400!important;padding:16px!important;box-sizing:border-box!important}
+.md .mb{display:block!important;flex-direction:column!important;width:min(92vw,380px)!important;max-height:88vh!important;overflow:auto!important;text-align:center!important;background:#0b2238!important;border:1px solid rgba(127,227,240,.25)!important;border-radius:28px!important;padding:22px 20px 20px!important;box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 0 6px rgba(39,196,216,.06)!important;margin:0!important;transform:none!important}
+.md .mb h2{font:800 20px var(--hd)!important;margin:0 0 6px!important;color:var(--tx)!important}
+.md .mb p.mu{margin:0 0 14px!important;font-size:13px!important;line-height:1.5!important}
+.md canvas#cv{display:block!important;width:min(260px,70vw)!important;height:auto!important;aspect-ratio:1/1!important;margin:0 auto!important;border-radius:20px!important;background:#06121c!important;box-shadow:inset 0 0 0 1px rgba(127,227,240,.25),0 10px 30px rgba(0,0,0,.4)!important;touch-action:none!important}
+.md input#cz{display:block!important;width:100%!important;margin:16px 0 18px!important;height:8px!important;-webkit-appearance:none;appearance:none;border-radius:99px;background:linear-gradient(90deg,#0f6f86,#27c4d8)!important;padding:0!important;border:0!important}
+.md .row{display:flex!important;gap:10px!important;justify-content:center!important;flex-wrap:wrap!important;margin:0!important}
+.md .row button{flex:1 1 130px!important;border-radius:99px!important;padding:13px 18px!important;font:800 15px var(--hd)!important;margin:0!important}
+.md .row button[data-a="cps"]{background:linear-gradient(120deg,#ffb800,#ffe066,#ffb800)!important;background-size:200% 100%!important;color:#2b1b00!important;border:0!important;box-shadow:0 12px 26px rgba(255,184,0,.35)!important;animation:ctaGrad 4s linear infinite!important}
+.md .row button[data-a="cpx"]{background:rgba(255,255,255,.08)!important;color:var(--tx)!important;border:1px solid rgba(255,255,255,.2)!important;box-shadow:none!important}
+/* discount: small badge beside the price, not a full-width bar */
+.cc2 .tr .off,.cc2 .tr .disc,.cc2 .tr span[class*="off"]{flex-basis:auto!important;width:auto!important;order:0!important;margin-top:0!important;padding:4px 10px!important;border-radius:99px!important;display:inline-flex!important;align-items:center!important;font:800 11px var(--hd)!important;background:linear-gradient(135deg,#ff3b3b,#ff6a4d)!important;color:#fff!important;box-shadow:0 6px 14px rgba(255,59,59,.35)!important;white-space:nowrap}
 </style></head><body><div id="boot" aria-hidden="true"><img src="icon-192.png" alt=""><b>STUDY BEETLE</b></div><div class="w" id="app">Loading…</div><div id="rc"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
