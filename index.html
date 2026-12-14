@@ -1176,6 +1176,26 @@ body.fkOn .vctl .fs-off{display:inline}
 .dh2 .mu2{font-size:16px!important;font-weight:600!important;animation:slideL .7s .15s cubic-bezier(.22,.9,.3,1) both}
 .dh2 .big{font-size:52px!important}
 @keyframes slideL{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+
+/* v146: slimmer sliding bottom bar (all items reachable), premium cards and profile */
+.nv{overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:x proximity;justify-content:flex-start!important;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:10px!important;padding:10px 12px!important}
+.nv::-webkit-scrollbar{display:none}
+.nv .ni{flex:0 0 74px!important;width:74px!important;min-height:66px!important;max-height:72px!important;scroll-snap-align:center;padding:8px 4px!important;gap:3px!important}
+.nv .ni svg{width:23px!important;height:23px!important}
+.nv .ni span,.nv .ni b,.nv .ni small{font-size:10.5px!important;line-height:1.2!important}
+/* premium cards */
+.card{background:linear-gradient(150deg,rgba(255,255,255,.10),rgba(255,255,255,.02))!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:28px!important;box-shadow:0 16px 36px rgba(0,0,0,.26),inset 0 1px 0 rgba(255,255,255,.06)!important;transition:transform .22s cubic-bezier(.22,.8,.25,1)}
+.card:active{transform:scale(.99)}
+input:not([type=checkbox]):not([type=range]):not([type=color]),textarea,select{background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:16px!important;padding:13px 16px!important;color:var(--tx)!important;transition:border-color .25s,box-shadow .25s}
+input:focus,textarea:focus,select:focus{border-color:#27c4d8!important;box-shadow:0 0 0 4px rgba(39,196,216,.18)!important;outline:none}
+/* profile avatar: glowing ring that slowly turns */
+.pav,.av.big,.avb{position:relative;width:118px!important;height:118px!important;border-radius:50%!important;padding:5px;background:conic-gradient(from 0deg,#27c4d8,#ffd96b,#7fe3f0,#27c4d8)!important;animation:ringSpin 8s linear infinite;box-shadow:0 0 44px rgba(39,196,216,.45)!important;display:inline-flex;align-items:center;justify-content:center}
+.pav img,.av.big img,.avb img{border-radius:50%;width:100%;height:100%;object-fit:cover;animation:ringSpinBack 8s linear infinite}
+@keyframes ringSpin{to{transform:rotate(360deg)}}
+@keyframes ringSpinBack{to{transform:rotate(-360deg)}}
+/* profile name glows softly */
+#app h2,#app h3{text-shadow:0 0 18px rgba(127,227,240,.25)}
+@media (prefers-reduced-motion:reduce){.pav,.av.big,.avb,.pav img{animation:none!important}}
 </style></head><body><div id="boot" aria-hidden="true"><img src="icon-192.png" alt=""><b>STUDY BEETLE</b></div><div class="w" id="app">Loading…</div><div id="rc"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
