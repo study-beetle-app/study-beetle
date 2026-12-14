@@ -9,12 +9,12 @@
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{height:100%;background:radial-gradient(circle at 50% 0%,#0f4a5c,#061320 70%);color:var(--tx);font-family:"Hind Siliguri",system-ui,sans-serif;overflow:hidden}
   #deck{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:4vh 6vw}
-  .slide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6vh 8vw;opacity:0;transform:translateX(40px) scale(.98);transition:opacity .6s ease,transform .7s cubic-bezier(.22,.9,.3,1);pointer-events:none}
+  .slide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6vh 8vw;opacity:0;transform:translateX(30px);transition:opacity .45s ease,transform .45s ease;pointer-events:none;will-change:opacity,transform}
   .slide.on{opacity:1;transform:none;pointer-events:auto}
-  .slide.out{opacity:0;transform:translateX(-40px) scale(.98)}
+  .slide.out{opacity:0;transform:translateX(-30px)}
   .no{font:700 14px var(--hd,system-ui);letter-spacing:4px;color:var(--b);text-transform:uppercase;margin-bottom:14px;opacity:0;transition:opacity .6s .15s}
   .slide.on .no{opacity:1}
-  h1{font:800 clamp(34px,6vw,72px)/1.1 system-ui;background:linear-gradient(90deg,#fff,#7fe3f0,#ffd96b,#fff);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shine 4s linear infinite;margin-bottom:18px}
+  h1{font:800 clamp(34px,6vw,72px)/1.1 system-ui;color:#fff;margin-bottom:18px}
   h2{font:800 clamp(28px,4.4vw,52px)/1.15 system-ui;margin-bottom:14px}
   p.lead{font-size:clamp(16px,2.2vw,24px);line-height:1.7;color:var(--mu);max-width:900px}
   ul.pts{list-style:none;margin-top:22px;display:grid;gap:12px;max-width:900px;width:100%}
@@ -23,13 +23,13 @@
   .slide.on ul.pts li:nth-child(1){transition-delay:.25s}.slide.on ul.pts li:nth-child(2){transition-delay:.45s}.slide.on ul.pts li:nth-child(3){transition-delay:.65s}.slide.on ul.pts li:nth-child(4){transition-delay:.85s}.slide.on ul.pts li:nth-child(5){transition-delay:1.05s}
   ul.pts li b{color:var(--b)}
   .dot{width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,var(--a),var(--b));flex:none;box-shadow:0 0 14px rgba(39,196,216,.6)}
-  .logo{width:120px;height:120px;border-radius:30px;background:linear-gradient(135deg,#0f6f86,#27c4d8);display:flex;align-items:center;justify-content:center;font-size:54px;box-shadow:0 0 60px rgba(39,196,216,.5);margin-bottom:24px;animation:float 5s ease-in-out infinite}
+  .logo{width:120px;height:120px;border-radius:30px;background:linear-gradient(135deg,#0f6f86,#27c4d8);display:flex;align-items:center;justify-content:center;font-size:54px;box-shadow:0 0 60px rgba(39,196,216,.5);margin-bottom:24px;}
   @keyframes float{50%{transform:translateY(-8px)}}
-  @keyframes shine{to{background-position:250% 0}}
+  
   .ring{position:absolute;width:520px;height:520px;border-radius:50%;border:1px solid rgba(127,227,240,.25);animation:ring 6s ease-out infinite;pointer-events:none}
   @keyframes ring{from{transform:scale(.6);opacity:.8}to{transform:scale(1.8);opacity:0}}
   #bar{position:fixed;left:0;bottom:0;height:4px;background:linear-gradient(90deg,var(--a),var(--b));width:0;transition:width .4s linear}
-  #ctl{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(12px);border-radius:99px;padding:8px 10px;opacity:0;transition:opacity .4s}
+  #ctl{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:99px;padding:8px 10px;opacity:0;transition:opacity .4s}
   #deck:hover ~ #ctl,#ctl:hover{opacity:1}
   #ctl button{background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.22);color:var(--tx);border-radius:99px;padding:9px 16px;font:700 14px system-ui;cursor:pointer}
   #ctl button.p{background:linear-gradient(120deg,#ffb800,#ffe066);color:#2b1b00;border:0}
@@ -45,7 +45,7 @@
 </style>
 </head>
 <body>
-<div class="ring" style="left:50%;top:50%;margin:-260px 0 0 -260px"></div>
+
 <div id="deck">
 
   <section class="slide on">
