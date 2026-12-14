@@ -1165,6 +1165,17 @@ body.fkOn .vctl .fs-off{display:inline}
 /* bigger tab icons on the admin bar */
 .atab svg{width:28px!important;height:28px!important}
 @media (prefers-reduced-motion:reduce){.dh2,.dh2 .big{animation:none!important}}
+
+/* v145: bigger bottom bar with full labels; welcome and earnings text slide in */
+.nv{padding:12px 12px!important}
+.nv .ni{min-height:78px!important;padding:10px 4px!important}
+.nv .ni svg{width:28px!important;height:28px!important}
+.nv .ni span,.nv .ni b,.nv .ni small{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;font-size:12px!important;line-height:1.25!important;text-align:center!important;max-width:100%!important;word-break:keep-all}
+/* admin hero text: clear and animated */
+.dh2 > :first-child{font-size:18px!important;font-weight:700!important;animation:slideL .7s cubic-bezier(.22,.9,.3,1) both}
+.dh2 .mu2{font-size:16px!important;font-weight:600!important;animation:slideL .7s .15s cubic-bezier(.22,.9,.3,1) both}
+.dh2 .big{font-size:52px!important}
+@keyframes slideL{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
 </style></head><body><div id="boot" aria-hidden="true"><img src="icon-192.png" alt=""><b>STUDY BEETLE</b></div><div class="w" id="app">Loading…</div><div id="rc"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
