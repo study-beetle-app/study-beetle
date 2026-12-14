@@ -1457,6 +1457,18 @@ a[href^="mailto"]::before{content:none!important;display:none!important}
 .card:has(.mchip){display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:12px!important}
 .card:has(.mchip) > div:first-child{flex:1 1 240px;min-width:0}
 .card:has(.mchip) > a.wab,.card:has(.mchip) > a.btn{flex:0 0 auto!important;width:auto!important;height:56px!important;min-width:180px;padding:0 26px!important;border-radius:99px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;font:800 16px var(--hd)!important;margin:0!important}
+
+/* v162: bottom bar stays solid above the menu; long buy button, slightly smaller; WhatsApp as long as the email chip */
+.nv{z-index:300!important;background:linear-gradient(160deg,rgba(14,40,62,.98),rgba(8,24,40,.98))!important;opacity:1!important}
+.nv .ni{opacity:1!important}
+.dr{z-index:200!important}
+.ov{z-index:199!important}
+.cc2 .tr > :nth-child(n+3):not(.off){justify-self:stretch!important;grid-column:1 / -1!important}
+.cc2 .tr > :nth-child(n+3):not(.off) button{width:100%!important;justify-self:stretch!important;padding:12px 22px!important;font:800 15px var(--hd)!important;border-radius:99px!important}
+.card:has(.mchip){display:block!important}
+.card:has(.mchip) > div:first-child{width:100%!important;flex:none!important}
+.mchip{width:100%!important;display:flex!important}
+.card:has(.mchip) > a.wab,.card:has(.mchip) > a.btn{display:flex!important;width:100%!important;min-width:0!important;height:56px!important;margin:12px 0 0!important;flex:none!important}
 </style></head><body><div id="boot" aria-hidden="true"><img src="icon-192.png" alt=""><b>STUDY BEETLE</b></div><div class="w" id="app">Loading…</div><div id="rc"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
