@@ -1281,6 +1281,36 @@ details[open]{background:linear-gradient(150deg,rgba(39,196,216,.14),rgba(8,26,4
 #app .auth{padding-top:8px}
 #app .auth h1{font:800 26px var(--hd)!important;margin:6px 0 4px!important}
 #app .af{padding:4px 20px 28px!important}
+
+/* v150: crop box for profile photo, desktop banner and bottom bar, opening text flow, help page glow */
+.md{position:fixed!important;inset:0!important;display:flex!important;align-items:center!important;justify-content:center!important;background:rgba(3,10,18,.7)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);z-index:400!important;padding:16px!important;box-sizing:border-box!important;animation:lcpFade .2s ease-out both}
+.md .mb{position:relative!important;width:min(92vw,400px)!important;max-height:86vh!important;overflow:auto!important;background:#0b2238!important;border:1px solid rgba(255,255,255,.16)!important;border-radius:26px!important;padding:20px!important;box-shadow:0 30px 70px rgba(0,0,0,.55)!important;animation:lcpIn .3s cubic-bezier(.22,.9,.3,1.1) both!important;transform:none!important;margin:0!important}
+.md canvas,.md img.crop{max-width:100%!important;height:auto!important;border-radius:18px!important;display:block;margin:0 auto}
+.md button{margin-top:10px}
+/* the profile avatar ring is a gentle glow, not a spinning wheel */
+.pav,.av.big,.avb{animation:none!important;background:linear-gradient(135deg,#27c4d8,#ffd96b)!important;padding:4px!important}
+.pav img,.av.big img,.avb img{animation:none!important}
+@media (min-width:900px){
+  .w{max-width:1040px!important;margin-left:auto!important;margin-right:auto!important}
+  .bs{width:100%!important;max-width:1040px!important;margin:0 auto!important;aspect-ratio:21/8!important}
+  .nv{position:fixed!important;left:50%!important;transform:translateX(-50%)!important;bottom:14px!important;width:min(640px,calc(100vw - 48px))!important;max-width:640px!important;padding:10px 12px!important;gap:10px!important;justify-content:space-between!important}
+  .nv .ni{flex:1 1 0!important;width:auto!important;min-width:0!important;min-height:64px!important;max-height:72px!important}
+  .nv .ni span,.nv .ni b,.nv .ni small{font-size:12px!important}
+  .nv .ni svg{width:24px!important;height:24px!important}
+}
+/* opening: letters flow through the text */
+#spl .spw3{animation:spUp .7s .4s both,flowShine 2.6s linear infinite!important}
+#spl .spw2{animation:spUp .7s .25s both,flowFade 3s ease-in-out infinite!important}
+#spl .spn{animation:spUp .7s .6s both,flowFade 3.6s ease-in-out infinite!important}
+@keyframes flowShine{from{background-position:0% 0}to{background-position:260% 0}}
+@keyframes flowFade{0%,100%{opacity:.7;letter-spacing:4px}50%{opacity:1;letter-spacing:6px}}
+/* help and support: calm premium with a soft moving glow */
+.card:has(a[href^="mailto"]){position:relative!important;overflow:hidden!important}
+.card:has(a[href^="mailto"])::before{content:"";position:absolute;width:260px;height:260px;right:-80px;top:-80px;border-radius:50%;background:radial-gradient(circle,rgba(39,196,216,.35),transparent 65%);animation:orbFloat 9s ease-in-out infinite;pointer-events:none}
+@keyframes orbFloat{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(-16px,14px,0)}}
+details{position:relative;overflow:hidden}
+details[open]::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 35%,rgba(127,227,240,.12) 50%,transparent 65%);background-size:250% 100%;animation:tshine 4s linear infinite;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.card:has(a[href^="mailto"])::before,#spl .spw3,#spl .spw2,#spl .spn,details[open]::after{animation:none!important}}
 </style></head><body><div id="boot" aria-hidden="true"><img src="icon-192.png" alt=""><b>STUDY BEETLE</b></div><div class="w" id="app">Loading…</div><div id="rc"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
