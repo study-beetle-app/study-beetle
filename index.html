@@ -1211,6 +1211,65 @@ input:focus,textarea:focus,select:focus{border-color:#27c4d8!important;box-shado
 .card:has(input) h2,.card:has(input) b{font:800 18px var(--hd)!important;margin:0 0 14px!important;color:var(--tx)!important}
 .card:has(input) input{margin:6px 0 10px!important}
 .card:has(input) button{margin-top:8px!important}
+
+/* v148: login/sign-up icons no longer cover the text; help page; smaller header and nav buttons; tidy desktop courses and banners */
+.fi,.ifw,.inp{position:relative!important}
+.fi svg,.ifw svg,.inp svg{position:absolute!important;left:18px!important;top:50%!important;transform:translateY(-50%)!important;width:20px!important;height:20px!important;pointer-events:none;color:#8fb8c9}
+.fi input,.fi textarea,.ifw input,.inp input{padding-left:52px!important}
+.fi input[type=password],.ifw input[type=password]{padding-right:52px!important}
+/* small header buttons */
+.hb,.av,.bl,.bell{width:40px!important;height:40px!important;min-width:40px!important;border-radius:14px!important}
+.hb svg,.bell svg{width:20px!important;height:20px!important}
+.av{border-radius:50%!important}
+/* help and support: clean links and FAQ */
+a[href^="mailto"]{color:#ffd96b!important;font-weight:700;text-decoration:none!important;border-bottom:1px solid rgba(255,217,107,.4);padding-bottom:1px}
+details{border-radius:22px!important;background:linear-gradient(150deg,rgba(255,255,255,.09),rgba(255,255,255,.02))!important;border:1px solid rgba(255,255,255,.12)!important;padding:4px 18px!important;margin:12px 0!important;box-shadow:0 10px 24px rgba(0,0,0,.2)}
+details summary{cursor:pointer;padding:14px 0;font:700 16px var(--hd);color:var(--tx);list-style:none}
+details[open] summary{color:#ffd96b}
+details p{margin:0 0 14px;color:var(--mu);line-height:1.7}
+/* desktop courses and banners */
+.cbd2 .tr{display:flex!important;align-items:center!important;justify-content:space-between!important;flex-wrap:wrap!important;gap:10px!important}
+.cbd2 .tr .mini{order:0}
+.mb{height:32px!important;min-width:34px!important}
+@media (min-width:900px){
+  .hs .cc2{flex:0 0 300px!important}
+  .cl{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))!important}
+  .bs{max-height:380px}
+  .bs .sl img{object-fit:contain!important;background:#061320}
+}
+
+/* v148: login/sign-up inputs with icons, desktop banners and course rows, help page, smaller top and bottom buttons, wave on logout */
+.fi input,.fi textarea{padding-left:52px!important}
+.fi svg,.fi .ic{left:18px!important;position:absolute;top:50%;transform:translateY(-50%)}
+.card:has(input[type=email]),.card:has(input[type=password]){padding:22px 20px!important}
+@media (min-width:900px){
+  .bs{aspect-ratio:21/8!important}
+  .sl img{object-fit:cover!important}
+  .cl{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))!important;gap:20px!important}
+  .cc2 .cbd2{padding:14px 16px 16px}
+  .cc2 .cth2{margin:12px 12px 0}
+}
+.cc2 .tr,.cc2 .socb{flex-wrap:wrap!important;gap:8px!important;align-items:center!important}
+.mini{flex-wrap:wrap;gap:6px}
+.mb{height:30px!important;min-width:30px!important;padding:0 8px!important;font-size:11px!important}
+.cc2 .tr .cta,.cc2 .tr button{white-space:nowrap}
+/* smaller top buttons */
+header.top button,.top button{width:40px!important;height:40px!important;min-width:40px!important;padding:0!important}
+header.top .av,header.top .bell{width:40px!important;height:40px!important}
+.atab{min-width:68px!important;padding:8px 6px!important}
+.atab svg{width:22px!important;height:22px!important}
+.atab span,.atab b{font-size:11px!important}
+/* help and support page: calm, premium */
+.card:has(a[href^="mailto"]){background:linear-gradient(150deg,rgba(15,111,134,.35),rgba(8,26,44,.6))!important;padding:22px 20px!important;border:1px solid rgba(127,227,240,.2)!important}
+a[href^="mailto"]{color:#7fe3f0!important;text-decoration:none!important;font-weight:700;letter-spacing:.2px}
+details,.faq>div,.faq-i{border-radius:22px!important;border:1px solid rgba(255,255,255,.12)!important;background:linear-gradient(150deg,rgba(255,255,255,.08),rgba(255,255,255,.02))!important;padding:14px 18px!important;margin:10px 0!important;box-shadow:0 10px 24px rgba(0,0,0,.2)!important}
+details summary{cursor:pointer;font:700 15px var(--hd);color:var(--tx);list-style:none}
+details[open]{background:linear-gradient(150deg,rgba(39,196,216,.14),rgba(8,26,44,.5))!important}
+/* logout: a wave sweeps across before returning */
+#bye::before,#bye::after{content:"";position:absolute;left:-30%;bottom:-40%;width:160%;height:90%;border-radius:45%;background:linear-gradient(180deg,rgba(39,196,216,.55),rgba(15,111,134,.9));animation:byeWave 1.6s cubic-bezier(.45,.05,.3,1) both;pointer-events:none}
+#bye::after{background:linear-gradient(180deg,rgba(127,227,240,.35),rgba(39,196,216,.6));animation-delay:.18s;bottom:-44%;opacity:.8}
+@keyframes byeWave{0%{transform:translateY(120%) rotate(0deg)}60%{transform:translateY(-6%) rotate(6deg)}100%{transform:translateY(-10%) rotate(-4deg)}}
+#bye{overflow:hidden}
 </style></head><body><div id="boot" aria-hidden="true"><img src="icon-192.png" alt=""><b>STUDY BEETLE</b></div><div class="w" id="app">Loading…</div><div id="rc"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
