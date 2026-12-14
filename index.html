@@ -1270,6 +1270,17 @@ details[open]{background:linear-gradient(150deg,rgba(39,196,216,.14),rgba(8,26,4
 #bye::after{background:linear-gradient(180deg,rgba(127,227,240,.35),rgba(39,196,216,.6));animation-delay:.18s;bottom:-44%;opacity:.8}
 @keyframes byeWave{0%{transform:translateY(120%) rotate(0deg)}60%{transform:translateY(-6%) rotate(6deg)}100%{transform:translateY(-10%) rotate(-4deg)}}
 #bye{overflow:hidden}
+
+/* v149: sign-up and login fields: icon on the left, text starts after it; cleaner auth screen */
+#app .fi{position:relative!important;display:block!important;margin:12px 0!important}
+#app .fi svg{position:absolute!important;left:18px!important;top:50%!important;transform:translateY(-50%)!important;width:20px!important;height:20px!important;color:#8fb8c9!important;pointer-events:none!important;z-index:2!important}
+#app .fi input{padding:15px 18px 15px 52px!important;padding-right:52px!important;border-radius:18px!important;width:100%!important;box-sizing:border-box!important;background:rgba(255,255,255,.05)!important;border:1px solid rgba(255,255,255,.14)!important;color:var(--tx)!important;font:500 15px var(--hd)!important;text-indent:0!important}
+#app .fi input::placeholder{color:rgba(190,215,230,.7)!important;opacity:1}
+#app .fi input:focus{border-color:#27c4d8!important;box-shadow:0 0 0 4px rgba(39,196,216,.18)!important;outline:none!important}
+#app .fi .eye{position:absolute!important;right:10px!important;top:50%!important;transform:translateY(-50%)!important;width:38px!important;height:38px!important;border-radius:50%!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;display:flex!important;align-items:center!important;justify-content:center!important;color:#8fb8c9!important}
+#app .auth{padding-top:8px}
+#app .auth h1{font:800 26px var(--hd)!important;margin:6px 0 4px!important}
+#app .af{padding:4px 20px 28px!important}
 </style></head><body><div id="boot" aria-hidden="true"><img src="icon-192.png" alt=""><b>STUDY BEETLE</b></div><div class="w" id="app">Loading…</div><div id="rc"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
