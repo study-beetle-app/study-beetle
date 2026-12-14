@@ -1469,6 +1469,11 @@ a[href^="mailto"]::before{content:none!important;display:none!important}
 .card:has(.mchip) > div:first-child{width:100%!important;flex:none!important}
 .mchip{width:100%!important;display:flex!important}
 .card:has(.mchip) > a.wab,.card:has(.mchip) > a.btn{display:flex!important;width:100%!important;min-width:0!important;height:56px!important;margin:12px 0 0!important;flex:none!important}
+
+/* v163: while the side menu is open, the bottom bar steps aside so no button is half hidden under the menu */
+body:has(.dr.on) .nv{display:none!important}
+.dr{padding-bottom:28px!important}
+.dr.on{box-shadow:12px 0 40px rgba(0,0,0,.45)}
 </style></head><body><div id="boot" aria-hidden="true"><img src="icon-192.png" alt=""><b>STUDY BEETLE</b></div><div class="w" id="app">Loading…</div><div id="rc"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
