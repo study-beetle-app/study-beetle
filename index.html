@@ -1143,6 +1143,28 @@ body.fkOn .vctl .fs-off{display:inline}
 .nv .ni,.nv button{margin:0 2px!important;border-radius:22px!important;flex:1 1 0!important;min-width:0!important}
 .nv .ni{background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.03))!important;border:1px solid rgba(255,255,255,.14)!important;box-shadow:0 6px 14px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.18)!important}
 .nv .ni.on{background:linear-gradient(160deg,#ffd45c,#ffb300)!important;box-shadow:0 8px 18px rgba(255,180,0,.4)!important}
+
+/* v144: airy bottom bar with labels inside their pills; premium admin hero with press and motion; bigger icons */
+.nv{display:flex!important;align-items:stretch!important;gap:12px!important;padding:10px 14px!important}
+.nv .ni{flex:1 1 0!important;min-width:0!important;margin:0!important;padding:8px 4px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;border-radius:24px!important;overflow:hidden!important}
+.nv .ni svg{width:24px!important;height:24px!important;flex:none}
+.nv .ni span,.nv .ni b,.nv .ni small{display:block!important;max-width:100%!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;font-size:11px!important;line-height:1.2!important;letter-spacing:0!important}
+.nv .ni.on span,.nv .ni.on b{color:#2b1b00!important}
+.nv .ni:active{transform:scale(.94)}
+.nv .ni{transition:transform .18s cubic-bezier(.22,.8,.25,1),background .25s,box-shadow .25s!important}
+/* admin hero card */
+.dh2{transition:transform .22s cubic-bezier(.22,.8,.25,1),box-shadow .3s ease!important;animation:dhFloat 7s ease-in-out infinite;will-change:transform;cursor:pointer}
+.dh2:active{transform:scale(.965)!important;box-shadow:0 6px 16px rgba(255,140,60,.25)!important}
+.dh2 .big{animation:numIn .9s cubic-bezier(.22,.9,.3,1) both;display:inline-block;text-shadow:0 2px 10px rgba(255,255,255,.35)}
+.dh2 .mu2{font-size:15px!important;font-weight:600;letter-spacing:.2px}
+.dh2 .pill{font-size:14px!important;padding:9px 16px!important;border-radius:99px!important;box-shadow:0 6px 14px rgba(120,60,0,.15)!important;transition:transform .2s ease}
+.dh2 .pill:active{transform:scale(.95)}
+.dhs,.dh2 svg{width:70px!important;height:70px!important}
+@keyframes dhFloat{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-3px,0)}}
+@keyframes numIn{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
+/* bigger tab icons on the admin bar */
+.atab svg{width:28px!important;height:28px!important}
+@media (prefers-reduced-motion:reduce){.dh2,.dh2 .big{animation:none!important}}
 </style></head><body><div id="boot" aria-hidden="true"><img src="icon-192.png" alt=""><b>STUDY BEETLE</b></div><div class="w" id="app">Loading…</div><div id="rc"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
