@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>STUDY BEETLE – অ্যাপ পরিচিতি</title>
+<style>
+  :root{--a:#27c4d8;--b:#ffd96b;--bg:#061320;--tx:#e6fbff;--mu:#9bc3d1}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:radial-gradient(circle at 50% 0%,#0f4a5c,#061320 70%);color:var(--tx);font-family:"Hind Siliguri",system-ui,sans-serif;overflow:hidden}
+  #deck{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:4vh 6vw}
+  .slide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6vh 8vw;opacity:0;transform:translateX(40px) scale(.98);transition:opacity .6s ease,transform .7s cubic-bezier(.22,.9,.3,1);pointer-events:none}
+  .slide.on{opacity:1;transform:none;pointer-events:auto}
+  .slide.out{opacity:0;transform:translateX(-40px) scale(.98)}
+  .no{font:700 14px var(--hd,system-ui);letter-spacing:4px;color:var(--b);text-transform:uppercase;margin-bottom:14px;opacity:0;transition:opacity .6s .15s}
+  .slide.on .no{opacity:1}
+  h1{font:800 clamp(34px,6vw,72px)/1.1 system-ui;background:linear-gradient(90deg,#fff,#7fe3f0,#ffd96b,#fff);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shine 4s linear infinite;margin-bottom:18px}
+  h2{font:800 clamp(28px,4.4vw,52px)/1.15 system-ui;margin-bottom:14px}
+  p.lead{font-size:clamp(16px,2.2vw,24px);line-height:1.7;color:var(--mu);max-width:900px}
+  ul.pts{list-style:none;margin-top:22px;display:grid;gap:12px;max-width:900px;width:100%}
+  ul.pts li{background:linear-gradient(150deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:16px 22px;font-size:clamp(15px,1.9vw,21px);text-align:left;display:flex;gap:14px;align-items:center;opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
+  .slide.on ul.pts li{opacity:1;transform:none}
+  .slide.on ul.pts li:nth-child(1){transition-delay:.25s}.slide.on ul.pts li:nth-child(2){transition-delay:.45s}.slide.on ul.pts li:nth-child(3){transition-delay:.65s}.slide.on ul.pts li:nth-child(4){transition-delay:.85s}.slide.on ul.pts li:nth-child(5){transition-delay:1.05s}
+  ul.pts li b{color:var(--b)}
+  .dot{width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,var(--a),var(--b));flex:none;box-shadow:0 0 14px rgba(39,196,216,.6)}
+  .logo{width:120px;height:120px;border-radius:30px;background:linear-gradient(135deg,#0f6f86,#27c4d8);display:flex;align-items:center;justify-content:center;font-size:54px;box-shadow:0 0 60px rgba(39,196,216,.5);margin-bottom:24px;animation:float 5s ease-in-out infinite}
+  @keyframes float{50%{transform:translateY(-8px)}}
+  @keyframes shine{to{background-position:250% 0}}
+  .ring{position:absolute;width:520px;height:520px;border-radius:50%;border:1px solid rgba(127,227,240,.25);animation:ring 6s ease-out infinite;pointer-events:none}
+  @keyframes ring{from{transform:scale(.6);opacity:.8}to{transform:scale(1.8);opacity:0}}
+  #bar{position:fixed;left:0;bottom:0;height:4px;background:linear-gradient(90deg,var(--a),var(--b));width:0;transition:width .4s linear}
+  #ctl{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(12px);border-radius:99px;padding:8px 10px;opacity:0;transition:opacity .4s}
+  #deck:hover ~ #ctl,#ctl:hover{opacity:1}
+  #ctl button{background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.22);color:var(--tx);border-radius:99px;padding:9px 16px;font:700 14px system-ui;cursor:pointer}
+  #ctl button.p{background:linear-gradient(120deg,#ffb800,#ffe066);color:#2b1b00;border:0}
+  #count{font:700 13px system-ui;color:var(--mu);min-width:64px;text-align:center}
+  .mock{width:min(300px,70vw);aspect-ratio:9/19;border-radius:36px;border:3px solid rgba(255,255,255,.2);background:#0a1a28;box-shadow:0 30px 60px rgba(0,0,0,.5);overflow:hidden;margin-top:18px;position:relative}
+  .mock .scr{position:absolute;inset:12px;border-radius:26px;background:linear-gradient(170deg,#0c2a3a,#061320);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px}
+  .mock .pill{width:80%;height:34px;border-radius:99px;background:linear-gradient(120deg,#ffb800,#ffe066)}
+  .mock .card{width:86%;height:70px;border-radius:18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12)}
+  .mock .nav{position:absolute;bottom:14px;left:12px;right:12px;height:44px;border-radius:99px;background:rgba(255,255,255,.08);display:flex;justify-content:space-around;align-items:center;font-size:12px;color:var(--mu)}
+  .mock .nav b{color:#2b1b00;background:linear-gradient(120deg,#ffb800,#ffe066);border-radius:99px;padding:6px 10px}
+  .big-emoji{font-size:64px;margin-bottom:6px}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="ring" style="left:50%;top:50%;margin:-260px 0 0 -260px"></div>
+<div id="deck">
+
+  <section class="slide on">
+    <div class="logo">🪲</div>
+    <div class="no">স্বাগতম</div>
+    <h1>STUDY BEETLE</h1>
+    <p class="lead">ইংরেজি উচ্চারণ, বানান ও রিডিং শেখার অনলাইন অ্যাপ। সাজল স্যারের কোর্স, ভিডিও ক্লাস ও পেমেন্ট, সব এক জায়গায়।</p>
+  </section>
+
+  <section class="slide">
+    <div class="no">০১ · শুরু</div>
+    <h2>শুরুর স্ক্রিন ও সাইন আপ</h2>
+    <ul class="pts">
+      <li><span class="dot"></span><span>অ্যাপ খুললে <b>লোগো</b> ও স্যারের পরিচিতি স্ক্রিন আসে</span></li>
+      <li><span class="dot"></span><span>নতুন শিক্ষার্থী <b>নাম, মোবাইল, পাসওয়ার্ড</b> দিয়ে নিবন্ধন করে</span></li>
+      <li><span class="dot"></span><span>আগে থেকে অ্যাকাউন্ট থাকলে <b>ইমেইল বা মোবাইল</b> দিয়ে লগইন</span></li>
+      <li><span class="dot"></span><span><b>Google</b> দিয়েও সাইন ইন করা যায়</span></li>
+      <li><span class="dot"></span><span>পাসওয়ার্ড ভুলে গেলে ইমেইলে <b>রিসেট লিংক</b> যায়</span></li>
+    </ul>
+  </section>
+
+  <section class="slide">
+    <div class="no">০২ · হোম</div>
+    <h2>হোম পেজ: কোর্স খোঁজা</h2>
+    <ul class="pts">
+      <li><span class="dot"></span><span>উপরে <b>ব্যানার স্লাইডার</b>: অফার ও নতুন কোর্সের ছবি</span></li>
+      <li><span class="dot"></span><span><b>স্ট্রিক ও XP</b>: কেনা কোর্স ও লেভেলের হিসাব</span></li>
+      <li><span class="dot"></span><span><b>ক্যাটাগরি</b>: উচ্চারণ, বানান আলাদা করে খোঁজা</span></li>
+      <li><span class="dot"></span><span><b>জনপ্রিয় ও নতুন কোর্স</b>: দাম, ছাড়, লাইক ও শেয়ার সহ</span></li>
+    </ul>
+  </section>
+
+  <section class="slide">
+    <div class="no">০৩ · কোর্স</div>
+    <h2>কোর্স পেজ</h2>
+    <ul class="pts">
+      <li><span class="dot"></span><span>কোর্সের ছবি, দাম ও <b>ছাড়</b></span></li>
+      <li><span class="dot"></span><span><b>কোর্স শুরু করুন</b>: না কেনা থাকলে পেমেন্ট, কেনা থাকলে সরাসরি লেসন</span></li>
+      <li><span class="dot"></span><span>বিবরণ, <b>কোর্স ফিচার</b> ও লেসনের তালিকা</span></li>
+      <li><span class="dot"></span><span><b>লাইক, শেয়ার</b> ও শিক্ষার্থীদের মতামত ও রেটিং</span></li>
+    </ul>
+  </section>
+
+  <section class="slide">
+    <div class="no">০৪ · পেমেন্ট</div>
+    <h2>UPI দিয়ে পেমেন্ট</h2>
+    <ul class="pts">
+      <li><span class="dot"></span><span><b>QR কোড</b> বা UPI আইডি দেখানো হয়</span></li>
+      <li><span class="dot"></span><span>"UPI অ্যাপে খুলুন" বোতামে সরাসরি পেমেন্ট অ্যাপ খোলে</span></li>
+      <li><span class="dot"></span><span>পেমেন্টের পর <b>নাম ও UTR নম্বর</b> দিতে হয়</span></li>
+      <li><span class="dot"></span><span>স্যার যাচাই করে <b>অনুমোদন</b> দেন, বাতিল হলে কারণ শিক্ষার্থী দেখে</span></li>
+    </ul>
+  </section>
+
+  <section class="slide">
+    <div class="no">০৫ · শেখা</div>
+    <h2>আমার শেখা: ভিডিও ক্লাস</h2>
+    <ul class="pts">
+      <li><span class="dot"></span><span>কেনা কোর্সের সব <b>লেসন</b> এখানে</span></li>
+      <li><span class="dot"></span><span>ভিডিওতে ট্যাপ করলে <b>−১০ / +১০, চালান/থামান, স্পিড</b></span></li>
+      <li><span class="dot"></span><span><b>ফুল স্ক্রিন</b> ও <b>লক</b>: ভুল করে কিছু বন্ধ হবে না</span></li>
+      <li><span class="dot"></span><span><b>অগ্রগতির বার</b>: কতটা শেষ হয়েছে তা দেখায়</span></li>
+    </ul>
+  </section>
+
+  <section class="slide">
+    <div class="no">০৬ · সহায়তা</div>
+    <h2>সাপোর্ট ও প্রোফাইল</h2>
+    <ul class="pts">
+      <li><span class="dot"></span><span>সরাসরি <b>WhatsApp</b> ও ইমেইলে যোগাযোগ</span></li>
+      <li><span class="dot"></span><span><b>FAQ</b>: সাধারণ প্রশ্নের উত্তর</span></li>
+      <li><span class="dot"></span><span>প্রোফাইলে <b>ছবি বদলানো</b> (কেটে ঠিক করে নেওয়া যায়)</span></li>
+      <li><span class="dot"></span><span><b>বাংলা/English</b>, ডার্ক/লাইট থিম, পাসওয়ার্ড বদল</span></li>
+    </ul>
+  </section>
+
+  <section class="slide">
+    <div class="no">০৭ · অ্যাডমিন</div>
+    <h2>স্যারের অ্যাডমিন প্যানেল</h2>
+    <ul class="pts">
+      <li><span class="dot"></span><span><b>ড্যাশবোর্ড:</b> আয়, পেন্ডিং পেমেন্ট, নতুন শিক্ষার্থী</span></li>
+      <li><span class="dot"></span><span><b>অর্ডার:</b> অনুমোদন, বাতিল, CSV ডাউনলোড</span></li>
+      <li><span class="dot"></span><span><b>কোর্স:</b> যোগ, সম্পাদনা, YouTube প্লেলিস্ট থেকে লেসন আনা</span></li>
+      <li><span class="dot"></span><span><b>ব্যানার, নোটিশ, সাপোর্ট, সেটিংস</b></span></li>
+    </ul>
+  </section>
+
+  <section class="slide">
+    <div class="no">শেষ</div>
+    <h1 style="font-size:clamp(30px,5vw,60px)">ধন্যবাদ স্যার</h1>
+    <p class="lead">প্রতিটি ফিচার ধাপে ধাপে দেখিয়ে এই অ্যাপ ব্যবহার সহজ করা হয়েছে। শিক্ষার্থীদের জন্য একটি পরিচিতি ভিডিও বানাতে এই পেজটি স্ক্রিন রেকর্ড করতে পারবেন।</p>
+  </section>
+
+</div>
+<div id="bar"></div>
+<div id="ctl">
+  <button id="prev">‹ আগে</button>
+  <span id="count"></span>
+  <button id="play" class="p">▶ চালু</button>
+  <button id="next">পরে ›</button>
+</div>
+<script>
+  const slides=[...document.querySelectorAll('.slide')];
+  let i=0,timer=null,auto=false;
+  const count=document.getElementById('count'),bar=document.getElementById('bar'),play=document.getElementById('play');
+  function show(n){
+    n=(n+slides.length)%slides.length;
+    slides[i].classList.remove('on');slides[i].classList.add('out');
+    const old=slides[i];setTimeout(()=>old.classList.remove('out'),700);
+    i=n;slides[i].classList.add('on');
+    count.textContent=(i+1)+' / '+slides.length;
+    bar.style.width=((i+1)/slides.length*100)+'%';
+  }
+  function start(){auto=true;play.textContent='❚❚ থামান';clearInterval(timer);timer=setInterval(()=>show(i+1),7000)}
+  function stop(){auto=false;play.textContent='▶ চালু';clearInterval(timer)}
+  play.onclick=()=>auto?stop():start();
+  document.getElementById('next').onclick=()=>{show(i+1);if(auto)start()};
+  document.getElementById('prev').onclick=()=>{show(i-1);if(auto)start()};
+  document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){show(i+1);if(auto)start()}if(e.key==='ArrowLeft'){show(i-1);if(auto)start()}if(e.key===' '){e.preventDefault();play.click()}});
+  show(0);
+</script>
+</body>
+</html>
