@@ -1748,6 +1748,11 @@ body.isAdm .nv .ni,body.isAdm .nv .ni.on{flex:0 0 calc((100% - 40px) / 5)!import
 #spl .spn{display:none!important}
 /* bottom bar: even tabs and calm spacing */
 .nv{gap:10px!important}
+
+/* v200: the admin tab stays out of sight in the bar (no sliver at the edge) and appears only when the bar is slid sideways */
+body.isAdm .nv:has(> .ni:nth-child(6)){padding-left:14px!important;padding-right:14px!important;gap:10px!important}
+body.isAdm .nv:has(> .ni:nth-child(6)) > .ni:nth-child(6){margin-left:28px!important;flex:0 0 calc((100% - 50px) / 5)!important;width:calc((100% - 50px) / 5)!important;min-width:calc((100% - 50px) / 5)!important;max-width:calc((100% - 50px) / 5)!important}
+body.isAdm .nv:has(> .ni:nth-child(6)) > .ni:nth-child(-n+5){flex:0 0 calc((100% - 50px) / 5)!important;width:calc((100% - 50px) / 5)!important;min-width:calc((100% - 50px) / 5)!important;max-width:calc((100% - 50px) / 5)!important}
 </style></head><body><div id="boot" aria-hidden="true"><img src="icon-192.png" alt=""><b>STUDY BEETLE</b></div><div class="w" id="app">Loading…</div><div id="rc"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
