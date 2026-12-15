@@ -1550,6 +1550,18 @@ input[type=file]::file-selector-button{margin-right:14px;padding:10px 18px;borde
 .pav img,.av img,.avb img,.card:has(.pav) img{border-radius:50%!important}
 .nv .ni,.nv .ni.on,.nv .ni:hover,.nv .ni:focus{height:64px!important;min-height:64px!important;max-height:64px!important;box-sizing:border-box!important;margin:0!important;transform:none!important;scale:1!important;translate:none!important;padding:8px 4px!important}
 .nv .ni.on svg{width:20px!important;height:20px!important}
+
+/* v173: bottom bar buttons all the same size and smaller; course buy button smaller */
+.nv{padding:6px 8px!important;gap:8px!important;justify-content:space-between!important;align-items:center!important}
+.nv .ni,.nv .ni.on,.nv .ni:hover,.nv .ni:focus,.nv .ni:active{flex:1 1 0!important;flex-grow:1!important;flex-shrink:1!important;flex-basis:0!important;width:auto!important;min-width:0!important;max-width:none!important;height:54px!important;min-height:54px!important;max-height:54px!important;padding:4px 2px!important;margin:0!important;border-radius:18px!important;gap:2px!important;transform:none!important;scale:1!important;box-sizing:border-box!important}
+.nv .ni svg,.nv .ni.on svg{width:18px!important;height:18px!important}
+.nv .ni span,.nv .ni b,.nv .ni small{font-size:9.5px!important;line-height:1.1!important}
+.cc2 .tr > :nth-child(n+3):not(.off) button{width:auto!important;min-width:150px!important;padding:9px 20px!important;font:800 13px var(--hd)!important;border-radius:99px!important;justify-self:end!important}
+.cc2 .tr > :nth-child(n+3):not(.off){justify-self:end!important}
+
+/* v174: course buy button keeps its long shape, slightly shorter, with a small label */
+.cc2 .tr > :nth-child(n+3):not(.off){justify-self:stretch!important;grid-column:1 / -1!important}
+.cc2 .tr > :nth-child(n+3):not(.off) button{width:100%!important;min-width:0!important;padding:9px 20px!important;font:800 14px var(--hd)!important;border-radius:99px!important;justify-self:stretch!important}
 </style></head><body><div id="boot" aria-hidden="true"><img src="icon-192.png" alt=""><b>STUDY BEETLE</b></div><div class="w" id="app">Loading…</div><div id="rc"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
