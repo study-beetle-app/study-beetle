@@ -1580,6 +1580,18 @@ input[type=file]::file-selector-button{margin-right:14px;padding:10px 18px;borde
 .nv{overflow-x:auto!important;overflow-y:hidden!important;justify-content:flex-start!important;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch;gap:8px!important}
 .nv::-webkit-scrollbar{display:none}
 .nv .ni,.nv .ni.on,.nv .ni:hover,.nv .ni:focus,.nv .ni:active{flex:0 0 70px!important;width:70px!important;min-width:70px!important;max-width:70px!important;scroll-snap-align:center}
+
+/* v177: student bar fits the screen like the reference (five equal tabs); the admin bar (six tabs) slides */
+.nv:not(:has(> .ni:nth-child(6))){overflow:visible!important;justify-content:space-between!important}
+.nv:not(:has(> .ni:nth-child(6))) .ni,.nv:not(:has(> .ni:nth-child(6))) .ni.on{flex:1 1 0!important;width:auto!important;min-width:0!important;max-width:none!important}
+/* FAQ: airy spacing so no two questions touch, softer premium cards */
+details{margin:16px 0!important;padding:18px 22px!important;border-radius:26px!important}
+details + details{margin-top:18px!important}
+details summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 0}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";flex:none;width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(127,227,240,.25),rgba(39,196,216,.08));color:#7fe3f0;font:800 18px system-ui;transition:transform .3s ease}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:14px 0 2px;line-height:1.75;color:var(--mu);font-size:14.5px}
 </style></head><body><div id="boot" aria-hidden="true"><img src="icon-192.png" alt=""><b>STUDY BEETLE</b></div><div class="w" id="app">Loading…</div><div id="rc"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
