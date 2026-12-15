@@ -1779,6 +1779,14 @@ body:not(.isAdm) .nv > .ni,body.isAdm .nv:has(> .ni:nth-child(6)) > .ni:nth-chil
 #bye .byt{letter-spacing:.3px!important;text-shadow:0 0 14px rgba(127,227,240,.15)!important}
 #bye .bys{font-weight:600!important;letter-spacing:4px!important}
 body:not(.isAdm) .nv > .ni{flex:1 1 0!important;width:auto!important;min-width:0!important}
+
+/* v206: FINAL bottom bar. Five equal tabs fill the bar for everyone; the admin tab (sixth) sits beyond the edge and appears only when the bar is slid sideways. */
+html body .nv{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;padding:8px 14px!important;overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:x mandatory!important;scrollbar-width:none!important;-webkit-overflow-scrolling:touch!important}
+html body .nv::-webkit-scrollbar{display:none!important}
+html body .nv > .ni{flex:0 0 calc((100% - 40px) / 5)!important;width:calc((100% - 40px) / 5)!important;min-width:calc((100% - 40px) / 5)!important;max-width:calc((100% - 40px) / 5)!important;height:50px!important;min-height:50px!important;max-height:50px!important;margin:0!important;padding:4px 2px!important;border-radius:16px!important;scroll-snap-align:start!important;transform:none!important;scale:1!important;box-shadow:none!important}
+html body .nv > .ni:nth-child(6){margin-left:28px!important}
+html body .nv > .ni svg{width:18px!important;height:18px!important}
+html body .nv > .ni span,html body .nv > .ni b,html body .nv > .ni small{font-size:9.5px!important;line-height:1.15!important}
 </style></head><body><div id="boot" aria-hidden="true"><img src="icon-192.png" alt=""><b>STUDY BEETLE</b></div><div class="w" id="app">Loading…</div><div id="rc"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
