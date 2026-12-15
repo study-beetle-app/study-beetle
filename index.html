@@ -1642,6 +1642,13 @@ body.isAdm .nv .ni,body.isAdm .nv .ni.on{flex:0 0 calc((100% - 40px) / 5)!import
 .bybdg{position:absolute;right:-10px;bottom:-10px;width:64px;height:64px;border-radius:50%;overflow:hidden;border:3px solid #0b3a50;box-shadow:0 10px 22px rgba(0,0,0,.45)}
 .bybdg img{width:100%;height:100%;object-fit:cover;display:block}
 body:not(.isAdm) .nv .ni:nth-child(6){display:none!important}
+
+/* v184: logout screen stacks the logo, then the thank-you text under it, centred */
+#bye{flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important}
+#bye .byb{width:min(92vw,420px)!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;padding:24px!important;text-align:center!important}
+#bye .byt{width:100%!important;font:800 24px var(--hd)!important;line-height:1.35!important;margin-top:26px!important;text-align:center!important;white-space:normal!important}
+#bye .bys{width:100%!important;letter-spacing:5px!important;margin-top:12px!important;text-align:center!important;white-space:normal!important}
+#bye .bysir{margin-top:0!important}
 </style></head><body><div id="boot" aria-hidden="true"><img src="icon-192.png" alt=""><b>STUDY BEETLE</b></div><div class="w" id="app">Loading…</div><div id="rc"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
