@@ -1695,11 +1695,16 @@ body.isAdm .nv:has(> .ni:nth-child(6)) > .ni{flex:0 0 calc((100% - 40px) / 5)!im
 
 /* v190: logout keeps the photo circle and the thank-you text; the app logo is clearly visible under it */
 #bye .bysir{display:flex!important;flex-direction:column!important;align-items:center!important}
-#bye .bylg{width:96px!important;height:96px!important;margin-top:22px!important;border-radius:26px!important;overflow:hidden!important;box-shadow:0 14px 30px rgba(0,0,0,.4),0 0 40px rgba(127,227,240,.35)!important;background:transparent!important}
-#bye .bylg img{width:100%!important;height:100%!important;object-fit:contain!important;display:block!important}
+
+
 #bye .bys{font:700 15px var(--hd)!important;letter-spacing:3px!important}
 /* opening screen: the app logo is shown clearly */
-.alogo2 svg{width:120px!important;height:120px!important;filter:drop-shadow(0 16px 34px rgba(39,196,216,.45))}
+
+
+/* v192: the bottom bar is a little smaller */
+.nv .ni,.nv .ni.on,.nv .ni:hover,.nv .ni:focus,.nv .ni:active{height:48px!important;min-height:48px!important;max-height:48px!important;border-radius:16px!important}
+.nv .ni svg,.nv .ni.on svg{width:17px!important;height:17px!important}
+.nv .ni span,.nv .ni b,.nv .ni small{font-size:9px!important}
 </style></head><body><div id="boot" aria-hidden="true"><img src="icon-192.png" alt=""><b>STUDY BEETLE</b></div><div class="w" id="app">Loading…</div><div id="rc"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -2022,7 +2027,7 @@ document.addEventListener("click",async e=>{if(e.target.closest("a.pdf"))return;
  else if((a==="pay"||a==="bn"||a==="sub")&&needV()){lcAlert(S.lang==="bn"?"আগে ইমেইল ভেরিফাই করুন (ইনবক্স বা স্প্যাম দেখুন)":"Please verify your email first (check inbox or spam)");return}
  else if(a==="lang")S.lang=S.lang==="bn"?"en":"bn";
  else if(a==="lt")S.lt=id;
- else if(a==="out"){try{sessionStorage.removeItem("lc_w")}catch(_){}const bye=document.createElement("div");bye.id="bye";bye.innerHTML='<div class="byb"><div class="byp"><div class="bysir"><div class="byphoto"><img src="sajal.jpg" alt="Sajal Sir"></div><div class="bylg"><img src="logo-512-rounded.png" alt="STUDY BEETLE"></div></div><div class=\"byt\">ধন্যবাদ! আবার দেখা হবে</div><div class=\"bys\">STUDY BEETLE APP</div>';document.body.appendChild(bye);setTimeout(async()=>{try{await signOut(auth)}catch(_){}location.reload()},1900);return}
+ else if(a==="out"){try{sessionStorage.removeItem("lc_w")}catch(_){}const bye=document.createElement("div");bye.id="bye";bye.innerHTML='<div class="byb"><div class="byp"><div class="bysir"><div class="byphoto"><img src="sajal.jpg" alt="Sajal Sir"></div></div><div class=\"byt\">ধন্যবাদ! আবার দেখা হবে</div><div class=\"bys\">STUDY BEETLE</div>';document.body.appendChild(bye);setTimeout(async()=>{try{await signOut(auth)}catch(_){}location.reload()},1900);return}
  else if(a==="sb"){S.sb=S.sb?0:1;const d=document.querySelector(".dr"),o=document.querySelector(".ov");if(d)d.classList.toggle("on",!!S.sb);document.body.classList.toggle("sbOpen",!!S.sb);if(o)o.classList.toggle("on",!!S.sb);return}
  else if(a==="nt")S.view="notes";
  else if(a==="so")S.view="social";
