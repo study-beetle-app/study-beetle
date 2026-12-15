@@ -1618,6 +1618,11 @@ body:has(.auth) .nv,body:has(.authp) .nv,body:has(.md) .nv,body:has(#pcrop) .nv,
 #bye .byt{font:800 22px var(--hd);letter-spacing:.3px}
 #bye .bys{letter-spacing:4px;font-weight:700}
 .nv:has(> .ni:nth-child(6)){padding:10px 16px!important;gap:8px!important}
+
+/* v181: the bottom bar is the same for everyone (five tabs, as in the reference); the admin panel opens from the side menu and the profile page */
+.nv .ni:nth-child(6){display:none!important}
+.nv:has(> .ni:nth-child(6)){overflow:visible!important;justify-content:space-between!important;padding:10px 12px!important;gap:10px!important}
+.nv:has(> .ni:nth-child(6)) .ni,.nv:has(> .ni:nth-child(6)) .ni.on{flex:1 1 0!important;width:auto!important;min-width:0!important;max-width:none!important}
 </style></head><body><div id="boot" aria-hidden="true"><img src="icon-192.png" alt=""><b>STUDY BEETLE</b></div><div class="w" id="app">Loading…</div><div id="rc"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
