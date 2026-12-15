@@ -1681,6 +1681,11 @@ label.btn,button[data-a="pph"]{height:36px!important;min-width:132px!important;p
 .byphoto img{width:100%;height:100%;object-fit:cover;display:block}
 .bylg{width:58px;height:58px;margin-top:18px;border-radius:18px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.35)}
 .bylg img{width:100%;height:100%;object-fit:contain;display:block}
+
+/* v189: the admin tab is off-screen in the bar until you slide; the other five keep the reference size */
+body.isAdm .nv:has(> .ni:nth-child(6)){overflow-x:auto!important;overflow-y:hidden!important;justify-content:flex-start!important;scroll-snap-type:x mandatory;scrollbar-width:none;gap:8px!important;padding:10px 12px!important}
+body.isAdm .nv:has(> .ni:nth-child(6))::-webkit-scrollbar{display:none}
+body.isAdm .nv:has(> .ni:nth-child(6)) > .ni{flex:0 0 calc((100% - 40px) / 5)!important;width:calc((100% - 40px) / 5)!important;min-width:calc((100% - 40px) / 5)!important;max-width:calc((100% - 40px) / 5)!important;scroll-snap-align:start}
 </style></head><body><div id="boot" aria-hidden="true"><img src="icon-192.png" alt=""><b>STUDY BEETLE</b></div><div class="w" id="app">Loading…</div><div id="rc"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
