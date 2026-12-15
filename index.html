@@ -1740,6 +1740,14 @@ body.isAdm .nv .ni,body.isAdm .nv .ni.on{flex:0 0 calc((100% - 40px) / 5)!import
 #bye .byp,#bye .bysir{width:100%!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;margin:0 auto!important}
 #bye .byphoto{width:min(62vw,240px)!important;height:min(62vw,240px)!important;border-radius:50%!important;margin:0 auto!important;overflow:hidden!important;box-shadow:0 10px 24px rgba(0,0,0,.25)!important}
 #bye .byt,#bye .bys{width:100%!important;text-align:center!important;margin-left:0!important;margin-right:0!important}
+
+/* v199: opening screen in a calm, professional style: soft glow, clean gradient text, no flicker */
+#spl .spp{box-shadow:0 8px 22px rgba(0,0,0,.3),0 0 0 6px rgba(127,227,240,.08)!important}
+#spl .spw2{animation:spUp .7s .25s both!important;letter-spacing:6px!important;opacity:.85!important;text-shadow:0 0 10px rgba(127,227,240,.18)!important}
+#spl .spw3{animation:spUp .7s .4s both!important;background:linear-gradient(90deg,#e8fbff,#7fe3f0 60%,#e9f7c2)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;filter:drop-shadow(0 0 8px rgba(127,227,240,.22))!important;letter-spacing:3px!important}
+#spl .spn{display:none!important}
+/* bottom bar: even tabs and calm spacing */
+.nv{gap:10px!important}
 </style></head><body><div id="boot" aria-hidden="true"><img src="icon-192.png" alt=""><b>STUDY BEETLE</b></div><div class="w" id="app">Loading…</div><div id="rc"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
