@@ -1686,6 +1686,20 @@ label.btn,button[data-a="pph"]{height:36px!important;min-width:132px!important;p
 body.isAdm .nv:has(> .ni:nth-child(6)){overflow-x:auto!important;overflow-y:hidden!important;justify-content:flex-start!important;scroll-snap-type:x mandatory;scrollbar-width:none;gap:8px!important;padding:10px 12px!important}
 body.isAdm .nv:has(> .ni:nth-child(6))::-webkit-scrollbar{display:none}
 body.isAdm .nv:has(> .ni:nth-child(6)) > .ni{flex:0 0 calc((100% - 40px) / 5)!important;width:calc((100% - 40px) / 5)!important;min-width:calc((100% - 40px) / 5)!important;max-width:calc((100% - 40px) / 5)!important;scroll-snap-align:start}
+
+/* v190: the opening screen shows the app logo (no wrong photo); the logout shows Sajal Sir's photo with a clearly visible logo below */
+#spl .spp img{width:100%!important;height:100%!important;object-fit:contain!important;border-radius:0!important;padding:12px!important;background:transparent!important}
+.bysir{gap:0}
+.bylg{width:104px!important;height:104px!important;margin-top:20px!important;border-radius:26px!important;overflow:hidden!important;background:#0b3a50!important;box-shadow:0 0 0 3px rgba(127,227,240,.35),0 14px 30px rgba(0,0,0,.45)!important;display:flex;align-items:center;justify-content:center}
+.bylg img{width:100%!important;height:100%!important;object-fit:contain!important;display:block}
+
+/* v190: logout keeps the photo circle and the thank-you text; the app logo is clearly visible under it */
+#bye .bysir{display:flex!important;flex-direction:column!important;align-items:center!important}
+#bye .bylg{width:96px!important;height:96px!important;margin-top:22px!important;border-radius:26px!important;overflow:hidden!important;box-shadow:0 14px 30px rgba(0,0,0,.4),0 0 40px rgba(127,227,240,.35)!important;background:transparent!important}
+#bye .bylg img{width:100%!important;height:100%!important;object-fit:contain!important;display:block!important}
+#bye .bys{font:700 15px var(--hd)!important;letter-spacing:3px!important}
+/* opening screen: the app logo is shown clearly */
+.alogo2 svg{width:120px!important;height:120px!important;filter:drop-shadow(0 16px 34px rgba(39,196,216,.45))}
 </style></head><body><div id="boot" aria-hidden="true"><img src="icon-192.png" alt=""><b>STUDY BEETLE</b></div><div class="w" id="app">Loading…</div><div id="rc"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -2008,7 +2022,7 @@ document.addEventListener("click",async e=>{if(e.target.closest("a.pdf"))return;
  else if((a==="pay"||a==="bn"||a==="sub")&&needV()){lcAlert(S.lang==="bn"?"আগে ইমেইল ভেরিফাই করুন (ইনবক্স বা স্প্যাম দেখুন)":"Please verify your email first (check inbox or spam)");return}
  else if(a==="lang")S.lang=S.lang==="bn"?"en":"bn";
  else if(a==="lt")S.lt=id;
- else if(a==="out"){try{sessionStorage.removeItem("lc_w")}catch(_){}const bye=document.createElement("div");bye.id="bye";bye.innerHTML='<div class="byb"><div class="byp"><div class="bysir"><div class="byphoto"><img src="sajal.jpg" alt="Sajal Sir"></div><div class="bylg"><img src="logo-512-rounded.png" alt="STUDY BEETLE"></div></div>';document.body.appendChild(bye);setTimeout(async()=>{try{await signOut(auth)}catch(_){}location.reload()},1900);return}
+ else if(a==="out"){try{sessionStorage.removeItem("lc_w")}catch(_){}const bye=document.createElement("div");bye.id="bye";bye.innerHTML='<div class="byb"><div class="byp"><div class="bysir"><div class="byphoto"><img src="sajal.jpg" alt="Sajal Sir"></div><div class="bylg"><img src="logo-512-rounded.png" alt="STUDY BEETLE"></div></div><div class=\"byt\">ধন্যবাদ! আবার দেখা হবে</div><div class=\"bys\">STUDY BEETLE APP</div>';document.body.appendChild(bye);setTimeout(async()=>{try{await signOut(auth)}catch(_){}location.reload()},1900);return}
  else if(a==="sb"){S.sb=S.sb?0:1;const d=document.querySelector(".dr"),o=document.querySelector(".ov");if(d)d.classList.toggle("on",!!S.sb);document.body.classList.toggle("sbOpen",!!S.sb);if(o)o.classList.toggle("on",!!S.sb);return}
  else if(a==="nt")S.view="notes";
  else if(a==="so")S.view="social";
@@ -2191,7 +2205,7 @@ document.addEventListener("fullscreenchange",()=>document.body.classList.toggle(
 window.nextLes=()=>{const c=S.courses.find(x=>x.id===S.cur);if(!c)return;const f=flatOf(c),i=f.findIndex(l=>l.id===S.lv);if(i>=0&&f[i+1]){S.lv=f[i+1].id;setLast();render()}};
 window.addEventListener("message",e=>{if(!/youtube/.test(e.origin||""))return;let d;try{d=typeof e.data==="string"?JSON.parse(e.data):e.data}catch(_){return}if(d&&d.event==="infoDelivery"&&d.info&&d.info.playerState===0&&S.view==="learn")nextLes()});
 setInterval(()=>{document.querySelectorAll("iframe.yt").forEach(f=>{try{f.contentWindow.postMessage(JSON.stringify({event:"listening"}),"*")}catch(_){}})},2000);
-try{if(!sessionStorage.getItem("sb_spl")){sessionStorage.setItem("sb_spl","1");const sp=document.createElement("div");sp.id="spl";sp.innerHTML='<div class="sp-aur"></div><div class="sp-spark"></div><button class="spk" type="button">Skip ›</button><div class="spb"><div class="spp"><img src="intro.jpg" alt="STUDY BEETLE"></div><div class="spw2">Welcome to</div><div class="spw3">STUDY BEETLE APP</div><div class="spn"></div></div>';document.body.appendChild(sp);const go=()=>{if(!sp.isConnected||sp.classList.contains("out"))return;sp.classList.add("out");setTimeout(()=>sp.remove(),400)};sp.querySelector(".spk").addEventListener("click",e=>{e.stopPropagation();go()});sp.addEventListener("click",()=>{if(document.body.classList.contains("isAdm"))go()});setTimeout(go,3300)}}catch(_){}
+try{if(!sessionStorage.getItem("sb_spl")){sessionStorage.setItem("sb_spl","1");const sp=document.createElement("div");sp.id="spl";sp.innerHTML='<div class="sp-aur"></div><div class="sp-spark"></div><button class="spk" type="button">Skip ›</button><div class="spb"><div class="spp"><img src="logo-512-rounded.png" alt="STUDY BEETLE"></div><div class="spw2">Welcome to</div><div class="spw3">STUDY BEETLE APP</div><div class="spn"></div></div>';document.body.appendChild(sp);const go=()=>{if(!sp.isConnected||sp.classList.contains("out"))return;sp.classList.add("out");setTimeout(()=>sp.remove(),400)};sp.querySelector(".spk").addEventListener("click",e=>{e.stopPropagation();go()});sp.addEventListener("click",()=>{if(document.body.classList.contains("isAdm"))go()});setTimeout(go,3300)}}catch(_){}
 setInterval(()=>{if(S.view==="home"&&!S.wmShow&&!S.sb&&!S.authPop)slide(S.bi+1)},4500);
 </script>
 <script>
