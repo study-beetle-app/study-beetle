@@ -1730,6 +1730,16 @@ body.isAdm .nv .ni,body.isAdm .nv .ni.on{flex:0 0 calc((100% - 40px) / 5)!import
 .nv{gap:10px!important;padding:8px 12px!important}
 .nv .ni svg,.nv .ni.on svg{width:18px!important;height:18px!important}
 .nv .ni span,.nv .ni b,.nv .ni small{font-size:9.5px!important;line-height:1.15!important}
+
+/* v198: opening and logout photos are the same size; softer glow on the opening; logout centred */
+#spl .spp{width:min(62vw,240px)!important;height:min(62vw,240px)!important;aspect-ratio:1/1!important;border-radius:50%!important;box-shadow:0 10px 24px rgba(0,0,0,.25)!important;border:3px solid rgba(127,227,240,.45)!important;background:transparent!important}
+#spl .spp::before,#spl .spp::after,#spl .sp-aur,#spl .sp-spark{display:none!important}
+#spl .spp img{border-radius:50%!important}
+#bye{position:fixed!important;inset:0!important;left:0!important;right:0!important;top:0!important;bottom:0!important;width:100%!important;height:100%!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;padding:0!important;text-align:center!important}
+#bye .byb{position:static!important;transform:none!important;left:auto!important;right:auto!important;margin:0 auto!important;width:min(92vw,420px)!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;padding:0 20px!important;text-align:center!important}
+#bye .byp,#bye .bysir{width:100%!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;margin:0 auto!important}
+#bye .byphoto{width:min(62vw,240px)!important;height:min(62vw,240px)!important;border-radius:50%!important;margin:0 auto!important;overflow:hidden!important;box-shadow:0 10px 24px rgba(0,0,0,.25)!important}
+#bye .byt,#bye .bys{width:100%!important;text-align:center!important;margin-left:0!important;margin-right:0!important}
 </style></head><body><div id="boot" aria-hidden="true"><img src="icon-192.png" alt=""><b>STUDY BEETLE</b></div><div class="w" id="app">Loading…</div><div id="rc"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -2189,7 +2199,7 @@ onAuthStateChanged(auth,u=>{S.ready=1;SUBS.splice(0).forEach(f=>f());
  if(!u){S.uid=null;signInAnonymously(auth).catch(()=>{S.anonFail=1;render()});render();return}
  const an=u.isAnonymous;
  if(S.wasAnon&&!an){try{sessionStorage.removeItem("lc_w")}catch(_){}S.wmDone=0;S.wmShow=0}
- S.wasAnon=an;S.authPop=0;S.uid=u.uid;S.prog={};S.reqs=[];S.allReq=[];S.allGr={};S.grants={};S.loaded=0;S.mk=0;S.owner=null;S.adm=[];S.admLoaded=0;S.ownerLoaded=0;S.admin=false;
+ S.wasAnon=an;S.authPop=0;S.uid=u.uid;if(!an){S.justLogged=1;S.view="home"}S.prog={};S.reqs=[];S.allReq=[];S.allGr={};S.grants={};S.loaded=0;S.mk=0;S.owner=null;S.adm=[];S.admLoaded=0;S.ownerLoaded=0;S.admin=false;
  let st=0;
  const mk=async()=>{if(an)return;if(!me()&&!S.mk){S.mk=1;if(S.wcons!==undefined){try{await db.doc("waOpt/"+S.uid).set({optIn:!!S.wcons,ts:Date.now(),phone:S.ph||"",src:"signup"})}catch(_){}}await db.doc("requests/"+S.uid).set({name:S.pn||u.displayName||"Student",phone:S.ph||((u.email||"").endsWith("@lastchance.app")?u.email.slice(2,12):""),joined:Date.now(),reqs:{}})}};
  db.doc("settings/main").onSnapshot(x=>{{const d=x.exists?x.data():{};d.appName="STUDY BEETLE";S.set={upi:"suvojeetsingha7@okicici",payee:"Suvojeet Singha",...d,wa:typeof d.wa==="string"?d.wa:"919434345989"};if(d.wa&&typeof d.wa==="object"&&!d.waAuto)S.set.waAuto=d.wa}render()});
@@ -2202,7 +2212,7 @@ db.collection("outline").onSnapshot(y=>{y.docs.forEach(d=>S.out[d.id]=norm(d.dat
  db.collection("banners").onSnapshot(y=>{S.bn=y.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>ordOf(a)-ordOf(b));render()});
  db.collection("courses").onSnapshot(x=>{const all=x.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.order||0)-(b.order||0));S.courses=all.filter(c=>!c.del);S.trash=all.filter(c=>c.del);if(!S.dl&&location.hash.startsWith("#c=")){S.dl=1;const cid=decodeURIComponent(location.hash.slice(3));if(S.courses.some(c=>c.id===cid)){S.cur=cid;S.prev="home";S.view="course"}}render()});
  db.doc("grants/"+S.uid).onSnapshot(x=>{S.grants[S.uid]=x.exists?x.data().ids||[]:[];render()});
- const upd=()=>{S.admin=!an&&(S.owner===S.uid||S.adm.includes(S.uid));document.body.classList.toggle("isAdm",!!S.admin);
+ const upd=()=>{S.admin=!an&&(S.owner===S.uid||S.adm.includes(S.uid));document.body.classList.toggle("isAdm",!!S.admin);if(S.justLogged&&S.ownerLoaded&&S.admLoaded){S.justLogged=0;if(S.admin)S.view="admin"}
   if(!st&&S.ownerLoaded&&S.admLoaded){st=1;
    if(S.admin){
     db.collection("requests").onSnapshot(y=>{S.allReq=y.docs.map(d=>({id:d.id,...d.data()}));S.reqs=S.allReq;S.loaded=1;mk();render()});
