@@ -1672,6 +1672,15 @@ body.isAdm .nv .ni:nth-child(6){display:flex!important}
 body.isAdm .nv{overflow-x:auto!important;justify-content:flex-start!important;gap:8px!important;scroll-snap-type:x mandatory;scrollbar-width:none}
 body.isAdm .nv::-webkit-scrollbar{display:none}
 body.isAdm .nv .ni,body.isAdm .nv .ni.on{flex:0 0 calc((100% - 40px) / 5)!important;width:calc((100% - 40px) / 5)!important;min-width:calc((100% - 40px) / 5)!important;max-width:calc((100% - 40px) / 5)!important;scroll-snap-align:start}
+
+/* v188: admin tab sits in the sliding bar only (hidden until you slide); smaller profile photo buttons; logout shows Sajal Sir's photo with the logo below */
+body.isAdm .nv:has(> .ni:nth-child(6)) .ni,body.isAdm .nv:has(> .ni:nth-child(6)) .ni.on{flex:0 0 calc((100% - 40px) / 5)!important;width:calc((100% - 40px) / 5)!important;min-width:calc((100% - 40px) / 5)!important;max-width:calc((100% - 40px) / 5)!important}
+label.btn,button[data-a="pph"]{height:36px!important;min-width:132px!important;padding:0 14px!important;font-size:11.5px!important}
+.bysir{display:flex!important;flex-direction:column!important;align-items:center;gap:0}
+.byphoto{width:176px;height:176px;border-radius:50%;overflow:hidden;border:4px solid rgba(127,227,240,.55);box-shadow:0 20px 50px rgba(0,0,0,.4),0 0 60px rgba(127,227,240,.35)}
+.byphoto img{width:100%;height:100%;object-fit:cover;display:block}
+.bylg{width:58px;height:58px;margin-top:18px;border-radius:18px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.bylg img{width:100%;height:100%;object-fit:contain;display:block}
 </style></head><body><div id="boot" aria-hidden="true"><img src="icon-192.png" alt=""><b>STUDY BEETLE</b></div><div class="w" id="app">Loading…</div><div id="rc"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -1994,7 +2003,7 @@ document.addEventListener("click",async e=>{if(e.target.closest("a.pdf"))return;
  else if((a==="pay"||a==="bn"||a==="sub")&&needV()){lcAlert(S.lang==="bn"?"আগে ইমেইল ভেরিফাই করুন (ইনবক্স বা স্প্যাম দেখুন)":"Please verify your email first (check inbox or spam)");return}
  else if(a==="lang")S.lang=S.lang==="bn"?"en":"bn";
  else if(a==="lt")S.lt=id;
- else if(a==="out"){try{sessionStorage.removeItem("lc_w")}catch(_){}const bye=document.createElement("div");bye.id="bye";bye.innerHTML='<div class="byb"><div class="byp"><div class="bysir"><div class="bylogo"><img src="logo-512-rounded.png" alt="STUDY BEETLE"></div></div>';document.body.appendChild(bye);setTimeout(async()=>{try{await signOut(auth)}catch(_){}location.reload()},1900);return}
+ else if(a==="out"){try{sessionStorage.removeItem("lc_w")}catch(_){}const bye=document.createElement("div");bye.id="bye";bye.innerHTML='<div class="byb"><div class="byp"><div class="bysir"><div class="byphoto"><img src="sajal.jpg" alt="Sajal Sir"></div><div class="bylg"><img src="logo-512-rounded.png" alt="STUDY BEETLE"></div></div>';document.body.appendChild(bye);setTimeout(async()=>{try{await signOut(auth)}catch(_){}location.reload()},1900);return}
  else if(a==="sb"){S.sb=S.sb?0:1;const d=document.querySelector(".dr"),o=document.querySelector(".ov");if(d)d.classList.toggle("on",!!S.sb);document.body.classList.toggle("sbOpen",!!S.sb);if(o)o.classList.toggle("on",!!S.sb);return}
  else if(a==="nt")S.view="notes";
  else if(a==="so")S.view="social";
