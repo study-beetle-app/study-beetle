@@ -1660,6 +1660,9 @@ body.isAdm .nv{overflow-x:auto!important;justify-content:space-between!important
 body.isAdm .nv::-webkit-scrollbar{display:none}
 body.isAdm .nv .ni,body.isAdm .nv .ni.on{flex:1 1 0!important;width:auto!important;min-width:56px!important;max-width:none!important}
 body:not(.isAdm) .nv .ni:nth-child(6){display:none!important}
+
+/* v186: admin tab follows the admin flag wherever it is set; six tabs fit, the bar slides when space is short */
+body.isAdm .nv .ni:nth-child(6){display:flex!important}
 </style></head><body><div id="boot" aria-hidden="true"><img src="icon-192.png" alt=""><b>STUDY BEETLE</b></div><div class="w" id="app">Loading…</div><div id="rc"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
