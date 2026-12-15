@@ -1541,6 +1541,15 @@ input[type=file]::file-selector-button{margin-right:14px;padding:10px 18px;borde
 .nv .ni,.nv .ni.on,.nv .ni:hover{transform:none!important;scale:1!important;translate:none!important;margin-top:0!important;margin-bottom:0!important}
 .nv .ni.on{min-height:inherit!important;max-height:inherit!important;height:auto}
 .nv .ni:active{transform:scale(.96)!important}
+
+/* v172: payment page fixed (avatars stay small and round, QR is sized properly); profile photo stays a circle; bottom bar buttons all the same size and place */
+.qrc img.payav{width:58px!important;height:58px!important;border-radius:50%!important;object-fit:cover!important;box-shadow:0 6px 16px rgba(0,0,0,.25)!important;display:block;margin:0 auto!important}
+.qrc img.qrav{width:40px!important;height:40px!important;border-radius:50%!important;object-fit:cover!important;display:inline-block;vertical-align:middle;margin-right:10px!important;box-shadow:0 4px 12px rgba(0,0,0,.25)!important}
+.qrc > img[alt="QR"]{display:block;width:100%!important;max-width:280px!important;height:auto!important;margin:12px auto!important;border-radius:20px!important;box-shadow:none!important}
+.qrc .qrt{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px}
+.pav img,.av img,.avb img,.card:has(.pav) img{border-radius:50%!important}
+.nv .ni,.nv .ni.on,.nv .ni:hover,.nv .ni:focus{height:64px!important;min-height:64px!important;max-height:64px!important;box-sizing:border-box!important;margin:0!important;transform:none!important;scale:1!important;translate:none!important;padding:8px 4px!important}
+.nv .ni.on svg{width:20px!important;height:20px!important}
 </style></head><body><div id="boot" aria-hidden="true"><img src="icon-192.png" alt=""><b>STUDY BEETLE</b></div><div class="w" id="app">Loading…</div><div id="rc"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
