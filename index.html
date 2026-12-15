@@ -1644,7 +1644,7 @@ function renderInner(){
  qWelcome();h+=verH();if(S.view==="admin")h+=adminV();else if(S.view==="course")h+=courseV2();else if(S.view==="learn")h+=learnV();else if(S.view==="pay")h+=payV();else if(S.view==="notes")h+=notesV();else if(S.view==="social")h+=socialV();else if(S.view==="help")h+=helpV();else if(S.view==="all")h+=allV();else if(S.view==="my")h+=myV();else if(S.view==="prof")h+=profileV2();else if(S.view==="ntf")h+=notifV();else h+=homeV2();
  if(!S.wmDone&&S.ownerLoaded&&!S.admin&&!isAnon()&&S.courses.length){let d=0;try{d=sessionStorage.getItem("lc_w")}catch(_){}if(d)S.wmDone=1;else S.wmShow=1}
  const chv=S.lastView!==S.view;S.lastView=S.view;if(chv){S.anim=1;A.classList.add("enter");clearTimeout(S.et);S.et=setTimeout(()=>A.classList.remove("enter"),800)}
- A.innerHTML=h+((S.view==="learn"||S.view==="pay")?"":nav())+(S.wmShow&&!S.admin&&!isAnon()?welcomeH():"")+sbH()+(S.authPop&&isAnon()?loginV()+(S.pol?polH():""):"")+wapvH()+cropH();
+ A.innerHTML=h+((S.view==="learn"||S.view==="pay"||(S.authPop&&isAnon()))?"":nav())+(S.wmShow&&!S.admin&&!isAnon()?welcomeH():"")+sbH()+(S.authPop&&isAnon()?loginV()+(S.pol?polH():""):"")+wapvH()+cropH();
  if(S.view==="pay")qr();
  if(S.crop)cropDraw();
  
