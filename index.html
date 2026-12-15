@@ -1496,6 +1496,13 @@ body.sbOpen .dr{top:0!important;bottom:0!important;height:100%!important;max-hei
 body.sbOpen .nv{display:none!important}
 body.sbOpen .ov{opacity:1;pointer-events:auto}
 body.sbOpen .dr{transform:none!important}
+
+/* v167: the side menu sits above the bottom bar and covers the full height, so the bar is always hidden behind it when the menu is open */
+.nv{z-index:60!important}
+.ov{z-index:399!important}
+.dr{z-index:400!important;top:0!important;bottom:0!important;height:100%!important;max-height:100%!important}
+body.sbOpen .nv{display:flex!important;visibility:visible!important;pointer-events:auto!important}
+body:has(.dr.on) .nv{display:flex!important;visibility:visible!important}
 </style></head><body><div id="boot" aria-hidden="true"><img src="icon-192.png" alt=""><b>STUDY BEETLE</b></div><div class="w" id="app">Loading…</div><div id="rc"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
