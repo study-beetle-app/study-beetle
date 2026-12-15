@@ -1512,6 +1512,11 @@ body:has(.dr.on) .nv{display:flex!important;visibility:visible!important}
 }
 .ov{animation:none!important}
 .ov:not(.on){pointer-events:none}
+
+/* v169: premium side menu: swipe left to close, swipe from the left edge to open, a grab handle */
+.dr{overflow-y:auto}
+.dr::after{content:"";position:absolute;right:7px;top:50%;width:4px;height:56px;margin-top:-28px;border-radius:4px;background:linear-gradient(180deg,rgba(127,227,240,.1),rgba(127,227,240,.55),rgba(127,227,240,.1));pointer-events:none}
+.dr.drag{transition:none!important}
 </style></head><body><div id="boot" aria-hidden="true"><img src="icon-192.png" alt=""><b>STUDY BEETLE</b></div><div class="w" id="app">Loading…</div><div id="rc"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -2019,4 +2024,32 @@ window.addEventListener("message",e=>{if(!/youtube/.test(e.origin||""))return;le
 setInterval(()=>{document.querySelectorAll("iframe.yt").forEach(f=>{try{f.contentWindow.postMessage(JSON.stringify({event:"listening"}),"*")}catch(_){}})},2000);
 try{if(!sessionStorage.getItem("sb_spl")){sessionStorage.setItem("sb_spl","1");const sp=document.createElement("div");sp.id="spl";sp.innerHTML='<div class="sp-aur"></div><div class="sp-spark"></div><button class="spk" type="button">Skip ›</button><div class="spb"><div class="spp"><img src="intro.jpg" alt="STUDY BEETLE"></div><div class="spw2">Welcome to</div><div class="spw3">STUDY BEETLE APP</div><div class="spn"></div></div>';document.body.appendChild(sp);const go=()=>{if(!sp.isConnected||sp.classList.contains("out"))return;sp.classList.add("out");setTimeout(()=>sp.remove(),400)};sp.querySelector(".spk").addEventListener("click",e=>{e.stopPropagation();go()});sp.addEventListener("click",()=>{if(document.body.classList.contains("isAdm"))go()});setTimeout(go,3300)}}catch(_){}
 setInterval(()=>{if(S.view==="home"&&!S.wmShow&&!S.sb&&!S.authPop)slide(S.bi+1)},4500);
-</script></body></html>
+</script>
+<script>
+/* v169: swipe gestures for the side menu */
+(()=>{
+  let sx=0,sy=0,dx=0,mode=null,dr=null;
+  const menu=()=>document.querySelector("aside.dr");
+  const isOpen=()=>!!(menu()&&menu().classList.contains("on"));
+  document.addEventListener("touchstart",e=>{
+    const t=e.touches[0];sx=t.clientX;sy=t.clientY;dx=0;mode=null;dr=menu();
+    if(isOpen()){mode="close";}
+    else if(sx<26){mode="open";}
+  },{passive:true});
+  document.addEventListener("touchmove",e=>{
+    if(!mode||!dr)return;
+    const t=e.touches[0];dx=t.clientX-sx;const dy=t.clientY-sy;
+    if(Math.abs(dy)>Math.abs(dx)&&Math.abs(dy)>12){mode=null;return}
+    if(mode==="close"&&dx<0){dr.classList.add("drag");dr.style.transform="translateX("+Math.max(dx,-dr.offsetWidth)+"px)"}
+    if(mode==="open"&&dx>0){dr.classList.add("drag");dr.style.transform="translateX("+(-dr.offsetWidth+Math.min(dx,dr.offsetWidth))+"px)"}
+  },{passive:true});
+  document.addEventListener("touchend",()=>{
+    if(!mode||!dr)return;
+    dr.classList.remove("drag");dr.style.transform="";
+    if(mode==="close"&&dx<-70){const ov=document.querySelector(".ov");ov&&ov.click()}
+    if(mode==="open"&&dx>70){const hb=document.querySelector(".hb");hb&&hb.click()}
+    mode=null;dr=null;
+  });
+})();
+</script>
+</body></html>
