@@ -1758,6 +1758,11 @@ body.isAdm .nv:has(> .ni:nth-child(6)) > .ni:nth-child(-n+5){flex:0 0 calc((100%
 body:not(.isAdm) .nv > .ni{flex:1 1 0!important;width:auto!important;min-width:0!important;max-width:none!important;margin:0!important}
 body:not(.isAdm) .nv{justify-content:space-between!important;gap:10px!important}
 #spl .spnm{font:700 18px var(--hd);color:#ffe27a;margin-top:12px;letter-spacing:1px;text-align:center;animation:spUp .7s .55s both}
+
+/* v202: admin panel shows the same five-tab bar; the admin tab appears when the bar is slid sideways */
+body.isAdm .nv:has(> .ni:nth-child(6)){padding-left:14px!important;padding-right:14px!important;gap:10px!important;justify-content:flex-start!important}
+body.isAdm .nv:has(> .ni:nth-child(6)) > .ni{flex:0 0 calc((100% - 50px) / 5)!important;width:calc((100% - 50px) / 5)!important;min-width:calc((100% - 50px) / 5)!important;max-width:calc((100% - 50px) / 5)!important}
+body.isAdm .nv:has(> .ni:nth-child(6)) > .ni:nth-child(6){margin-left:28px!important}
 </style></head><body><div id="boot" aria-hidden="true"><img src="icon-192.png" alt=""><b>STUDY BEETLE</b></div><div class="w" id="app">Loading…</div><div id="rc"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
