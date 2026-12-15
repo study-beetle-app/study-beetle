@@ -1503,6 +1503,15 @@ body.sbOpen .dr{transform:none!important}
 .dr{z-index:400!important;top:0!important;bottom:0!important;height:100%!important;max-height:100%!important}
 body.sbOpen .nv{display:flex!important;visibility:visible!important;pointer-events:auto!important}
 body:has(.dr.on) .nv{display:flex!important;visibility:visible!important}
+
+/* v168: the side menu slides in and out again; the open animation no longer holds it in place */
+@media (max-width:1199px){
+  .dr{animation:none!important;transform:translateX(-104%)!important;transition:transform .38s cubic-bezier(.22,.9,.3,1),visibility 0s .38s!important;visibility:hidden}
+  .dr.on{transform:none!important;visibility:visible!important;transition:transform .38s cubic-bezier(.22,.9,.3,1),visibility 0s!important}
+  body.sbOpen .dr{transform:none!important}
+}
+.ov{animation:none!important}
+.ov:not(.on){pointer-events:none}
 </style></head><body><div id="boot" aria-hidden="true"><img src="icon-192.png" alt=""><b>STUDY BEETLE</b></div><div class="w" id="app">Loading…</div><div id="rc"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
