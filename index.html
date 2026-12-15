@@ -1649,6 +1649,17 @@ body:not(.isAdm) .nv .ni:nth-child(6){display:none!important}
 #bye .byt{width:100%!important;font:800 24px var(--hd)!important;line-height:1.35!important;margin-top:26px!important;text-align:center!important;white-space:normal!important}
 #bye .bys{width:100%!important;letter-spacing:5px!important;margin-top:12px!important;text-align:center!important;white-space:normal!important}
 #bye .bysir{margin-top:0!important}
+
+/* v185: logout keeps the first style: a big round logo, the thank-you text and the name under it */
+.bysir{position:relative;width:auto;height:auto;margin:0 auto}
+.bylogo{width:min(62vw,250px);aspect-ratio:1/1;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;border:4px solid rgba(255,255,255,.45);box-shadow:0 20px 50px rgba(0,0,0,.35),0 0 60px rgba(127,227,240,.35);background:radial-gradient(circle at 50% 35%,#1a8aa3,#06263a)}
+.bylogo svg{width:66%;height:66%;display:block;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35))}
+.bybdg{display:none!important}
+/* bottom bar for the admin: six tabs fit across in the default position, and the bar still slides on a narrow screen */
+body.isAdm .nv{overflow-x:auto!important;justify-content:space-between!important;gap:8px!important;scroll-snap-type:x proximity;scrollbar-width:none}
+body.isAdm .nv::-webkit-scrollbar{display:none}
+body.isAdm .nv .ni,body.isAdm .nv .ni.on{flex:1 1 0!important;width:auto!important;min-width:56px!important;max-width:none!important}
+body:not(.isAdm) .nv .ni:nth-child(6){display:none!important}
 </style></head><body><div id="boot" aria-hidden="true"><img src="icon-192.png" alt=""><b>STUDY BEETLE</b></div><div class="w" id="app">Loading…</div><div id="rc"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -1971,7 +1982,7 @@ document.addEventListener("click",async e=>{if(e.target.closest("a.pdf"))return;
  else if((a==="pay"||a==="bn"||a==="sub")&&needV()){lcAlert(S.lang==="bn"?"আগে ইমেইল ভেরিফাই করুন (ইনবক্স বা স্প্যাম দেখুন)":"Please verify your email first (check inbox or spam)");return}
  else if(a==="lang")S.lang=S.lang==="bn"?"en":"bn";
  else if(a==="lt")S.lt=id;
- else if(a==="out"){try{sessionStorage.removeItem("lc_w")}catch(_){}const bye=document.createElement("div");bye.id="bye";bye.innerHTML='<div class="byb"><div class="byp"><div class="bysir"><div class="bylogo"><svg viewBox="0 0 512 512" width="100%" height="100%" role="img" aria-label="STUDY BEETLE logo"><defs><linearGradient id="byG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f7d96"/><stop offset="1" stop-color="#06263a"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#byG)"/><path d="M256 118 L420 188 L256 258 L92 188 Z" fill="#ff4a5a"/><path d="M180 232 V300 L256 262 V196 Z" fill="#d82f40"/><path d="M120 226 L250 292 V432 L120 368 Z" fill="#ffffff"/><path d="M392 226 L262 292 V432 L392 368 Z" fill="#dff4fa"/><path d="M400 190 V282" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/><circle cx="400" cy="292" r="12" fill="#ffffff"/></svg></div><span class="bybdg"><img src="sajal.jpg" alt="Sajal Sir"></span></div><div class="byt">ধন্যবাদ! আবার দেখা হবে</div><div class="bys">STUDY BEETLE</div></div>';document.body.appendChild(bye);setTimeout(async()=>{try{await signOut(auth)}catch(_){}location.reload()},1900);return}
+ else if(a==="out"){try{sessionStorage.removeItem("lc_w")}catch(_){}const bye=document.createElement("div");bye.id="bye";bye.innerHTML='<div class="byb"><div class="byp"><div class="bysir"><div class="bylogo"><svg viewBox="0 0 512 512" width="100%" height="100%" role="img" aria-label="STUDY BEETLE logo"><path d="M256 118 L420 188 L256 258 L92 188 Z" fill="#ff4a5a"/><path d="M180 232 V300 L256 262 V196 Z" fill="#d82f40"/><path d="M120 226 L250 292 V432 L120 368 Z" fill="#ffffff"/><path d="M392 226 L262 292 V432 L392 368 Z" fill="#dff4fa"/><path d="M400 190 V282" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/><circle cx="400" cy="292" r="12" fill="#ffffff"/></svg></div></div>';document.body.appendChild(bye);setTimeout(async()=>{try{await signOut(auth)}catch(_){}location.reload()},1900);return}
  else if(a==="sb"){S.sb=S.sb?0:1;const d=document.querySelector(".dr"),o=document.querySelector(".ov");if(d)d.classList.toggle("on",!!S.sb);document.body.classList.toggle("sbOpen",!!S.sb);if(o)o.classList.toggle("on",!!S.sb);return}
  else if(a==="nt")S.view="notes";
  else if(a==="so")S.view="social";
