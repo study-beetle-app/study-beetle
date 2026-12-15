@@ -1491,6 +1491,11 @@ label.btn,button[data-a="pph"]{display:inline-flex!important;align-items:center!
 /* v165: the bottom bar is hidden whenever the side menu is open (class set on the page by the app state) */
 body.sbOpen .nv,body.sbOpen nav,body.sbOpen .bnav{display:none!important;visibility:hidden!important;pointer-events:none!important}
 body.sbOpen .dr{top:0!important;bottom:0!important;height:100%!important;max-height:none!important;padding-bottom:32px!important}
+
+/* v166: menu open/close is the single source for hiding the bottom bar; menu covers full height */
+body.sbOpen .nv{display:none!important}
+body.sbOpen .ov{opacity:1;pointer-events:auto}
+body.sbOpen .dr{transform:none!important}
 </style></head><body><div id="boot" aria-hidden="true"><img src="icon-192.png" alt=""><b>STUDY BEETLE</b></div><div class="w" id="app">Loading…</div><div id="rc"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -1814,7 +1819,7 @@ document.addEventListener("click",async e=>{if(e.target.closest("a.pdf"))return;
  else if(a==="lang")S.lang=S.lang==="bn"?"en":"bn";
  else if(a==="lt")S.lt=id;
  else if(a==="out"){try{sessionStorage.removeItem("lc_w")}catch(_){}const bye=document.createElement("div");bye.id="bye";bye.innerHTML='<div class="byb"><div class="byp"><img src="intro.jpg" alt=""></div><div class="byt">ধন্যবাদ! আবার দেখা হবে</div><div class="bys">STUDY BEETLE</div></div>';document.body.appendChild(bye);setTimeout(async()=>{try{await signOut(auth)}catch(_){}location.reload()},1900);return}
- else if(a==="sb"){S.sb=S.sb?0:1;const d=document.querySelector(".dr"),o=document.querySelector(".ov");if(d)d.classList.toggle("on",!!S.sb);if(o)o.classList.toggle("on",!!S.sb);return}
+ else if(a==="sb"){S.sb=S.sb?0:1;const d=document.querySelector(".dr"),o=document.querySelector(".ov");if(d)d.classList.toggle("on",!!S.sb);document.body.classList.toggle("sbOpen",!!S.sb);if(o)o.classList.toggle("on",!!S.sb);return}
  else if(a==="nt")S.view="notes";
  else if(a==="so")S.view="social";
  else if(a==="hp")S.view="help";
