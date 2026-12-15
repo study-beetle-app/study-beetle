@@ -1773,6 +1773,12 @@ body.isAdm .nv:has(> .ni:nth-child(6)) > .ni:nth-child(6){margin-left:28px!impor
 #spl .spnm{animation:spUp .5s both!important;animation-delay:0s!important;margin-top:14px!important;font-weight:700!important;letter-spacing:1px!important}
 /* bottom bar: five equal tabs, the sixth (admin) only when slid */
 body:not(.isAdm) .nv > .ni,body.isAdm .nv:has(> .ni:nth-child(6)) > .ni:nth-child(-n+5){flex:1 1 0!important;width:auto!important;min-width:0!important;max-width:none!important}
+
+/* v205: one professional look for the opening and the logout: soft glow beside the photo, no ring, equal bottom tabs */
+#bye .byphoto{border:0!important;box-shadow:0 0 44px rgba(127,227,240,.18),0 10px 28px rgba(0,0,0,.28)!important}
+#bye .byt{letter-spacing:.3px!important;text-shadow:0 0 14px rgba(127,227,240,.15)!important}
+#bye .bys{font-weight:600!important;letter-spacing:4px!important}
+body:not(.isAdm) .nv > .ni{flex:1 1 0!important;width:auto!important;min-width:0!important}
 </style></head><body><div id="boot" aria-hidden="true"><img src="icon-192.png" alt=""><b>STUDY BEETLE</b></div><div class="w" id="app">Loading…</div><div id="rc"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
