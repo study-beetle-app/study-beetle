@@ -1787,6 +1787,14 @@ html body .nv > .ni{flex:0 0 calc((100% - 40px) / 5)!important;width:calc((100% 
 html body .nv > .ni:nth-child(6){margin-left:28px!important}
 html body .nv > .ni svg{width:18px!important;height:18px!important}
 html body .nv > .ni span,html body .nv > .ni b,html body .nv > .ni small{font-size:9.5px!important;line-height:1.15!important}
+
+/* v207: the admin tab is hidden in the bar; a swipe on the bar shows it, a swipe back hides it. Five equal tabs otherwise. */
+html body .nv{overflow:hidden!important;display:flex!important;justify-content:space-between!important;align-items:center!important;gap:10px!important;padding:8px 14px!important}
+html body .nv > .ni{flex:1 1 0!important;width:auto!important;min-width:0!important;max-width:none!important;height:50px!important;min-height:50px!important;max-height:50px!important;margin:0!important;transform:none!important;scale:1!important}
+html body .nv > .ni svg{width:18px!important;height:18px!important}
+html body .nv > .ni span,html body .nv > .ni b,html body .nv > .ni small{font-size:9.5px!important;line-height:1.15!important}
+html body.isAdm .nv > .ni:nth-child(6){display:none!important}
+html body.isAdm.adm-open .nv > .ni:nth-child(6){display:flex!important}
 </style></head><body><div id="boot" aria-hidden="true"><img src="icon-192.png" alt=""><b>STUDY BEETLE</b></div><div class="w" id="app">Loading…</div><div id="rc"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -2320,6 +2328,14 @@ setInterval(()=>{if(S.view==="home"&&!S.wmShow&&!S.sb&&!S.authPop)slide(S.bi+1)}
     if(mode==="open"&&dx>70){const hb=document.querySelector(".hb");hb&&hb.click()}
     mode=null;dr=null;
   });
+})();
+</script>
+
+<script>
+/* v207: swipe on the bottom bar shows or hides the admin tab (admin accounts only) */
+(()=>{let sx=0,sy=0;
+document.addEventListener("touchstart",e=>{const n=e.target.closest&&e.target.closest(".nv");if(!n)return;sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+document.addEventListener("touchend",e=>{if(!document.body.classList.contains("isAdm"))return;const n=e.target.closest&&e.target.closest(".nv");if(!n)return;const t=e.changedTouches[0];const dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)<30||Math.abs(dy)>Math.abs(dx))return;document.body.classList.toggle("adm-open",dx<0)},{passive:true});
 })();
 </script>
 </body></html>
