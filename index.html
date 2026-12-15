@@ -1722,6 +1722,14 @@ body.isAdm .nv:has(> .ni:nth-child(6)) > .ni{flex:0 0 calc((100% - 40px) / 5)!im
 .nv .ni,.nv .ni.on,.nv .ni:hover,.nv .ni:focus,.nv .ni:active{background:rgba(255,255,255,.035)!important;border:1px solid rgba(255,255,255,.07)!important;box-shadow:none!important}
 .nv .ni.on{background:linear-gradient(160deg,rgba(255,214,90,.9),rgba(255,180,0,.85))!important;border-color:transparent!important;box-shadow:0 6px 14px rgba(255,180,0,.25)!important}
 body.isAdm .nv .ni,body.isAdm .nv .ni.on{flex:0 0 calc((100% - 40px) / 5)!important;width:calc((100% - 40px) / 5)!important;min-width:calc((100% - 40px) / 5)!important;max-width:calc((100% - 40px) / 5)!important}
+
+/* v196: logout is centred on the screen; name reads STUDY BEETLE APP; bottom bar spacing is even */
+#bye{left:0!important;right:0!important;width:100%!important;top:0!important;bottom:0!important;display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important}
+#bye .byb{margin:0 auto!important;position:relative!important;left:auto!important;right:auto!important;transform:none!important}
+#bye .byt,#bye .bys{margin-left:auto!important;margin-right:auto!important;text-align:center!important}
+.nv{gap:10px!important;padding:8px 12px!important}
+.nv .ni svg,.nv .ni.on svg{width:18px!important;height:18px!important}
+.nv .ni span,.nv .ni b,.nv .ni small{font-size:9.5px!important;line-height:1.15!important}
 </style></head><body><div id="boot" aria-hidden="true"><img src="icon-192.png" alt=""><b>STUDY BEETLE</b></div><div class="w" id="app">Loading…</div><div id="rc"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -2044,7 +2052,7 @@ document.addEventListener("click",async e=>{if(e.target.closest("a.pdf"))return;
  else if((a==="pay"||a==="bn"||a==="sub")&&needV()){lcAlert(S.lang==="bn"?"আগে ইমেইল ভেরিফাই করুন (ইনবক্স বা স্প্যাম দেখুন)":"Please verify your email first (check inbox or spam)");return}
  else if(a==="lang")S.lang=S.lang==="bn"?"en":"bn";
  else if(a==="lt")S.lt=id;
- else if(a==="out"){try{sessionStorage.removeItem("lc_w")}catch(_){}const bye=document.createElement("div");bye.id="bye";bye.innerHTML='<div class="byb"><div class="byp"><div class="bysir"><div class="byphoto"><img src="sajal.jpg" alt="Sajal Sir"></div></div><div class=\"byt\">ধন্যবাদ! আবার দেখা হবে</div><div class=\"bys\">STUDY BEETLE</div>';document.body.appendChild(bye);setTimeout(async()=>{try{await signOut(auth)}catch(_){}location.reload()},1900);return}
+ else if(a==="out"){try{sessionStorage.removeItem("lc_w")}catch(_){}const bye=document.createElement("div");bye.id="bye";bye.innerHTML='<div class="byb"><div class="byp"><div class="bysir"><div class="byphoto"><img src="sajal.jpg" alt="Sajal Sir"></div></div><div class=\"byt\">ধন্যবাদ! আবার দেখা হবে</div><div class=\"bys\">STUDY BEETLE APP</div>';document.body.appendChild(bye);setTimeout(async()=>{try{await signOut(auth)}catch(_){}location.reload()},1900);return}
  else if(a==="sb"){S.sb=S.sb?0:1;const d=document.querySelector(".dr"),o=document.querySelector(".ov");if(d)d.classList.toggle("on",!!S.sb);document.body.classList.toggle("sbOpen",!!S.sb);if(o)o.classList.toggle("on",!!S.sb);return}
  else if(a==="nt")S.view="notes";
  else if(a==="so")S.view="social";
