@@ -1949,6 +1949,12 @@ html body .nv > .ni svg{stroke:#eef7ff!important}
 a.wab,a.btn.wab{background:#25D366!important;background-image:none!important;color:#ffffff!important;border:0!important;box-shadow:0 6px 16px rgba(37,211,102,.32)!important;font-weight:700!important;text-decoration:none!important;transform:none!important}
 a.wab:active{transform:none!important;filter:brightness(.95)!important}
 a.wab svg{fill:#ffffff!important;stroke:#ffffff!important;width:24px!important;height:24px!important}
+/* v228: equal tabs via grid; column layout; real WhatsApp icon */
+html body .nv{display:grid!important;grid-auto-flow:column!important;grid-auto-columns:minmax(0,1fr)!important;gap:6px!important;overflow:hidden!important}
+html body .nv > .ni,html body .nv > .ni.on,html body .nv > .ni:nth-child(n){width:auto!important;min-width:0!important;max-width:none!important;flex:none!important;margin:0!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;height:54px!important;min-height:54px!important;max-height:54px!important;padding:4px 2px!important;gap:2px!important;transform:none!important}
+html body .nv > .ni span,html body .nv > .ni b,html body .nv > .ni small{white-space:normal!important;text-overflow:clip!important;overflow:visible!important;font-size:9.5px!important;line-height:1.1!important;text-align:center!important;max-width:100%!important}
+html body .nv > a.ni svg{fill:#25D366!important;stroke:none!important}
+html body .nv > a.ni svg path{fill:#25D366!important;stroke:none!important}
 </style></head><body><div id="boot" aria-hidden="true"><img src="icon-192.png" alt=""><b>STUDY BEETLE</b></div><div class="w" id="app">Loading…</div><div id="rc"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
