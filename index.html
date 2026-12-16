@@ -1918,6 +1918,14 @@ html body .nv > .ni.on svg,html body .nv > .ni.on span,html body .nv > .ni.on b,
 html body.isAdm.adm-open .nv > .ni:nth-child(6){animation:admSlideIn .55s cubic-bezier(.22,.9,.3,1) both!important;will-change:transform,opacity}
 html body.isAdm.adm-open .nv > .ni:nth-child(-n+5){animation:tabNudge .45s cubic-bezier(.22,.9,.3,1) both!important}
 @media (prefers-reduced-motion:reduce){html body.isAdm.adm-open .nv > .ni{animation:none!important}}
+
+/* v226: bottom bar exactly as the reference: six equal tabs for the admin, five for students, same gap, same height, no clipping */
+html body .nv{display:flex!important;justify-content:space-between!important;align-items:center!important;gap:8px!important;padding:8px 10px!important;overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none!important;scroll-snap-type:none!important}
+html body .nv::-webkit-scrollbar{display:none!important}
+html body .nv > .ni,html body .nv > .ni.on,html body .nv > .ni:nth-child(6),html body.isAdm .nv > .ni,html body.isAdm .nv > .ni.on,html body.isAdm .nv > .ni:nth-child(6){display:flex!important;flex:1 1 0!important;width:auto!important;min-width:56px!important;max-width:none!important;height:58px!important;min-height:58px!important;max-height:58px!important;margin:0!important;padding:4px 2px!important;opacity:1!important;pointer-events:auto!important;transform:none!important;animation:none!important;border-width:1px!important;border-radius:16px!important;overflow:hidden!important}
+html body.isAdm .nv > .ni:nth-child(6){border-width:1px!important}
+html body .nv > .ni svg,html body.isAdm .nv > .ni svg{width:18px!important;height:18px!important}
+html body .nv > .ni span,html body .nv > .ni b,html body .nv > .ni small,html body.isAdm .nv > .ni span,html body.isAdm .nv > .ni b,html body.isAdm .nv > .ni small{font-size:10px!important;line-height:1.15!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:100%!important}
 </style></head><body><div id="boot" aria-hidden="true"><img src="icon-192.png" alt=""><b>STUDY BEETLE</b></div><div class="w" id="app">Loading…</div><div id="rc"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
