@@ -2610,11 +2610,10 @@ if(!from&&(fresh||force)){void p.offsetWidth;p.style.transition='';}
 cur=t;last=t;}
 var rn=null,rk=null,saved=0;
 document.addEventListener('scroll',function(e){var t=e.target;if(t&&t.matches&&t.matches('nav.nv'))saved=t.scrollLeft;},true);
-function reveal(nv,on){if(!nv.clientWidth)return;var k=on?[].indexOf.call(nv.children,on):-1;if(rn===nv&&rk===k)return;var isNew=rn!==nv;rn=nv;rk=k;
+function reveal(nv,on){if(!nv.clientWidth)return;var k=on?[].indexOf.call(nv.children,on):-1;if(rn===nv&&rk===k)return;var isNew=rn!==nv,same=rk===k;rn=nv;rk=k;
 if(nv.scrollWidth<=nv.clientWidth+1)return;
 if(isNew&&saved){nv.style.scrollBehavior='auto';nv.scrollTo({left:saved,behavior:'instant'});void nv.offsetWidth;nv.style.scrollBehavior='';}
-if(!on)return;var sl=nv.scrollLeft,vw=nv.clientWidth,pad=7,x=on.offsetLeft,w=on.offsetWidth;
-if(x<sl+pad)nv.scrollTo({left:Math.max(0,x-pad),behavior:'smooth'});else if(x+w>sl+vw-pad)nv.scrollTo({left:x+w-vw+pad,behavior:'smooth'});}
+if(!same&&nv.scrollLeft>0)nv.scrollTo({left:0,behavior:'smooth'});}
 function q(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;place(false);});}
 new MutationObserver(q).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
 addEventListener('resize',function(){cur=null;requestAnimationFrame(function(){place(true);});});
