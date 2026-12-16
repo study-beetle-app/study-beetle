@@ -1963,7 +1963,54 @@ html body nav.nv.nv > .ni.ni.ni svg{width:20px!important;height:20px!important;f
 html body nav.nv.nv > .ni.ni.ni span{display:block!important;width:100%!important;white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;font-size:9.5px!important;font-weight:700!important;line-height:1.15!important;letter-spacing:0!important;text-align:center!important;color:inherit!important}
 html body nav.nv.nv > a.ni.ni.ni svg,html body nav.nv.nv > a.ni.ni.ni svg path{fill:#25D366!important;stroke:none!important}
 html body nav.nv.nv > .nvpill{position:absolute!important;z-index:1!important;left:0;top:0;width:0;height:0;border-radius:18px;pointer-events:none;background:linear-gradient(180deg,#ffe082 0%,#ffc53d 45%,#f0a500 100%);box-shadow:0 4px 14px rgba(255,180,0,.35),inset 0 1px 0 rgba(255,255,255,.65),inset 0 -2px 4px rgba(160,90,0,.25);transition:transform .42s cubic-bezier(.34,1.28,.5,1),width .42s cubic-bezier(.34,1.28,.5,1),opacity .2s;will-change:transform}
-</style></head><body><div id="boot" aria-hidden="true"><img src="icon-192.png" alt=""><b>STUDY BEETLE</b></div><div class="w" id="app">Loading…</div><div id="rc"></div>
+/* v230: professional opening + logout */
+#boot2,#spl2,#byx{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(120% 80% at 50% 30%,#0d2a44 0%,#07162a 45%,#030912 100%);color:#eaf4ff;font-family:"Hind Siliguri",system-ui,sans-serif;transition:opacity .5s ease,transform .5s ease}
+#spl2{z-index:9002}#byx{z-index:9003;animation:s2in .35s ease both}
+#boot2.out,#spl2.out,#byx.out{opacity:0;pointer-events:none}
+#spl2.out .s2c{transform:scale(1.06);opacity:0;transition:all .5s ease}
+.s2bg{position:absolute;inset:0;pointer-events:none}
+.s2bg i{position:absolute;width:70vmax;height:70vmax;border-radius:50%;filter:blur(60px);opacity:.35}
+.s2bg i:nth-child(1){left:-25vmax;top:-30vmax;background:radial-gradient(circle,#1e6fb8,transparent 65%);animation:s2drift 9s ease-in-out infinite alternate}
+.s2bg i:nth-child(2){right:-30vmax;bottom:-35vmax;background:radial-gradient(circle,#c98a12,transparent 62%);opacity:.22;animation:s2drift 11s ease-in-out infinite alternate-reverse}
+@keyframes s2drift{to{transform:translate(6vmax,5vmax)}}
+.s2c{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 24px}
+.s2ph{width:120px;height:120px;border-radius:50%;padding:3px;background:linear-gradient(160deg,rgba(255,255,255,.35),rgba(255,255,255,.05));box-shadow:0 18px 50px rgba(0,0,0,.55),0 0 46px rgba(80,160,255,.22);animation:s2photo .9s cubic-bezier(.2,.9,.25,1) both}
+.s2ph img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+@keyframes s2photo{0%{opacity:0;transform:scale(.82);filter:blur(10px)}100%{opacity:1;transform:none;filter:none}}
+.s2w{margin-top:26px;font-size:11px;font-weight:600;letter-spacing:.42em;color:rgba(234,244,255,.62);animation:s2up .7s ease .45s both}
+.s2t{margin-top:8px;font-size:26px;font-weight:800;letter-spacing:.06em;background:linear-gradient(100deg,#fff 0%,#fff 38%,#ffd36a 50%,#fff 62%,#fff 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:s2up .7s ease .65s both,s2shine 2.4s ease 1.3s both}
+@keyframes s2shine{from{background-position:100% 0}to{background-position:0 0}}
+.s2nm{margin-top:16px;padding:7px 18px;border-radius:999px;font-size:16px;font-weight:700;color:#ffd36a;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);animation:s2up .7s ease 1s both}
+.s2nm:empty{display:none}
+.s2nm::before{content:"👋 ";}
+@keyframes s2up{0%{opacity:0;transform:translateY(12px)}100%{opacity:1;transform:none}}
+@keyframes s2in{from{opacity:0}to{opacity:1}}
+.s2bar{margin-top:34px;width:120px;height:3px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden;animation:s2up .5s ease 1.1s both}
+.s2bar b{display:block;height:100%;width:100%;border-radius:3px;background:linear-gradient(90deg,#4aa8ff,#ffd36a);transform-origin:left;animation:s2fill 1.9s cubic-bezier(.4,0,.2,1) 1.1s both}
+@keyframes s2fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.s2sk{position:absolute;top:calc(14px + env(safe-area-inset-top));right:16px;z-index:2;padding:7px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:rgba(234,244,255,.8);font:600 12px system-ui,sans-serif;animation:s2in .4s ease 1.2s both}
+#byx .s2ph{animation:s2photo .8s cubic-bezier(.2,.9,.25,1) .1s both}
+.byx1{margin-top:26px;font-size:22px;font-weight:700;color:#fff;animation:s2up .6s ease .45s both}
+#byx .s2t{font-size:13px;letter-spacing:.32em;margin-top:12px;background:none;color:rgba(234,244,255,.6);animation:s2up .6s ease .7s both}
+#byx .s2bar{animation-delay:.9s}#byx .s2bar b{animation-duration:1.2s;animation-delay:.9s}
+.b2dots{display:flex;gap:7px;opacity:0;animation:s2in .4s ease .7s forwards}
+.b2dots i{width:7px;height:7px;border-radius:50%;background:#cfe3ff;animation:b2d 1s ease-in-out infinite}
+.b2dots i:nth-child(2){animation-delay:.15s}.b2dots i:nth-child(3){animation-delay:.3s}
+@keyframes b2d{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-4px)}}
+#boot{display:none!important}
+@media (prefers-reduced-motion:reduce){#spl2 *,#byx *,#boot2 *{animation-duration:.01s!important;animation-delay:0s!important}}
+</style></head><body><div id="boot2" aria-hidden="true"><div class="s2bg"><i></i><i></i></div><div class="b2dots"><i></i><i></i><i></i></div></div>
+<script>/* v230 professional opening */(function(){var t0=Date.now(),show=false,sp=null;
+try{show=!sessionStorage.getItem("sb_spl");sessionStorage.setItem("sb_spl","1")}catch(_){show=true}
+var nm="";try{nm=localStorage.getItem("lc_name")||""}catch(_){}
+if(show){sp=document.createElement("div");sp.id="spl2";sp.innerHTML='<div class="s2bg"><i></i><i></i></div><button class="s2sk" type="button">Skip ›</button><div class="s2c"><div class="s2ph"><img src="sajal.jpg" alt="Sajal Sir"></div><div class="s2w">WELCOME TO</div><div class="s2t">STUDY BEETLE APP</div><div class="s2nm" id="spname"></div><div class="s2bar"><b></b></div></div>';document.body.appendChild(sp);var n0=sp.querySelector("#spname");n0.textContent=nm;}
+function ready(){var A=document.getElementById("app");return !!(A&&A.firstElementChild)}
+function fade(el){if(!el||el.classList.contains("out"))return;el.classList.add("out");setTimeout(function(){el.remove()},520)}
+var closed=false;function close(){if(closed)return;closed=true;fade(sp);fade(document.getElementById("boot2"));fade(document.getElementById("boot"))}
+if(sp)sp.querySelector(".s2sk").addEventListener("click",function(e){e.stopPropagation();if(ready())close();else{fade(sp);sp=null}});
+var iv=setInterval(function(){var el=Date.now()-t0;var r=ready();
+if(!sp&&r&&!closed){var b=document.getElementById("boot2");if(b){fade(b)}var o=document.getElementById("boot");if(o)fade(o);clearInterval(iv);closed=true;return}
+if(sp&&((r&&el>=2900)||el>=10000)){clearInterval(iv);close()}},120);})();</script><div class="w" id="app">Loading…</div><div id="rc"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,GoogleAuthProvider,signInWithPopup,createUserWithEmailAndPassword,signInWithEmailAndPassword,updateProfile,setPersistence,browserLocalPersistence,browserSessionPersistence,sendEmailVerification,sendPasswordResetEmail,onAuthStateChanged,signOut,signInAnonymously,deleteUser,reauthenticateWithPopup,reauthenticateWithCredential,EmailAuthProvider,updatePassword,updateEmail,verifyBeforeUpdateEmail} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
@@ -1986,9 +2033,9 @@ const IMGC={};const img=u=>{if(!/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.tes
 const watchLes=id=>{if(S.wl[id])return;S.wl[id]=1;db.doc("lessons/"+id).onSnapshot(x=>{S.les[id]=x.exists?norm(x.data()):[];render()},()=>{})};
 
 function render(){if(S._raf)return;S._raf=requestAnimationFrame(()=>{S._raf=0;renderNow()})}
-function renderNow(){document.body.classList.toggle("sbOpen",!!S.sb);{const sn=document.getElementById("spname");const nmv=S.admin?"Admin":((me()||{}).name||"");if(sn)sn.textContent=nmv;if(nmv){try{localStorage.setItem("lc_name",nmv)}catch(_){}}}document.body.classList.toggle("isAdm",!!(S.admin||S.view==="admin"));document.body.classList.toggle("gprof",S.view==="profile"&&(!auth.currentUser||!!auth.currentUser.isAnonymous));if(S.fk)setTimeout(()=>{const n3=document.querySelector(".vw");if(n3){n3.classList.add("fakefs");n3.classList.toggle("rot",innerHeight>innerWidth)}},0);setTimeout(()=>document.querySelectorAll(".vw iframe").forEach(f=>{try{f.contentWindow.postMessage(JSON.stringify({event:"listening"}),"*")}catch(_){}}),900);const fsWas=!!(document.fullscreenElement&&document.fullscreenElement.classList&&document.fullscreenElement.classList.contains("vw"));try{document.getElementById("boot").remove()}catch(_){}try{renderInner();lcLabels();document.querySelectorAll("body > .md,body > #wapvm").forEach(n=>n.remove());document.querySelectorAll("#app .md,#app #wapvm").forEach(n=>document.body.appendChild(n))}catch(e){showErr(e)}if(fsWas){const nv=document.querySelector(".vw");if(nv){try{nv.requestFullscreen().catch(()=>{})}catch(_){}}}}
+function renderNow(){document.body.classList.toggle("sbOpen",!!S.sb);{const sn=document.getElementById("spname");const nmv=S.admin?"Admin":((me()||{}).name||"");if(sn)sn.textContent=nmv;if(nmv){try{localStorage.setItem("lc_name",nmv)}catch(_){}}}document.body.classList.toggle("isAdm",!!(S.admin||S.view==="admin"));document.body.classList.toggle("gprof",S.view==="profile"&&(!auth.currentUser||!!auth.currentUser.isAnonymous));if(S.fk)setTimeout(()=>{const n3=document.querySelector(".vw");if(n3){n3.classList.add("fakefs");n3.classList.toggle("rot",innerHeight>innerWidth)}},0);setTimeout(()=>document.querySelectorAll(".vw iframe").forEach(f=>{try{f.contentWindow.postMessage(JSON.stringify({event:"listening"}),"*")}catch(_){}}),900);const fsWas=!!(document.fullscreenElement&&document.fullscreenElement.classList&&document.fullscreenElement.classList.contains("vw"));try{renderInner();lcLabels();document.querySelectorAll("body > .md,body > #wapvm").forEach(n=>n.remove());document.querySelectorAll("#app .md,#app #wapvm").forEach(n=>document.body.appendChild(n))}catch(e){showErr(e)}if(fsWas){const nv=document.querySelector(".vw");if(nv){try{nv.requestFullscreen().catch(()=>{})}catch(_){}}}}
 function lcLabels(){document.querySelectorAll("#ed input[placeholder]:not([type=checkbox]):not([type=file]),#ed textarea[placeholder]").forEach(el=>{if(el.previousElementSibling&&el.previousElementSibling.classList.contains("flb"))return;const l=document.createElement("small");l.className="flb";l.textContent=el.getAttribute("placeholder")||"";el.parentNode.insertBefore(l,el)})}
-function showErr(e){try{document.getElementById("boot").remove()}catch(_){}try{const A2=document.getElementById("app");if(A2)A2.innerHTML=`<div class="card" style="margin-top:24px"><b>অ্যাপে একটা সমস্যা হয়েছে</b><p class="mu">পেজটা রিফ্রেশ করুন। আবার হলে এই লেখাটা স্ক্রিনশট দিন।</p><pre style="white-space:pre-wrap;font-size:12px;color:#ffb4b4">${String(e&&e.message||e).replace(/[<>&]/g,"")}</pre><button onclick="location.href=location.pathname+'?v=53'">রিফ্রেশ</button></div>`}catch(_){}}
+function showErr(e){["boot","boot2","spl2"].forEach(i=>{try{document.getElementById(i).remove()}catch(_){}});try{const A2=document.getElementById("app");if(A2)A2.innerHTML=`<div class="card" style="margin-top:24px"><b>অ্যাপে একটা সমস্যা হয়েছে</b><p class="mu">পেজটা রিফ্রেশ করুন। আবার হলে এই লেখাটা স্ক্রিনশট দিন।</p><pre style="white-space:pre-wrap;font-size:12px;color:#ffb4b4">${String(e&&e.message||e).replace(/[<>&]/g,"")}</pre><button onclick="location.href=location.pathname+'?v=53'">রিফ্রেশ</button></div>`}catch(_){}}
 window.addEventListener("error",ev=>{if(!document.querySelector(".card b")||!/এর সমস্যা/.test(document.getElementById("app")?document.getElementById("app").innerHTML:""))showErr(ev.error||{message:ev.message})});
 function renderInner(){
  try{document.body.classList.toggle("isAdm",!!(S.admin||S.view==="admin"));const sn=document.querySelector("#spl .spn");if(sn){const un=((S.allReq||[]).find(x=>x.id===S.uid)||{}).name||(auth.currentUser&&auth.currentUser.displayName)||"";sn.textContent=un?("স্বাগতম, "+un):""}}catch(_){}try{applyTheme();const r0=document.documentElement.style;r0.setProperty("--lc",S.set.lineC||"#27c4d8");r0.setProperty("--off",S.set.offC||"#12b886");r0.setProperty("--sc",S.set.subC||"#c9dcea");r0.setProperty("--hfs",(S.set.hFs||27)+"px");r0.setProperty("--sfs",(S.set.sFs||15)+"px");r0.setProperty("--hbg",S.set.hBg||"#0f6f86");r0.setProperty("--hop",String((S.set.hOp||100)/100))}catch(_){}
@@ -2285,7 +2332,7 @@ document.addEventListener("click",async e=>{if(e.target.closest("a.pdf"))return;
  else if((a==="pay"||a==="bn"||a==="sub")&&needV()){lcAlert(S.lang==="bn"?"আগে ইমেইল ভেরিফাই করুন (ইনবক্স বা স্প্যাম দেখুন)":"Please verify your email first (check inbox or spam)");return}
  else if(a==="lang")S.lang=S.lang==="bn"?"en":"bn";
  else if(a==="lt")S.lt=id;
- else if(a==="out"){try{sessionStorage.removeItem("lc_w")}catch(_){}const bye=document.createElement("div");bye.id="bye";bye.innerHTML='<div class="byb"><div class="byp"><div class="bysir"><div class="byphoto"><img src="sajal.jpg" alt="Sajal Sir"></div></div><div class=\"byt\">ধন্যবাদ! আবার দেখা হবে</div><div class=\"bys\">STUDY BEETLE APP</div>';document.body.appendChild(bye);setTimeout(async()=>{try{await signOut(auth)}catch(_){}location.reload()},1900);return}
+ else if(a==="out"){try{sessionStorage.removeItem("lc_w")}catch(_){}const bye=document.createElement("div");bye.id="byx";bye.innerHTML='<div class="s2bg"><i></i><i></i></div><div class="s2c"><div class="s2ph"><img src="sajal.jpg" alt="Sajal Sir"></div><div class="byx1">ধন্যবাদ! আবার দেখা হবে</div><div class="s2t">STUDY BEETLE APP</div><div class="s2bar"><b></b></div></div>';document.body.appendChild(bye);try{sessionStorage.setItem("sb_spl","1")}catch(_){}setTimeout(async()=>{try{await signOut(auth)}catch(_){}bye.classList.add("out");setTimeout(()=>location.reload(),420)},2100);return}
  else if(a==="sb"){S.sb=S.sb?0:1;const d=document.querySelector(".dr"),o=document.querySelector(".ov");if(d)d.classList.toggle("on",!!S.sb);document.body.classList.toggle("sbOpen",!!S.sb);if(o)o.classList.toggle("on",!!S.sb);return}
  else if(a==="nt")S.view="notes";
  else if(a==="so")S.view="social";
@@ -2468,7 +2515,7 @@ document.addEventListener("fullscreenchange",()=>document.body.classList.toggle(
 window.nextLes=()=>{const c=S.courses.find(x=>x.id===S.cur);if(!c)return;const f=flatOf(c),i=f.findIndex(l=>l.id===S.lv);if(i>=0&&f[i+1]){S.lv=f[i+1].id;setLast();render()}};
 window.addEventListener("message",e=>{if(!/youtube/.test(e.origin||""))return;let d;try{d=typeof e.data==="string"?JSON.parse(e.data):e.data}catch(_){return}if(d&&d.event==="infoDelivery"&&d.info&&d.info.playerState===0&&S.view==="learn")nextLes()});
 setInterval(()=>{document.querySelectorAll("iframe.yt").forEach(f=>{try{f.contentWindow.postMessage(JSON.stringify({event:"listening"}),"*")}catch(_){}})},2000);
-try{if(!sessionStorage.getItem("sb_spl")){sessionStorage.setItem("sb_spl","1");const sp=document.createElement("div");sp.id="spl";sp.innerHTML='<div class="sp-aur"></div><div class="sp-spark"></div><button class="spk" type="button">Skip ›</button><div class="spb"><div class="spp"><img src="sajal.jpg" alt="Sajal Sir"></div><div class="spw2">Welcome to</div><div class="spw3">STUDY BEETLE APP</div><div class="spnm" id="spname"></div><div class="spn"></div></div>';document.body.appendChild(sp);{const sn0=document.getElementById("spname");if(sn0){try{sn0.textContent=localStorage.getItem("lc_name")||""}catch(_){}}}const go=()=>{if(!sp.isConnected||sp.classList.contains("out"))return;sp.classList.add("out");setTimeout(()=>sp.remove(),400)};sp.querySelector(".spk").addEventListener("click",e=>{e.stopPropagation();go()});sp.addEventListener("click",()=>{if(document.body.classList.contains("isAdm"))go()});setTimeout(go,3300)}}catch(_){}
+
 setInterval(()=>{if(S.view==="home"&&!S.wmShow&&!S.sb&&!S.authPop)slide(S.bi+1)},4500);
 </script>
 <script>
