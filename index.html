@@ -1893,6 +1893,16 @@ html body .nv > .ni span,html body .nv > .ni b,html body .nv > .ni small,html bo
 /* v222: bottom tabs stay still when pressed; five equal tabs; admin tab slides in */
 html body .nv > .ni,html body .nv > .ni:active,html body .nv > .ni:hover,html body .nv > .ni:focus{transform:none!important;scale:1!important;translate:none!important}
 html body .nv > .ni,html body .nv > .ni.on,html body .nv > .ni:nth-child(6),html body.isAdm .nv > .ni,html body.isAdm .nv > .ni.on,html body.isAdm .nv > .ni:nth-child(6){transition:background .25s ease,border-color .25s ease,box-shadow .25s ease!important}
+
+/* v223: role-based bottom bar. Students see five tabs. Admins start with five and swipe left to slide the sixth (Admin) tab in; swipe right slides it out. All tabs share one width and one gap. */
+html body .nv{--n:5;--g:8px;--tw:calc((100% - 28px - (var(--n) - 1) * var(--g)) / var(--n));display:flex!important;justify-content:flex-start!important;align-items:center!important;gap:var(--g)!important;padding:6px 14px!important;overflow:hidden!important;scroll-snap-type:none!important}
+html body.adm-open .nv{--n:6}
+html body .nv > .ni{flex:0 0 var(--tw)!important;width:var(--tw)!important;min-width:0!important;max-width:none!important;height:44px!important;min-height:44px!important;max-height:44px!important;margin:0!important;padding:3px 2px!important;opacity:1!important;overflow:hidden!important;pointer-events:auto!important;transform:none!important;border-width:1px!important;border-radius:14px!important;transition:width .45s cubic-bezier(.22,.9,.3,1),flex-basis .45s cubic-bezier(.22,.9,.3,1),margin .45s cubic-bezier(.22,.9,.3,1),opacity .35s ease,padding .45s ease,background .3s ease,border-color .3s ease,box-shadow .3s ease!important}
+html body .nv > .ni svg{width:15px!important;height:15px!important}
+html body .nv > .ni span,html body .nv > .ni b,html body .nv > .ni small{font-size:9px!important;line-height:1.1!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+html body.isAdm .nv > .ni:nth-child(6){opacity:0!important;pointer-events:none!important;width:0!important;flex-basis:0!important;margin-left:calc(-1 * var(--g))!important;border-width:0!important;padding-left:0!important;padding-right:0!important}
+html body.isAdm.adm-open .nv > .ni:nth-child(6){opacity:1!important;pointer-events:auto!important;width:var(--tw)!important;flex-basis:var(--tw)!important;margin-left:0!important;border-width:1px!important;padding:3px 2px!important}
+html body .nv > .ni:active,html body .nv > .ni:hover,html body .nv > .ni:focus{transform:none!important}
 </style></head><body><div id="boot" aria-hidden="true"><img src="icon-192.png" alt=""><b>STUDY BEETLE</b></div><div class="w" id="app">Loading…</div><div id="rc"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
