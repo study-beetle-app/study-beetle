@@ -1859,6 +1859,11 @@ html body.isAdm .nv > .ni,html body.isAdm .nv > .ni:nth-child(6),html body.isAdm
 html body.isAdm .nv > .ni.on,html body.isAdm .nv > .ni:nth-child(6).on{background:linear-gradient(160deg,#f7d56a,#d9a20a)!important;border-color:transparent!important;box-shadow:0 8px 20px rgba(230,170,20,.35)!important}
 html body.isAdm .nv > .ni svg{width:17px!important;height:17px!important}
 html body.isAdm .nv > .ni span,html body.isAdm .nv > .ni b,html body.isAdm .nv > .ni small{font-size:9px!important;line-height:1.1!important;white-space:normal!important;text-align:center!important}
+
+/* v217: admin bar: all six tabs the same width with the same gap, like the student bar */
+html body.isAdm .nv{display:flex!important;justify-content:space-between!important;align-items:center!important;gap:10px!important;padding:8px 14px!important;overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none!important}
+html body.isAdm .nv::-webkit-scrollbar{display:none!important}
+html body.isAdm .nv > .ni,html body.isAdm .nv > .ni:nth-child(6),html body.isAdm .nv > .ni.on{display:flex!important;flex:1 1 0!important;width:auto!important;min-width:62px!important;max-width:none!important;height:56px!important;min-height:56px!important;max-height:56px!important;margin:0!important;padding:4px 2px!important;opacity:1!important;pointer-events:auto!important;transform:none!important}
 </style></head><body><div id="boot" aria-hidden="true"><img src="icon-192.png" alt=""><b>STUDY BEETLE</b></div><div class="w" id="app">Loading…</div><div id="rc"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
