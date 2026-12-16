@@ -1999,6 +1999,11 @@ html body nav.nv.nv > .nvpill{position:absolute!important;z-index:1!important;le
 @keyframes b2d{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-4px)}}
 #boot{display:none!important}
 @media (prefers-reduced-motion:reduce){#spl2 *,#byx *,#boot2 *{animation-duration:.01s!important;animation-delay:0s!important}}
+/* v230: bottom bar keeps 5 equal buttons; with the admin button (6th) the bar slides sideways to reveal it */
+html body nav.nv.nv:has(> .ni ~ .ni ~ .ni ~ .ni ~ .ni ~ .ni){grid-auto-columns:calc((100% - 24px) / 5)!important;gap:6px!important;padding:7px!important;scroll-padding-inline:7px;overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:x mandatory!important;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none;touch-action:pan-x}
+html body nav.nv.nv:has(> .ni ~ .ni ~ .ni ~ .ni ~ .ni ~ .ni)::-webkit-scrollbar{display:none}
+html body nav.nv.nv > .ni.ni.ni{scroll-snap-align:start}
+@media (prefers-reduced-motion:reduce){html body nav.nv.nv{scroll-behavior:auto}}
 </style></head><body><div id="boot2" aria-hidden="true"><div class="s2bg"><i></i><i></i></div><div class="b2dots"><i></i><i></i><i></i></div></div>
 <script>/* v230 professional opening */(function(){var t0=Date.now(),show=false,sp=null;
 try{show=!sessionStorage.getItem("sb_spl");sessionStorage.setItem("sb_spl","1")}catch(_){show=true}
@@ -2557,7 +2562,9 @@ if(from){p.style.transition='none';p.style.width=from.w+'px';p.style.height=from
 else if(fresh||force){p.style.transition='none';}
 p.style.opacity='1';p.style.width=t.w+'px';p.style.height=t.h+'px';p.style.transform='translate('+t.x+'px,'+t.y+'px)';
 if(!from&&(fresh||force)){void p.offsetWidth;p.style.transition='';}
-cur=t;last=t;}
+cur=t;last=t;
+if(nv.scrollWidth>nv.clientWidth+1){var sl=nv.scrollLeft,vw=nv.clientWidth,pad=7;
+if(t.x<sl+pad||t.x+t.w>sl+vw-pad){nv.scrollTo({left:Math.max(0,t.x+t.w-vw+pad),behavior:fresh&&!from?'auto':'smooth'});}}}
 function q(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;place(false);});}
 new MutationObserver(q).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
 addEventListener('resize',function(){cur=null;requestAnimationFrame(function(){place(true);});});
