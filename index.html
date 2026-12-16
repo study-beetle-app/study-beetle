@@ -1911,6 +1911,13 @@ html body .nv > .ni svg{stroke:#cfeaff!important}
 html body .nv > .ni span,html body .nv > .ni b,html body .nv > .ni small{color:#cfeaff!important;font-weight:600!important}
 html body .nv > .ni.on,html body .nv > .ni:nth-child(6).on,html body.isAdm .nv > .ni.on{background:linear-gradient(165deg,#ffd95a,#f2a900 62%,#d98e00)!important;border:1px solid rgba(255,236,150,.85)!important;box-shadow:0 0 18px rgba(255,190,40,.6),inset 0 1px 0 rgba(255,255,255,.45)!important}
 html body .nv > .ni.on svg,html body .nv > .ni.on span,html body .nv > .ni.on b,html body .nv > .ni.on small{color:#1a1200!important;stroke:#1a1200!important}
+
+/* v225: the admin tab slides in from the right when the bar is swiped left, and slides back out when swiped right. Reference look kept. */
+@keyframes admSlideIn{from{opacity:0;transform:translateX(64px) scale(.9)}to{opacity:1;transform:translateX(0) scale(1)}}
+@keyframes tabNudge{from{transform:translateX(-10px)}to{transform:translateX(0)}}
+html body.isAdm.adm-open .nv > .ni:nth-child(6){animation:admSlideIn .55s cubic-bezier(.22,.9,.3,1) both!important;will-change:transform,opacity}
+html body.isAdm.adm-open .nv > .ni:nth-child(-n+5){animation:tabNudge .45s cubic-bezier(.22,.9,.3,1) both!important}
+@media (prefers-reduced-motion:reduce){html body.isAdm.adm-open .nv > .ni{animation:none!important}}
 </style></head><body><div id="boot" aria-hidden="true"><img src="icon-192.png" alt=""><b>STUDY BEETLE</b></div><div class="w" id="app">Loading…</div><div id="rc"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
