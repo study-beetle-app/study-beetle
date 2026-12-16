@@ -1811,6 +1811,13 @@ html body nav.nv::-webkit-scrollbar{display:none!important;width:0!important;hei
 html body nav.nv > .ni:nth-child(n){display:flex!important;flex:0 0 calc((100% - 40px) / 5)!important;width:calc((100% - 40px) / 5)!important;min-width:calc((100% - 40px) / 5)!important;max-width:calc((100% - 40px) / 5)!important;height:60px!important;min-height:60px!important;max-height:60px!important;margin:0!important;padding:6px 2px!important;box-sizing:border-box!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;border-width:1px!important;border-style:solid!important;border-radius:18px!important;overflow:hidden!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;transform:none!important;scale:1!important;translate:none!important;scroll-snap-align:start!important;transition:background .25s ease,box-shadow .25s ease!important}
 html body nav.nv > .ni:nth-child(n) svg{width:20px!important;height:20px!important;flex:0 0 auto!important}
 html body nav.nv > .ni:nth-child(n) span,html body nav.nv > .ni:nth-child(n) b,html body nav.nv > .ni:nth-child(n) small{display:block!important;font-size:10px!important;line-height:1.15!important;text-align:center!important;white-space:normal!important;max-width:100%!important;margin:0!important}
+
+/* v210: bottom bar buttons smaller and lighter; the admin tab (right side) comes in smoothly when the bar is slid */
+html body .nv{padding:6px 12px!important;gap:8px!important}
+html body .nv > .ni{height:50px!important;min-height:50px!important;max-height:50px!important;border-radius:16px!important;padding:3px 2px!important;background:rgba(255,255,255,.03)!important;border:1px solid rgba(255,255,255,.06)!important;box-shadow:none!important}
+html body .nv > .ni.on{background:linear-gradient(160deg,#f2cd5c,#d9a20a)!important;border-color:transparent!important;box-shadow:0 4px 12px rgba(230,170,20,.2)!important}
+html body .nv > .ni svg{width:16px!important;height:16px!important}
+html body .nv > .ni span,html body .nv > .ni b,html body .nv > .ni small{font-size:9.5px!important;line-height:1.15!important}
 </style></head><body><div id="boot" aria-hidden="true"><img src="icon-192.png" alt=""><b>STUDY BEETLE</b></div><div class="w" id="app">Loading…</div><div id="rc"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
