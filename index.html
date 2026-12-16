@@ -2000,9 +2000,11 @@ html body nav.nv.nv > .nvpill{position:absolute!important;z-index:1!important;le
 #boot{display:none!important}
 @media (prefers-reduced-motion:reduce){#spl2 *,#byx *,#boot2 *{animation-duration:.01s!important;animation-delay:0s!important}}
 /* v230: bottom bar keeps 5 equal buttons; with the admin button (6th) the bar slides sideways to reveal it */
-html body nav.nv.nv:has(> .ni ~ .ni ~ .ni ~ .ni ~ .ni ~ .ni){grid-template-columns:none!important;grid-auto-columns:calc((100% - 32px) / 5)!important;gap:8px!important;padding:7px!important;scroll-padding-inline:7px;overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:x mandatory!important;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none;touch-action:pan-x}
-html body nav.nv.nv:has(> .ni ~ .ni ~ .ni ~ .ni ~ .ni ~ .ni)::-webkit-scrollbar{display:none}
+html body nav.nv.nv:has(> .ni ~ .ni ~ .ni ~ .ni ~ .ni ~ .ni):not(:has(> .ni ~ .ni ~ .ni ~ .ni ~ .ni ~ .ni.on)){grid-template-columns:none!important;grid-auto-columns:calc((100% - 32px) / 5)!important;gap:8px!important;padding:7px!important;scroll-padding-inline:7px;overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:x mandatory!important;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none;touch-action:pan-x}
+html body nav.nv.nv:has(> .ni ~ .ni ~ .ni ~ .ni ~ .ni ~ .ni):not(:has(> .ni ~ .ni ~ .ni ~ .ni ~ .ni ~ .ni.on))::-webkit-scrollbar{display:none}
 html body nav.nv.nv > .ni.ni.ni{scroll-snap-align:start}
+html body nav.nv.nv:has(> .ni ~ .ni ~ .ni ~ .ni ~ .ni ~ .ni.on){gap:5px!important}
+html body nav.nv.nv:has(> .ni ~ .ni ~ .ni ~ .ni ~ .ni ~ .ni.on) > .ni.ni.ni span{font-size:8.6px!important;letter-spacing:-.1px!important}
 @media (prefers-reduced-motion:reduce){html body nav.nv.nv{scroll-behavior:auto}}
 
 /* v231: premium sign-in. Solid backdrop with slow ambient glow; staggered entrance; login/sign-up swap animates only the form */
