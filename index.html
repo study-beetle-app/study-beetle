@@ -1864,6 +1864,15 @@ html body.isAdm .nv > .ni span,html body.isAdm .nv > .ni b,html body.isAdm .nv >
 html body.isAdm .nv{display:flex!important;justify-content:space-between!important;align-items:center!important;gap:10px!important;padding:8px 14px!important;overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none!important}
 html body.isAdm .nv::-webkit-scrollbar{display:none!important}
 html body.isAdm .nv > .ni,html body.isAdm .nv > .ni:nth-child(6),html body.isAdm .nv > .ni.on{display:flex!important;flex:1 1 0!important;width:auto!important;min-width:62px!important;max-width:none!important;height:56px!important;min-height:56px!important;max-height:56px!important;margin:0!important;padding:4px 2px!important;opacity:1!important;pointer-events:auto!important;transform:none!important}
+
+/* v218: one final bottom bar for everyone: equal tabs, equal gaps, the admin tab (when present) is one of them; the bar slides only on very narrow screens. Smooth press and colour transitions. */
+html body .nv{display:flex!important;justify-content:space-between!important;align-items:center!important;gap:10px!important;padding:8px 14px!important;overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none!important;scroll-snap-type:x proximity!important}
+html body .nv::-webkit-scrollbar{display:none!important}
+html body .nv > .ni{display:flex!important;flex:1 1 0!important;width:auto!important;min-width:62px!important;max-width:none!important;height:56px!important;min-height:56px!important;max-height:56px!important;margin:0!important;padding:4px 2px!important;opacity:1!important;pointer-events:auto!important;transform:none!important;border-width:1px!important;border-radius:16px!important;transition:background .3s ease,border-color .3s ease,box-shadow .3s ease,transform .18s ease!important;scroll-snap-align:start!important}
+html body .nv > .ni:active{transform:scale(.95)!important}
+html body .nv > .ni svg{width:18px!important;height:18px!important;transition:transform .3s ease!important}
+html body .nv > .ni.on svg{transform:translateY(-1px)!important}
+html body .nv > .ni span,html body .nv > .ni b,html body .nv > .ni small{font-size:10px!important;line-height:1.15!important;white-space:normal!important;text-align:center!important}
 </style></head><body><div id="boot" aria-hidden="true"><img src="icon-192.png" alt=""><b>STUDY BEETLE</b></div><div class="w" id="app">Loading…</div><div id="rc"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
