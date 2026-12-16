@@ -2969,7 +2969,7 @@ if(c==="resume0"){try{P.seekTo(0,true)}catch(_){}store("sbp_t_"+cur.id,null);q("
 if(c==="retry"){var d=cur;cur=null;destroyPlayer();sync();return}}
 var auto=false;
 function closeMenu(){var m=host&&q(".sbp-menu",host);if(m)m.classList.remove("on")}
-function applyQ(k,reload){if(!P||!cur)return;try{P.setPlaybackQualityRange&&P.setPlaybackQualityRange(k==="auto"?"auto":k,k==="auto"?"auto":k)}catch(_){}try{P.setPlaybackQuality&&P.setPlaybackQuality(k==="auto"?"default":k)}catch(_){}if(!reload||!played)return;var t=now(),wasPlay=st===1||st===3;try{var o={videoId:cur.id,startSeconds:t,suggestedQuality:k==="auto"?"default":k};if(wasPlay)P.loadVideoById(o);else P.cueVideoById(o)}catch(_){}}
+function setQF(k){if(!stage)return;var w=stage.clientWidth||360,d=Math.min(window.devicePixelRatio||1,2),T={hd1080:1920,hd720:1280,large:854,medium:640,small:426,tiny:256}[k]||1280,f=Math.max(.35,Math.min(4,T/(w*d)));stage.style.setProperty("--qf",f.toFixed(3))} window.addEventListener("resize",function(){try{setQF(curQ())}catch(_){}}); document.addEventListener("fullscreenchange",function(){setTimeout(function(){try{setQF(curQ())}catch(_){}},250)}); function applyQ(k,reload){setQF(k);if(!P||!cur)return;try{P.setPlaybackQualityRange&&P.setPlaybackQualityRange(k==="auto"?"auto":k,k==="auto"?"auto":k)}catch(_){}try{P.setPlaybackQuality&&P.setPlaybackQuality(k==="auto"?"default":k)}catch(_){}if(!reload||!played)return;var t=now(),wasPlay=st===1||st===3;try{var o={videoId:cur.id,startSeconds:t,suggestedQuality:k==="auto"?"default":k};if(wasPlay)P.loadVideoById(o);else P.cueVideoById(o)}catch(_){}}
 function curRate(){var r=+load("sbp_rate")||1;return RATES.indexOf(r)<0?1:r}
 function toast(html,ms){var t=q(".sbp-toast",host);t.innerHTML=html;t.classList.add("on");clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove("on")},ms||1800)}
 function isFs(){return fake||!!(document.fullscreenElement===host||document.webkitFullscreenElement===host)}
@@ -3000,9 +3000,9 @@ function stopEnd(){clearInterval(endT);var e=host&&q(".sbp-end",host);if(e)e.cla
 function goNext(){stopEnd();auto=true;if(!clickApp("ldn"))clickApp("lnx")}
 function destroyPlayer(){clearInterval(poll);poll=0;ready=false;try{P&&P.destroy&&P.destroy()}catch(_){}P=null;played=false;st=-1;if(host){var f=q(".sbp-frame",host);if(!f){f=document.createElement("div");f.className="sbp-frame";stage.appendChild(f)}}}
 function destroy(){if(!host)return;if(isFs())exitFs();stopEnd();destroyPlayer();clearInterval(wmT);clearTimeout(hideT);host.remove();host=null;stage=null;cur=null;locked=false}
-function create(d,start,autoplay){api().then(function(){if(!host||!cur||cur.id!==d.yt)return;var el=q(".sbp-frame",host);
+function create(d,start,autoplay){api().then(function(){if(!host||!cur||cur.id!==d.yt)return;var el=q(".sbp-frame",host);setQF(curQ());
 P=new YT.Player(el,{host:"https://www.youtube-nocookie.com",videoId:d.yt,width:"100%",height:"100%",playerVars:(function(o){var k=curQ();if(k!=="auto")o.vq=k;return o})({controls:0,rel:0,modestbranding:1,playsinline:1,iv_load_policy:3,fs:0,disablekb:1,cc_load_policy:0,start:start||0,origin:location.origin,autoplay:autoplay?1:0}),
-events:{onReady:function(){ready=true;try{q(".sbp-qb",host).textContent=qName(curQ())}catch(_){}if(curQ()!=="auto")applyQ(curQ(),false);tick();if(pend==="play"||autoplay){pend=null;try{P.playVideo()}catch(_){}}},onStateChange:function(ev){setState(ev.data)},onError:function(ev){var m=ev&&ev.data;showErr((m===101||m===150)?L("এই ভিডিওটি অ্যাপে চালানোর অনুমতি নেই","This video can't be played in the app"):L("ভিডিও লোড হয়নি","Video failed to load"))}}});
+events:{onReady:function(){ready=true;try{q(".sbp-qb",host).textContent=qName(curQ())}catch(_){}if(curQ()!=="auto")applyQ(curQ(),false);tick();if(pend==="play"||autoplay){pend=null;try{P.playVideo()}catch(_){}}},onStateChange:function(ev){setState(ev.data)},onPlaybackQualityChange:function(ev){var v=ev&&ev.data;if(!v||v==="unknown"||v==="default")return;try{q(".sbp-qb",host).textContent=v==="hd1440"?"1440p":v==="hd2160"?"4K":v==="highres"?"HD+":qName(v)}catch(_){}},onError:function(ev){var m=ev&&ev.data;showErr((m===101||m===150)?L("এই ভিডিওটি অ্যাপে চালানোর অনুমতি নেই","This video can't be played in the app"):L("ভিডিও লোড হয়নি","Video failed to load"))}}});
 clearInterval(poll);poll=setInterval(tick,250)}).catch(function(){showErr(L("ভিডিও লোড হচ্ছে না। ইন্টারনেট দেখে আবার চেষ্টা করুন।","Can't load the video. Check your internet and try again."))})}
 function showErr(msg){if(!host)return;var cv=q(".sbp-cover",host);cv.classList.remove("off","sbp-load");cv.classList.add("sbp-haserr");q(".sbp-err",cv).innerHTML=msg+'<br><button data-c="retry">'+L("আবার চেষ্টা","Retry")+'</button>'}
 function loadLesson(d){var was=played&&(st===1||st===3||auto);auto=false;stopEnd();cur={id:d.yt,lid:d.lid};var cv=q(".sbp-cover",host);cv.classList.remove("off","sbp-haserr","sbp-load");var img=q("img",cv);img.onerror=function(){if(img.src.indexOf("maxres")>0)img.src="https://i.ytimg.com/vi/"+d.yt+"/hqdefault.jpg"};img.src="https://i.ytimg.com/vi/"+d.yt+"/maxresdefault.jpg";
@@ -4007,6 +4007,9 @@ body.aSeen #app :is(.alh,label.als,.alc,.alsh){animation:none}
 /* v267 headings: no accent bar, no trailing line, anywhere in the app */
 html body #app:not(.zz) h2::before,html body #app:not(.zz) h2::after{content:none!important;display:none!important}
 html body #app:not(.zz) h2{padding-left:0!important}
+
+/* v268 player renders large and is scaled down, so YouTube streams a sharper quality */
+html body .sbp-stage iframe,html body .sbp-stage .sbp-frame{width:calc(100% * var(--qf,1))!important;height:calc(300% * var(--qf,1))!important;transform:scale(calc(1 / var(--qf,1)));transform-origin:0 0}
 </style>
 <script>
 (()=>{const g=id=>document.getElementById(id),rv=n=>(document.querySelector('input[name="'+n+'"]:checked')||{}).value;
