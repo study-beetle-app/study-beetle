@@ -2000,10 +2000,54 @@ html body nav.nv.nv > .nvpill{position:absolute!important;z-index:1!important;le
 #boot{display:none!important}
 @media (prefers-reduced-motion:reduce){#spl2 *,#byx *,#boot2 *{animation-duration:.01s!important;animation-delay:0s!important}}
 /* v230: bottom bar keeps 5 equal buttons; with the admin button (6th) the bar slides sideways to reveal it */
-html body nav.nv.nv:has(> .ni ~ .ni ~ .ni ~ .ni ~ .ni ~ .ni){grid-auto-columns:calc((100% - 24px) / 5)!important;gap:6px!important;padding:7px!important;scroll-padding-inline:7px;overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:x mandatory!important;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none;touch-action:pan-x}
+html body nav.nv.nv:has(> .ni ~ .ni ~ .ni ~ .ni ~ .ni ~ .ni){grid-template-columns:none!important;grid-auto-columns:calc((100% - 32px) / 5)!important;gap:8px!important;padding:7px!important;scroll-padding-inline:7px;overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:x mandatory!important;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none;touch-action:pan-x}
 html body nav.nv.nv:has(> .ni ~ .ni ~ .ni ~ .ni ~ .ni ~ .ni)::-webkit-scrollbar{display:none}
 html body nav.nv.nv > .ni.ni.ni{scroll-snap-align:start}
 @media (prefers-reduced-motion:reduce){html body nav.nv.nv{scroll-behavior:auto}}
+
+/* v231: premium sign-in. Solid backdrop with slow ambient glow; staggered entrance; login/sign-up swap animates only the form */
+html body #app .auth{animation:none!important;background:radial-gradient(120% 55% at 50% -12%,rgba(39,196,216,.20),transparent 62%),linear-gradient(180deg,#0b1d31 0%,#071423 55%,#050e19 100%)!important;isolation:isolate;overscroll-behavior:contain}
+[data-theme="light"] html body #app .auth,html[data-theme="light"] body #app .auth{background:radial-gradient(120% 55% at 50% -12%,rgba(39,196,216,.18),transparent 62%),linear-gradient(180deg,#f4fbfd,#e8f4f8)!important}
+html body #app .auth::before,html body #app .auth::after{content:"";position:fixed;z-index:-1;border-radius:50%;pointer-events:none;filter:blur(60px);opacity:.55;will-change:transform}
+html body #app .auth::before{width:320px;height:320px;left:-120px;top:8%;background:radial-gradient(circle,rgba(39,196,216,.55),transparent 70%);animation:auOrbA 14s ease-in-out infinite}
+html body #app .auth::after{width:300px;height:300px;right:-110px;bottom:4%;background:radial-gradient(circle,rgba(255,184,0,.32),transparent 70%);animation:auOrbB 17s ease-in-out infinite}
+@keyframes auOrbA{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(60px,50px,0) scale(1.12)}}
+@keyframes auOrbB{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(-50px,-60px,0) scale(1.1)}}
+html body #app .auth .alogo2{position:relative;filter:drop-shadow(0 14px 26px rgba(39,196,216,.35))!important;animation:auFloat 6s ease-in-out infinite}
+html body #app .auth .alogo2::after{content:"";position:absolute;inset:-14px;border-radius:30px;background:radial-gradient(circle,rgba(39,196,216,.28),transparent 70%);z-index:-1;animation:auGlow 3.6s ease-in-out infinite}
+@keyframes auFloat{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-5px,0)}}
+@keyframes auGlow{0%,100%{opacity:.55;transform:scale(.94)}50%{opacity:1;transform:scale(1.06)}}
+html body #app .auth .aname2{letter-spacing:2px;background:linear-gradient(100deg,#fff 30%,#7fe3f0 50%,#fff 70%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:auShine 5s linear infinite}
+@keyframes auShine{from{background-position:120% 0}to{background-position:-120% 0}}
+html body #app .auth .af{max-width:440px;margin:14px auto 0!important;padding:18px 18px 22px!important;border-radius:30px;background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.10);box-shadow:0 24px 50px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08);box-sizing:border-box;width:calc(100% - 28px)}
+html body #app .auth .fi input{transition:border-color .25s ease,box-shadow .3s ease,background .25s ease!important}
+html body #app .auth .fi input:focus{background:rgba(39,196,216,.07)!important;box-shadow:0 0 0 4px rgba(39,196,216,.16),0 8px 20px rgba(39,196,216,.12)!important}
+html body #app .auth .fi:focus-within svg{color:#7fe3f0!important;transition:color .25s}
+html body #app .auth .abt{position:relative;overflow:hidden;transition:transform .18s cubic-bezier(.22,1,.36,1),box-shadow .25s ease!important}
+html body #app .auth .abt::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-18deg);animation:auSheen 3.8s ease-in-out 1.2s infinite;pointer-events:none}
+@keyframes auSheen{0%{left:-60%}55%,100%{left:130%}}
+html body #app .auth .abt:active,html body #app .auth .agb:active,html body #app .auth .aol:active{transform:scale(.97)}
+html body #app .auth .agb,html body #app .auth .aol{transition:transform .18s cubic-bezier(.22,1,.36,1),background .25s ease!important}
+/* entrance: backdrop fades in fast, content rises in a gentle stagger */
+html body #app .auth.aIn{animation:auBg .32s ease-out both!important}
+@keyframes auBg{from{opacity:0}to{opacity:1}}
+@keyframes auRise{from{opacity:0;transform:translate3d(0,16px,0)}to{opacity:1;transform:none}}
+@keyframes auPop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+@keyframes auCard{from{opacity:0;transform:translate3d(0,28px,0) scale(.98)}to{opacity:1;transform:none}}
+html body #app .auth.aIn .atop{animation:auRise .5s cubic-bezier(.22,1,.36,1) .05s both}
+html body #app .auth.aIn .alogo2{animation:auPop .6s cubic-bezier(.34,1.4,.5,1) .08s both,auFloat 6s ease-in-out .7s infinite}
+html body #app .auth.aIn .aname2{animation:auRise .55s cubic-bezier(.22,1,.36,1) .16s both,auShine 5s linear .8s infinite}
+html body #app .auth.aIn .ah2 h1{animation:auRise .55s cubic-bezier(.22,1,.36,1) .22s both}
+html body #app .auth.aIn .ah2 p{animation:auRise .55s cubic-bezier(.22,1,.36,1) .28s both}
+html body #app .auth.aIn .af{animation:auCard .6s cubic-bezier(.22,1,.36,1) .3s both}
+html body #app .auth.aIn .af > *,html body #app .auth.aSw .af > *{animation:auRise .5s cubic-bezier(.22,1,.36,1) both}
+html body #app .auth.aIn .af > :nth-child(1){animation-delay:.38s}html body #app .auth.aIn .af > :nth-child(2){animation-delay:.43s}html body #app .auth.aIn .af > :nth-child(3){animation-delay:.48s}html body #app .auth.aIn .af > :nth-child(4){animation-delay:.53s}html body #app .auth.aIn .af > :nth-child(5){animation-delay:.58s}html body #app .auth.aIn .af > :nth-child(6){animation-delay:.63s}html body #app .auth.aIn .af > :nth-child(7){animation-delay:.68s}html body #app .auth.aIn .af > :nth-child(8){animation-delay:.73s}html body #app .auth.aIn .af > :nth-child(n+9){animation-delay:.78s}
+/* switching login <-> sign-up: header text and fields only, quicker */
+html body #app .auth.aSw .ah2 h1,html body #app .auth.aSw .ah2 p{animation:auRise .4s cubic-bezier(.22,1,.36,1) both}
+html body #app .auth.aSw .af{animation:auSwap .42s cubic-bezier(.22,1,.36,1) both}
+@keyframes auSwap{from{opacity:.4;transform:scale(.985)}to{opacity:1;transform:none}}
+html body #app .auth.aSw .af > :nth-child(1){animation-delay:.02s}html body #app .auth.aSw .af > :nth-child(2){animation-delay:.05s}html body #app .auth.aSw .af > :nth-child(3){animation-delay:.08s}html body #app .auth.aSw .af > :nth-child(4){animation-delay:.11s}html body #app .auth.aSw .af > :nth-child(5){animation-delay:.14s}html body #app .auth.aSw .af > :nth-child(6){animation-delay:.17s}html body #app .auth.aSw .af > :nth-child(n+7){animation-delay:.2s}
+@media (prefers-reduced-motion:reduce){html body #app .auth,html body #app .auth *,html body #app .auth::before,html body #app .auth::after{animation:none!important}}
 </style></head><body><div id="boot2" aria-hidden="true"><div class="s2bg"><i></i><i></i></div><div class="b2dots"><i></i><i></i><i></i></div></div>
 <script>/* v230 professional opening */(function(){var t0=Date.now(),show=false,sp=null;
 try{show=!sessionStorage.getItem("sb_spl");sessionStorage.setItem("sb_spl","1")}catch(_){show=true}
@@ -2055,7 +2099,8 @@ function renderInner(){
  qWelcome();h+=verH();if(S.view==="admin")h+=adminV();else if(S.view==="course")h+=courseV2();else if(S.view==="learn")h+=learnV();else if(S.view==="pay")h+=payV();else if(S.view==="notes")h+=notesV();else if(S.view==="social")h+=socialV();else if(S.view==="help")h+=helpV();else if(S.view==="all")h+=allV();else if(S.view==="my")h+=myV();else if(S.view==="prof")h+=profileV2();else if(S.view==="ntf")h+=notifV();else h+=homeV2();
  if(!S.wmDone&&S.ownerLoaded&&!S.admin&&!isAnon()&&S.courses.length){let d=0;try{d=sessionStorage.getItem("lc_w")}catch(_){}if(d)S.wmDone=1;else S.wmShow=1}
  const chv=S.lastView!==S.view;S.lastView=S.view;if(chv){S.anim=1;A.classList.add("enter");clearTimeout(S.et);S.et=setTimeout(()=>A.classList.remove("enter"),800)}
- A.innerHTML=h+((S.view==="learn"||S.view==="pay"||(S.authPop&&isAnon()))?"":nav())+(S.wmShow&&!S.admin&&!isAnon()?welcomeH():"")+sbH()+(S.authPop&&isAnon()?loginV()+(S.pol?polH():""):"")+wapvH()+cropH();
+ const _au0=A.querySelector(".auth"),_aus=_au0?_au0.scrollTop:0; A.innerHTML=h+((S.view==="learn"||S.view==="pay"||(S.authPop&&isAnon()))?"":nav())+(S.wmShow&&!S.admin&&!isAnon()?welcomeH():"")+sbH()+(S.authPop&&isAnon()?loginV()+(S.pol?polH():""):"")+wapvH()+cropH();
+ {const au=A.querySelector(".auth"),k=au?(S.lm||"up"):null;if(au){if(!_au0)au.classList.add("aIn");else if(window._auK!==k)au.classList.add("aSw");else au.scrollTop=_aus}window._auK=k}
  if(S.view==="pay")qr();
  if(S.crop)cropDraw();
  
@@ -2554,7 +2599,7 @@ setInterval(()=>{if(S.view==="home"&&!S.wmShow&&!S.sb&&!S.authPop)slide(S.bi+1)}
 <script>/* v229 sliding pill */(function(){var last=null,cur=null,raf=0;
 function place(force){var nv=document.querySelector('nav.nv');if(!nv)return;if(getComputedStyle(nv).position==='static')nv.style.position='relative';
 var p=nv.querySelector(':scope > .nvpill');var fresh=!p;if(!p){p=document.createElement('i');p.className='nvpill';p.setAttribute('aria-hidden','true');nv.appendChild(p);}
-var on=nv.querySelector(':scope > .ni.on');if(!on){p.style.opacity='0';return;}
+var on=nv.querySelector(':scope > .ni.on');reveal(nv,on);if(!on){p.style.opacity='0';return;}
 var t={x:on.offsetLeft,y:on.offsetTop,w:on.offsetWidth,h:on.offsetHeight};
 if(!fresh&&!force&&cur&&cur.x===t.x&&cur.w===t.w&&cur.y===t.y)return;
 var from=(fresh&&last)?last:null;
@@ -2562,9 +2607,14 @@ if(from){p.style.transition='none';p.style.width=from.w+'px';p.style.height=from
 else if(fresh||force){p.style.transition='none';}
 p.style.opacity='1';p.style.width=t.w+'px';p.style.height=t.h+'px';p.style.transform='translate('+t.x+'px,'+t.y+'px)';
 if(!from&&(fresh||force)){void p.offsetWidth;p.style.transition='';}
-cur=t;last=t;
-if(nv.scrollWidth>nv.clientWidth+1){var sl=nv.scrollLeft,vw=nv.clientWidth,pad=7;
-if(t.x<sl+pad||t.x+t.w>sl+vw-pad){nv.scrollTo({left:Math.max(0,t.x+t.w-vw+pad),behavior:fresh&&!from?'auto':'smooth'});}}}
+cur=t;last=t;}
+var rn=null,rk=null,saved=0;
+document.addEventListener('scroll',function(e){var t=e.target;if(t&&t.matches&&t.matches('nav.nv'))saved=t.scrollLeft;},true);
+function reveal(nv,on){if(!nv.clientWidth)return;var k=on?[].indexOf.call(nv.children,on):-1;if(rn===nv&&rk===k)return;var isNew=rn!==nv;rn=nv;rk=k;
+if(nv.scrollWidth<=nv.clientWidth+1)return;
+if(isNew&&saved){nv.style.scrollBehavior='auto';nv.scrollTo({left:saved,behavior:'instant'});void nv.offsetWidth;nv.style.scrollBehavior='';}
+if(!on)return;var sl=nv.scrollLeft,vw=nv.clientWidth,pad=7,x=on.offsetLeft,w=on.offsetWidth;
+if(x<sl+pad)nv.scrollTo({left:Math.max(0,x-pad),behavior:'smooth'});else if(x+w>sl+vw-pad)nv.scrollTo({left:x+w-vw+pad,behavior:'smooth'});}
 function q(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;place(false);});}
 new MutationObserver(q).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
 addEventListener('resize',function(){cur=null;requestAnimationFrame(function(){place(true);});});
