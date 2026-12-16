@@ -1851,6 +1851,14 @@ html body.isAdm .nv{--w6:calc((100% - 50px) / 6);overflow-x:auto!important;justi
 html body.isAdm .nv > .ni{display:flex!important;width:var(--w6)!important;flex:0 0 var(--w6)!important;min-width:0!important;max-width:none!important;margin:0!important;opacity:1!important;pointer-events:auto!important;padding:3px 2px!important}
 html body.isAdm .nv > .ni:nth-child(6){display:flex!important;width:var(--w6)!important;flex:0 0 var(--w6)!important;margin:0!important;opacity:1!important;overflow:visible!important;border-width:1px!important;pointer-events:auto!important}
 html body.isAdm .nv > .ni span,html body.isAdm .nv > .ni b,html body.isAdm .nv > .ni small{font-size:9px!important;line-height:1.1!important}
+
+/* v216: admin bar: every tab the same size, the bar slides sideways to reach all of them, premium glass tabs */
+html body.isAdm .nv{justify-content:flex-start!important;overflow-x:auto!important;overflow-y:hidden!important;gap:10px!important;padding:8px 12px!important;scroll-snap-type:x mandatory!important;scrollbar-width:none!important;-webkit-overflow-scrolling:touch!important}
+html body.isAdm .nv::-webkit-scrollbar{display:none!important}
+html body.isAdm .nv > .ni,html body.isAdm .nv > .ni:nth-child(6),html body.isAdm .nv > .ni.on{display:flex!important;flex:0 0 78px!important;width:78px!important;min-width:78px!important;max-width:78px!important;height:58px!important;min-height:58px!important;max-height:58px!important;margin:0!important;padding:4px 3px!important;opacity:1!important;pointer-events:auto!important;border-width:1px!important;border-radius:18px!important;scroll-snap-align:start!important;transform:none!important;overflow:hidden!important;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02))!important;border-color:rgba(255,255,255,.1)!important;box-shadow:0 6px 16px rgba(0,0,0,.25)!important}
+html body.isAdm .nv > .ni.on,html body.isAdm .nv > .ni:nth-child(6).on{background:linear-gradient(160deg,#f7d56a,#d9a20a)!important;border-color:transparent!important;box-shadow:0 8px 20px rgba(230,170,20,.35)!important}
+html body.isAdm .nv > .ni svg{width:17px!important;height:17px!important}
+html body.isAdm .nv > .ni span,html body.isAdm .nv > .ni b,html body.isAdm .nv > .ni small{font-size:9px!important;line-height:1.1!important;white-space:normal!important;text-align:center!important}
 </style></head><body><div id="boot" aria-hidden="true"><img src="icon-192.png" alt=""><b>STUDY BEETLE</b></div><div class="w" id="app">Loading…</div><div id="rc"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
