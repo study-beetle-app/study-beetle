@@ -1845,6 +1845,12 @@ html body .atab.on span,html body .atab.on b{color:#1b1400!important}
 #bye .byt{font:800 26px var(--hd)!important;background:linear-gradient(90deg,#ffffff,#bdf3ff)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important}
 #bye .bys{font:700 17px var(--hd)!important;letter-spacing:4px!important;color:#ffd76a!important;margin-top:16px!important}
 #bye #bye-name{font:800 22px var(--hd);color:#ffd76a;margin-top:10px;letter-spacing:1px}
+
+/* v215: admin accounts see the Admin tab in the bottom bar straight away: six equal tabs across */
+html body.isAdm .nv{--w6:calc((100% - 50px) / 6);overflow-x:auto!important;justify-content:space-between!important;gap:10px!important}
+html body.isAdm .nv > .ni{display:flex!important;width:var(--w6)!important;flex:0 0 var(--w6)!important;min-width:0!important;max-width:none!important;margin:0!important;opacity:1!important;pointer-events:auto!important;padding:3px 2px!important}
+html body.isAdm .nv > .ni:nth-child(6){display:flex!important;width:var(--w6)!important;flex:0 0 var(--w6)!important;margin:0!important;opacity:1!important;overflow:visible!important;border-width:1px!important;pointer-events:auto!important}
+html body.isAdm .nv > .ni span,html body.isAdm .nv > .ni b,html body.isAdm .nv > .ni small{font-size:9px!important;line-height:1.1!important}
 </style></head><body><div id="boot" aria-hidden="true"><img src="icon-192.png" alt=""><b>STUDY BEETLE</b></div><div class="w" id="app">Loading…</div><div id="rc"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
