@@ -1877,6 +1877,12 @@ html body .nv > .ni span,html body .nv > .ni b,html body .nv > .ni small{font-si
 /* v219: removes the leftover gap before the admin tab; all tabs sit at equal gaps */
 html body .nv > .ni:nth-child(6),html body.isAdm .nv > .ni:nth-child(6),html body.isAdm .nv:has(> .ni:nth-child(6)) > .ni:nth-child(6),html body.isAdm .nv:has(> .ni:nth-child(6)) > .ni:nth-child(6).on{margin-left:0!important;margin-right:0!important}
 html body .nv > .ni,html body.isAdm .nv:has(> .ni:nth-child(6)) > .ni,html body.isAdm .nv:has(> .ni:nth-child(6)) > .ni.on{margin:0!important}
+
+/* v220: all six tabs the same size, a little smaller; the admin tab is not larger than the others */
+html body .nv > .ni,html body .nv > .ni.on,html body .nv > .ni:nth-child(6),html body.isAdm .nv > .ni,html body.isAdm .nv > .ni.on,html body.isAdm .nv > .ni:nth-child(6),html body.isAdm .nv > .ni:nth-child(6).on{flex:1 1 0!important;width:auto!important;min-width:0!important;height:50px!important;min-height:50px!important;max-height:50px!important;padding:3px 2px!important;margin:0!important;border-radius:15px!important}
+html body .nv > .ni svg,html body.isAdm .nv > .ni svg{width:16px!important;height:16px!important}
+html body .nv > .ni span,html body .nv > .ni b,html body .nv > .ni small,html body.isAdm .nv > .ni span,html body.isAdm .nv > .ni b,html body.isAdm .nv > .ni small{font-size:9px!important;line-height:1.1!important}
+html body .nv{gap:8px!important;padding:6px 12px!important}
 </style></head><body><div id="boot" aria-hidden="true"><img src="icon-192.png" alt=""><b>STUDY BEETLE</b></div><div class="w" id="app">Loading…</div><div id="rc"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
