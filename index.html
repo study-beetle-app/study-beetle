@@ -2892,7 +2892,7 @@ addEventListener('resize',function(){cur=null;requestAnimationFrame(function(){p
 document.addEventListener('DOMContentLoaded',q);q();})();</script><script>/* v236 lesson player: lives outside #app so re-renders never reload the video; YouTube chrome hidden; own controls */
 (function(){
 var host=null,stage=null,P=null,cur=null,apiP=null,poll=0,hideT=0,st=-1,fake=false,locked=false,endT=0,wmT=0,played=false,tapT=0,tapX=0,lastTap=0,dragging=false,raf=0,ready=false,pend=null;
-var RATES=[0.5,0.75,1,1.25,1.5,1.75,2];
+var RATES=[0.5,0.75,1,1.25,1.5,1.75,2];var QUALS=[["auto","Auto"],["hd1080","1080p"],["hd720","720p"],["large","480p"],["medium","360p"],["small","240p"],["tiny","144p"]];function qName(k){for(var i=0;i<QUALS.length;i++)if(QUALS[i][0]===k)return QUALS[i][1];return k}function curQ(){var k=load("sbp_q")||"auto";return qName(k)===k?"auto":k}
 function q(s,r){return (r||document).querySelector(s)}
 function bn(){var s=q('#app .sbp-slot');return !s||s.dataset.bn!=="0"}
 function L(b,e){return bn()?b:e}
@@ -2906,7 +2906,7 @@ host=document.createElement("div");host.className="sbp";host.setAttribute("tabin
 host.innerHTML='<div class="sbp-in"><div class="sbp-stage"><div class="sbp-frame"></div></div>'+
 '<div class="sbp-cover"><img alt=""><i class="sbp-spin"></i><button class="sbp-big" data-c="play" aria-label="play">'+IC.play+'</button><p class="sbp-err"></p></div>'+
 '<div class="sbp-hit"></div><div class="sbp-rip sbp-rl"><span>'+IC.r10+'</span></div><div class="sbp-rip sbp-rr"><span>'+IC.f10+'</span></div>'+
-'<div class="sbp-ui"><div class="sbp-top"><button class="sbp-b sbp-x" data-c="fs" aria-label="exit">'+IC.back+'</button><b class="sbp-ttl"></b><button class="sbp-b sbp-spd" data-c="speed" aria-label="speed">1x</button><button class="sbp-b sbp-lk" data-c="lock" aria-label="lock">'+IC.lock+'</button></div>'+
+'<div class="sbp-ui"><div class="sbp-top"><button class="sbp-b sbp-x" data-c="fs" aria-label="exit">'+IC.back+'</button><b class="sbp-ttl"></b><button class="sbp-b sbp-qb" data-c="qual" aria-label="quality">Auto</button><button class="sbp-b sbp-spd" data-c="speed" aria-label="speed">1x</button><button class="sbp-b sbp-lk" data-c="lock" aria-label="lock">'+IC.lock+'</button></div>'+
 '<div class="sbp-mid"><button class="sbp-m" data-c="prev" aria-label="previous">'+IC.prev+'</button><button class="sbp-m" data-c="r10" aria-label="back 10">'+IC.r10+'</button><button class="sbp-m sbp-pp" data-c="play" aria-label="play">'+IC.play+'</button><button class="sbp-m" data-c="f10" aria-label="forward 10">'+IC.f10+'</button><button class="sbp-m" data-c="next" aria-label="next">'+IC.next+'</button></div>'+
 '<div class="sbp-bot"><span class="sbp-cur">0:00</span><div class="sbp-bar"><i class="sbp-trk"><i class="sbp-buf"></i><i class="sbp-pos"></i></i><b class="sbp-knob"></b><span class="sbp-tip">0:00</span></div><span class="sbp-dur">0:00</span><button class="sbp-b" data-c="fs" aria-label="fullscreen">'+IC.fs+'</button></div></div>'+
 '<div class="sbp-menu"></div><div class="sbp-end"></div><div class="sbp-toast"></div><button class="sbp-unl" data-c="lock" aria-label="unlock">'+IC.unlock+'</button><div class="sbp-wm"></div></div>';
@@ -2950,13 +2950,16 @@ if(c==="play"){playPause();showUI();return}
 if(c==="r10"){skip(-10);showUI();return}if(c==="f10"){skip(10);showUI();return}
 if(c==="prev"){auto=true;clickApp("lpv");return}if(c==="next"){auto=true;clickApp("lnx");return}
 if(c==="fs"){isFs()?exitFs():enterFs();return}
-if(c==="speed"){var m=q(".sbp-menu",host);if(m.classList.contains("on")){closeMenu();return}var r=curRate();m.innerHTML='<b>'+L("গতি","Speed")+'</b>'+RATES.map(function(x){return '<button data-c="rate" data-r="'+x+'" class="'+(x===r?"on":"")+'">'+(x===1?L("স্বাভাবিক","Normal"):x+"x")+'</button>'}).join("");m.classList.add("on");clearTimeout(hideT);return}
+if(c==="speed"){var m=q(".sbp-menu",host);if(m.classList.contains("on")&&m.dataset.k==="s"){closeMenu();return}m.dataset.k="s";var r=curRate();m.innerHTML='<b>'+L("গতি","Speed")+'</b>'+RATES.map(function(x){return '<button data-c="rate" data-r="'+x+'" class="'+(x===r?"on":"")+'">'+(x===1?L("স্বাভাবিক","Normal"):x+"x")+'</button>'}).join("");m.classList.add("on");clearTimeout(hideT);return}
+if(c==="qual"){var m=q(".sbp-menu",host);if(m.classList.contains("on")&&m.dataset.k==="q"){closeMenu();return}var k=curQ(),av=[];try{av=P.getAvailableQualityLevels()||[]}catch(_){}var nowQ="";try{nowQ=P.getPlaybackQuality()}catch(_){}var L2=QUALS.filter(function(x){return x[0]==="auto"||!av.length||av.indexOf(x[0])>=0});m.dataset.k="q";m.innerHTML='<b>'+L("কোয়ালিটি","Quality")+(nowQ&&nowQ!=="unknown"?' · '+L("এখন ","now ")+qName(nowQ):'')+'</b>'+L2.map(function(x){return '<button data-c="setq" data-q="'+x[0]+'" class="'+(x[0]===k?"on":"")+'">'+(x[0]==="auto"?L("অটো (নেট অনুযায়ী)","Auto (by network)"):x[1]+(x[0].indexOf("hd")===0?' <i class="sbp-hd">HD</i>':''))+'</button>'}).join("")+'<small class="sbp-qn">'+L("কম কোয়ালিটিতে ডেটা কম খরচ হয়","Lower quality uses less data")+'</small>';m.classList.add("on");clearTimeout(hideT);return}
+if(c==="setq"){var k2=b.dataset.q;store("sbp_q",k2);q(".sbp-qb",host).textContent=qName(k2);closeMenu();applyQ(k2,true);toast(L("কোয়ালিটি ","Quality ")+(k2==="auto"?L("অটো","Auto"):qName(k2)));hideLater();return}
 if(c==="rate"){var v=+b.dataset.r;store("sbp_rate",v);try{P.setPlaybackRate(v)}catch(_){}q(".sbp-spd",host).textContent=v+"x";closeMenu();toast(L("গতি ","Speed ")+v+"x");hideLater();return}
 if(c==="endnow"){goNext();return}if(c==="endstop"){stopEnd();return}if(c==="replay"){stopEnd();try{P.seekTo(0,true);P.playVideo()}catch(_){}return}
 if(c==="resume0"){try{P.seekTo(0,true)}catch(_){}store("sbp_t_"+cur.id,null);q(".sbp-toast",host).classList.remove("on");return}
 if(c==="retry"){var d=cur;cur=null;destroyPlayer();sync();return}}
 var auto=false;
 function closeMenu(){var m=host&&q(".sbp-menu",host);if(m)m.classList.remove("on")}
+function applyQ(k,reload){if(!P||!cur)return;try{P.setPlaybackQualityRange&&P.setPlaybackQualityRange(k==="auto"?"auto":k,k==="auto"?"auto":k)}catch(_){}try{P.setPlaybackQuality&&P.setPlaybackQuality(k==="auto"?"default":k)}catch(_){}if(!reload||!played)return;var t=now(),wasPlay=st===1||st===3;try{var o={videoId:cur.id,startSeconds:t,suggestedQuality:k==="auto"?"default":k};if(wasPlay)P.loadVideoById(o);else P.cueVideoById(o)}catch(_){}}
 function curRate(){var r=+load("sbp_rate")||1;return RATES.indexOf(r)<0?1:r}
 function toast(html,ms){var t=q(".sbp-toast",host);t.innerHTML=html;t.classList.add("on");clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove("on")},ms||1800)}
 function isFs(){return fake||!!(document.fullscreenElement===host||document.webkitFullscreenElement===host)}
@@ -2975,7 +2978,7 @@ addEventListener("scroll",placeSoon,true);
 document.addEventListener("keydown",function(e){if(!host||!P||/input|textarea|select/i.test((e.target&&e.target.tagName)||""))return;var k=e.key;if(k===" "||k==="k"){e.preventDefault();playPause();showUI()}else if(k==="ArrowRight"||k==="l"){skip(10);showUI()}else if(k==="ArrowLeft"||k==="j"){skip(-10);showUI()}else if(k==="f"){isFs()?exitFs():enterFs()}else if(k==="Escape"&&fake)exitFs()});
 function setState(s){st=s;if(!host)return;host.classList.toggle("sbp-play",s===1);host.classList.toggle("sbp-buffer",s===3);var pp=q(".sbp-pp",host);pp.innerHTML=s===1?IC.pause:IC.play;
 var cv=q(".sbp-cover",host);
-if(s===1){played=true;cv.classList.remove("sbp-load");clearTimeout(cv._t);cv._t=setTimeout(function(){if(st===1)cv.classList.add("off")},350);hideLater();try{P.setPlaybackRate(curRate())}catch(_){}}
+if(s===1){played=true;cv.classList.remove("sbp-load");clearTimeout(cv._t);cv._t=setTimeout(function(){if(st===1)cv.classList.add("off")},350);hideLater();try{P.setPlaybackRate(curRate())}catch(_){}if(curQ()!=="auto"&&!P._qa){P._qa=1;applyQ(curQ(),false)}}
 if(s===2){showUI()}
 if(s===0){store("sbp_t_"+cur.id,null);startEnd()}
 if(s===5||s===-1){if(!played)cv.classList.remove("off")}}
@@ -2988,8 +2991,8 @@ function goNext(){stopEnd();auto=true;if(!clickApp("ldn"))clickApp("lnx")}
 function destroyPlayer(){clearInterval(poll);poll=0;ready=false;try{P&&P.destroy&&P.destroy()}catch(_){}P=null;played=false;st=-1;if(host){var f=q(".sbp-frame",host);if(!f){f=document.createElement("div");f.className="sbp-frame";stage.appendChild(f)}}}
 function destroy(){if(!host)return;if(isFs())exitFs();stopEnd();destroyPlayer();clearInterval(wmT);clearTimeout(hideT);host.remove();host=null;stage=null;cur=null;locked=false}
 function create(d,start,autoplay){api().then(function(){if(!host||!cur||cur.id!==d.yt)return;var el=q(".sbp-frame",host);
-P=new YT.Player(el,{host:"https://www.youtube-nocookie.com",videoId:d.yt,width:"100%",height:"100%",playerVars:{controls:0,rel:0,modestbranding:1,playsinline:1,iv_load_policy:3,fs:0,disablekb:1,cc_load_policy:0,start:start||0,origin:location.origin,autoplay:autoplay?1:0},
-events:{onReady:function(){ready=true;tick();if(pend==="play"||autoplay){pend=null;try{P.playVideo()}catch(_){}}},onStateChange:function(ev){setState(ev.data)},onError:function(ev){var m=ev&&ev.data;showErr((m===101||m===150)?L("এই ভিডিওটি অ্যাপে চালানোর অনুমতি নেই","This video can't be played in the app"):L("ভিডিও লোড হয়নি","Video failed to load"))}}});
+P=new YT.Player(el,{host:"https://www.youtube-nocookie.com",videoId:d.yt,width:"100%",height:"100%",playerVars:(function(o){var k=curQ();if(k!=="auto")o.vq=k;return o})({controls:0,rel:0,modestbranding:1,playsinline:1,iv_load_policy:3,fs:0,disablekb:1,cc_load_policy:0,start:start||0,origin:location.origin,autoplay:autoplay?1:0}),
+events:{onReady:function(){ready=true;try{q(".sbp-qb",host).textContent=qName(curQ())}catch(_){}if(curQ()!=="auto")applyQ(curQ(),false);tick();if(pend==="play"||autoplay){pend=null;try{P.playVideo()}catch(_){}}},onStateChange:function(ev){setState(ev.data)},onError:function(ev){var m=ev&&ev.data;showErr((m===101||m===150)?L("এই ভিডিওটি অ্যাপে চালানোর অনুমতি নেই","This video can't be played in the app"):L("ভিডিও লোড হয়নি","Video failed to load"))}}});
 clearInterval(poll);poll=setInterval(tick,250)}).catch(function(){showErr(L("ভিডিও লোড হচ্ছে না। ইন্টারনেট দেখে আবার চেষ্টা করুন।","Can't load the video. Check your internet and try again."))})}
 function showErr(msg){if(!host)return;var cv=q(".sbp-cover",host);cv.classList.remove("off","sbp-load");cv.classList.add("sbp-haserr");q(".sbp-err",cv).innerHTML=msg+'<br><button data-c="retry">'+L("আবার চেষ্টা","Retry")+'</button>'}
 function loadLesson(d){var was=played&&(st===1||st===3||auto);auto=false;stopEnd();cur={id:d.yt,lid:d.lid};var cv=q(".sbp-cover",host);cv.classList.remove("off","sbp-haserr","sbp-load");var img=q("img",cv);img.onerror=function(){if(img.src.indexOf("maxres")>0)img.src="https://i.ytimg.com/vi/"+d.yt+"/hqdefault.jpg"};img.src="https://i.ytimg.com/vi/"+d.yt+"/maxresdefault.jpg";
@@ -3506,6 +3509,13 @@ html body aside.dr.sbx .si.sbout.rd .sbi{width:28px!important;height:28px!import
 html body aside.dr.sbx .si.sbout.rd .sbi svg{width:17px!important;height:17px!important}
 html body aside.dr.sbx .si.sbout.rd .sbl{color:#ff6b72!important;font-size:14px!important;font-weight:700!important;flex:none!important}
 html body aside.dr.sbx .si.sbout.rd:active{background:rgba(255,99,107,.16)!important}
+
+/* v256 player quality */
+.sbp-qb{width:auto!important;min-width:44px;padding:0 9px!important;font:800 11.5px/1 system-ui!important;letter-spacing:.2px}
+.sbp-menu b{text-transform:none!important}
+.sbp-menu .sbp-hd{font-style:normal;font-size:9.5px;font-weight:800;margin-left:6px;padding:1px 4px;border-radius:4px;background:#ffc53d;color:#2a1a00;vertical-align:1px}
+.sbp-menu .sbp-qn{display:block;font-size:11px;opacity:.55;padding:6px 10px 4px;max-width:170px;line-height:1.35}
+.sbp-menu{max-height:calc(100% - 64px);overflow-y:auto}
 </style>
 <script>
 (()=>{const g=id=>document.getElementById(id),rv=n=>(document.querySelector('input[name="'+n+'"]:checked')||{}).value;
