@@ -1926,6 +1926,29 @@ html body .nv > .ni,html body .nv > .ni.on,html body .nv > .ni:nth-child(6),html
 html body.isAdm .nv > .ni:nth-child(6){border-width:1px!important}
 html body .nv > .ni svg,html body.isAdm .nv > .ni svg{width:18px!important;height:18px!important}
 html body .nv > .ni span,html body .nv > .ni b,html body .nv > .ni small,html body.isAdm .nv > .ni span,html body.isAdm .nv > .ni b,html body.isAdm .nv > .ni small{font-size:10px!important;line-height:1.15!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:100%!important}
+
+/* v227: no blue glow; tabs keep their size when tapped; light liquid-glass tabs; labels clearly readable */
+html body .nv{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02))!important;border:1px solid rgba(255,255,255,.14)!important;box-shadow:0 10px 24px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12)!important;-webkit-backdrop-filter:blur(12px) saturate(130%)!important;backdrop-filter:blur(12px) saturate(130%)!important}
+html body .nv > .ni,html body .nv > .ni:nth-child(6),html body.isAdm .nv > .ni,html body.isAdm .nv > .ni:nth-child(6){background:linear-gradient(160deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.05) 55%,rgba(255,255,255,.09) 100%)!important;border:1px solid rgba(255,255,255,.18)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.05),0 4px 10px rgba(0,0,0,.22)!important;-webkit-backdrop-filter:blur(8px) saturate(150%)!important;backdrop-filter:blur(8px) saturate(150%)!important;transition:background .25s ease,box-shadow .25s ease!important}
+html body .nv > .ni:active,html body .nv > .ni:focus,html body .nv > .ni:hover,html body .nv > .ni:nth-child(6):active,html body.isAdm .nv > .ni:active{transform:none!important;scale:1!important;width:auto!important;height:58px!important;min-height:58px!important;max-height:58px!important}
+html body .nv > .ni.on,html body .nv > .ni:nth-child(6).on,html body.isAdm .nv > .ni.on{background:linear-gradient(160deg,rgba(255,226,120,.95),rgba(236,172,20,.92) 60%,rgba(214,146,8,.95))!important;border:1px solid rgba(255,240,180,.7)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 4px 12px rgba(230,170,20,.25)!important}
+html body .nv > .ni svg,html body.isAdm .nv > .ni svg{stroke:#f2f8ff!important;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))!important}
+html body .nv > .ni.on svg{stroke:#1a1200!important;filter:none!important}
+html body .nv > .ni span,html body .nv > .ni b,html body .nv > .ni small,html body.isAdm .nv > .ni span,html body.isAdm .nv > .ni b,html body.isAdm .nv > .ni small{color:#f2f8ff!important;font-weight:700!important;text-shadow:0 1px 3px rgba(0,0,0,.55)!important;letter-spacing:.1px!important}
+html body .nv > .ni.on span,html body .nv > .ni.on b,html body .nv > .ni.on small{color:#1a1200!important;text-shadow:none!important}
+
+/* v227: no blue glow; taps do not grow or shrink; soft liquid-glass; clear labels; a real WhatsApp button */
+html body .nv{background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.03))!important;border:1px solid rgba(255,255,255,.16)!important;box-shadow:0 10px 26px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.14)!important;-webkit-backdrop-filter:blur(16px) saturate(150%)!important;backdrop-filter:blur(16px) saturate(150%)!important}
+html body .nv > .ni,html body .nv > .ni:nth-child(6),html body.isAdm .nv > .ni,html body.isAdm .nv > .ni:nth-child(6){background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04) 55%,rgba(255,255,255,.07))!important;border:1px solid rgba(255,255,255,.18)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 4px 10px rgba(0,0,0,.25)!important;transform:none!important;scale:1!important;transition:background .25s ease,box-shadow .25s ease,color .25s ease!important}
+html body .nv > .ni:active,html body .nv > .ni:hover,html body .nv > .ni:focus,html body .nv > .ni:focus-visible{transform:none!important;scale:1!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.26),0 2px 6px rgba(0,0,0,.25)!important}
+html body .nv > .ni.on,html body .nv > .ni:nth-child(6).on,html body.isAdm .nv > .ni.on{background:linear-gradient(180deg,#ffe27a 0%,#f7b500 60%,#e09a00 100%)!important;border:1px solid rgba(255,255,255,.55)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 4px 12px rgba(0,0,0,.3)!important}
+html body .nv > .ni span,html body .nv > .ni b,html body .nv > .ni small,html body.isAdm .nv > .ni span,html body.isAdm .nv > .ni b,html body.isAdm .nv > .ni small{color:#eef7ff!important;font-weight:700!important;text-shadow:0 1px 2px rgba(0,0,0,.6)!important}
+html body .nv > .ni.on span,html body .nv > .ni.on b,html body .nv > .ni.on small,html body .nv > .ni.on svg{color:#1a1200!important;stroke:#1a1200!important;text-shadow:none!important}
+html body .nv > .ni svg{stroke:#eef7ff!important}
+/* WhatsApp button: the real brand green, white logo and label */
+a.wab,a.btn.wab{background:#25D366!important;background-image:none!important;color:#ffffff!important;border:0!important;box-shadow:0 6px 16px rgba(37,211,102,.32)!important;font-weight:700!important;text-decoration:none!important;transform:none!important}
+a.wab:active{transform:none!important;filter:brightness(.95)!important}
+a.wab svg{fill:#ffffff!important;stroke:#ffffff!important;width:24px!important;height:24px!important}
 </style></head><body><div id="boot" aria-hidden="true"><img src="icon-192.png" alt=""><b>STUDY BEETLE</b></div><div class="w" id="app">Loading…</div><div id="rc"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
