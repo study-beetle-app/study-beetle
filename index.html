@@ -5972,6 +5972,57 @@ html[data-skin="green"][data-theme="dark"]:not(#_) body #app .bkg-ph{background:
 @media (prefers-reduced-motion:reduce){html[data-skin="green"][data-theme]:not(#_) body #app :is(.bkg-tl.hl i,.bkg-go.hl)::after{animation:none}}
 
 /* ===== CLEAN v2 END ===== */
+/* ===== TASTE v1: one system (type, one filled action, tap size, links, motion) ===== */
+html[data-skin="green"][data-theme]:not(#_){--t-ease:cubic-bezier(.2,.8,.2,1);--t-ring:var(--c-gdt)}
+/* type: tight headings, no tracked capitals, nothing under 13px */
+html[data-skin="green"][data-theme]:not(#_) body #app :is(h1,h2,h3){letter-spacing:-.015em!important}
+html[data-skin="green"][data-theme]:not(#_) body #app h2{font-size:19px!important;font-weight:800!important}
+html[data-skin="green"][data-theme]:not(#_) body #app header.top .brand{letter-spacing:.02em!important}
+html[data-skin="green"][data-theme]:not(#_) body #app .gr span.mu.grt{letter-spacing:0!important}
+html[data-skin="green"][data-theme]:not(#_) body #app .pchips :is(.pc1,.pc2) small{font-size:13px!important;letter-spacing:0!important;color:var(--c-mu)!important;-webkit-text-fill-color:var(--c-mu)!important}
+html[data-skin="green"][data-theme]:not(#_) body #app :is(.qa-t b,.mini .mb span,.crc-m,p.cr,.plv){font-size:13px!important;letter-spacing:0!important}
+html[data-skin="green"][data-theme]:not(#_) body #app .cc2 :is(.mu,small){letter-spacing:0!important}
+/* one filled action: the ink button (gold in dark) everywhere */
+html[data-skin="green"][data-theme]:not(#_) body #app button.sm:not(.s){background:var(--c-cta)!important;background-image:none!important;color:var(--c-ctat)!important;-webkit-text-fill-color:var(--c-ctat)!important;border-radius:14px!important;letter-spacing:0!important}
+html[data-skin="green"][data-theme]:not(#_) body #app button.sm:not(.s) *{color:var(--c-ctat)!important;-webkit-text-fill-color:var(--c-ctat)!important}
+/* prices read as text, not as buttons */
+html[data-skin="green"][data-theme]:not(#_) body #app .crc-p{background:none!important;background-image:none!important;box-shadow:none!important;padding:0!important;height:auto!important;font-size:16px!important;font-weight:800!important;color:var(--c-tx)!important;-webkit-text-fill-color:var(--c-tx)!important;gap:6px!important}
+html[data-skin="green"][data-theme]:not(#_) body #app .crc-p s{font-size:13px!important;font-weight:500!important;color:var(--c-mu)!important;-webkit-text-fill-color:var(--c-mu)!important}
+/* discount label: the admin's colour, darkened enough to read */
+html[data-skin="green"][data-theme]:not(#_) body #app span.off{font-size:13px!important;letter-spacing:0!important}
+html[data-skin="green"][data-theme="light"]:not(#_) body #app span.off{color:color-mix(in srgb,var(--off,#12b886) 42%,#1d1a14)!important;-webkit-text-fill-color:color-mix(in srgb,var(--off,#12b886) 42%,#1d1a14)!important}
+/* "see all" is a link */
+html[data-skin="green"][data-theme]:not(#_) body #app button.sh2-a{background:none!important;background-image:none!important;border:0!important;box-shadow:none!important;min-height:44px!important;padding:0 2px!important;color:var(--c-gdt)!important;-webkit-text-fill-color:var(--c-gdt)!important;font-size:14px!important;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:5px!important;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent)!important}
+/* stat tiles share one quiet icon ground */
+html[data-skin="green"][data-theme]:not(#_) body #app .pchips :is(.pc1,.pc2) .pci{background:var(--c-gs)!important;background-image:none!important;box-shadow:none!important}
+/* tap size: 44px for controls, 40px for small chips */
+html[data-skin="green"][data-theme]:not(#_) body #app header.top :is(.hb,.hb2,.av){width:44px!important;height:44px!important;min-width:44px!important}
+html[data-skin="green"][data-theme]:not(#_) body #app .alc-b{min-height:44px!important}
+html[data-skin="green"][data-theme]:not(#_) body #app .srx-b{min-height:40px!important;font-size:13px!important}
+html[data-skin="green"][data-theme]:not(#_) body #app .srx{overflow-x:auto!important;scrollbar-width:none}
+html[data-skin="green"][data-theme]:not(#_) body #app :is(.aname2,.slg b){letter-spacing:.02em!important}
+html[data-skin="green"][data-theme]:not(#_) body #app .mini .mb{min-height:40px!important}
+/* auth: one secondary style, flat */
+html[data-skin="green"][data-theme]:not(#_) body #app .auth :is(.agb,.aol){box-shadow:none!important;border:1px solid var(--c-bd2)!important;background:var(--c-card)!important;background-image:none!important}
+html[data-skin="green"][data-theme]:not(#_) body #app .auth .aol{background:transparent!important}
+html[data-skin="green"][data-theme]:not(#_) body #app .auth .or span{background:var(--c-card)!important;box-shadow:none!important;border:0!important}
+/* focus: one ring in the action colour */
+html[data-skin="green"][data-theme]:not(#_) body #app :is(button,a,input,select,textarea,[data-a]):focus-visible{outline:2px solid var(--t-ring)!important;outline-offset:2px!important;transition:none!important}
+/* motion: buttons step and press, linked cards lift 2px (fine pointer); press on touch too */
+html[data-skin="green"][data-theme]:not(#_) body #app :is(.cta,button.sm,.abt,.agb,.aol,.alc-b,.srx-b,.crtab button,.hb,.hb2,.av,.qa-t,.mb,.cc2,.crc,.cat,.hsr){transition:transform 150ms var(--t-ease),background-color 150ms var(--t-ease),border-color 150ms var(--t-ease),box-shadow 180ms var(--t-ease)!important}
+@media (hover:hover) and (pointer:fine){
+html[data-skin="green"][data-theme]:not(#_) body #app :is(.cta,button.sm,.abt,.agb,.aol,.alc-b,.srx-b,.crtab button,.hb,.hb2,.av):hover{transform:translateY(-1px)!important}
+html[data-skin="green"][data-theme]:not(#_) body #app :is(.cta,button.sm,.abt):hover{filter:brightness(1.12)}
+html[data-skin="green"][data-theme]:not(#_) body #app :is(.cc2,.crc,.cat,.qa-t,.hsr):hover{transform:translateY(-2px)!important;border-color:var(--c-bd2)!important;box-shadow:0 12px 24px -12px rgba(29,26,20,.10)!important}
+html[data-skin="green"][data-theme]:not(#_) body #app :is(.cc2,.crc) img{transition:transform 600ms var(--t-ease)!important}
+html[data-skin="green"][data-theme]:not(#_) body #app :is(.cc2,.crc):hover img{transform:scale(1.03)!important}
+html[data-skin="green"][data-theme]:not(#_) body #app button.sh2-a:hover{text-decoration-color:currentColor!important}
+}
+html[data-skin="green"][data-theme]:not(#_) body #app :is(.cta,button.sm,.abt,.agb,.aol,.alc-b,.srx-b,.crtab button,.hb,.hb2,.av,.mb):active{transform:translateY(1px) scale(.985)!important;transition-duration:90ms!important}
+html[data-skin="green"][data-theme]:not(#_) body #app :is(.cc2,.crc,.cat,.qa-t):active{transform:scale(.99)!important;transition-duration:90ms!important}
+@media (prefers-reduced-motion:reduce){html[data-skin="green"][data-theme]:not(#_) body #app *{transition:none!important}html[data-skin="green"][data-theme]:not(#_) body #app :is(.cc2,.crc):hover img{transform:none!important}}
+/* ===== TASTE v1 END ===== */
+
 /* GREEN-SKIN-HAND END */
 
 /* animated Sajal Sir logo */
