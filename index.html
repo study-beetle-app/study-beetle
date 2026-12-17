@@ -6131,6 +6131,48 @@ html[data-skin="green"][data-theme]:not(#_) body #app .hsx .ntx-go{min-height:48
 html[data-skin="green"][data-theme]:not(#_) body #app .hcx-r{transition:transform 150ms var(--t-ease),border-color 150ms var(--t-ease)!important}
 html[data-skin="green"][data-theme]:not(#_) body #app :is(.hcx-r,.ntx-go):active{transform:translateY(1px) scale(.985)!important;transition-duration:90ms!important}
 /* ===== TASTE v4 END ===== */
+/* ===== TASTE v5: social page and admin panel ===== */
+/* social: tall rows, real icons, a visible chevron */
+html[data-skin="green"][data-theme]:not(#_) body #app a.card.sc{min-height:68px!important;box-shadow:none!important;transition:transform 150ms var(--t-ease),border-color 150ms var(--t-ease)!important}
+html[data-skin="green"][data-theme]:not(#_) body #app a.card.sc b{font-size:16px!important}
+html[data-skin="green"][data-theme]:not(#_) body #app a.card.sc>.mu{font-size:22px!important;line-height:1!important;color:var(--c-mu)!important}
+@media (hover:hover) and (pointer:fine){html[data-skin="green"][data-theme]:not(#_) body #app a.card.sc:hover{transform:translateY(-2px)!important;border-color:var(--c-bd2)!important}}
+html[data-skin="green"][data-theme]:not(#_) body #app a.card.sc:active{transform:scale(.99)!important;transition-duration:90ms!important}
+/* admin dashboard: a calm summary card instead of the gold block */
+html[data-skin="green"][data-theme]:not(#_) body #app .dh3{background:var(--c-card)!important;background-image:none!important;border:1px solid var(--c-bd)!important;box-shadow:none!important;color:var(--c-tx)!important}
+html[data-skin="green"][data-theme]:not(#_) body #app .dh3 :is(.d3o,.d3sh){display:none!important}
+html[data-skin="green"][data-theme]:not(#_) body #app .dh3 :is(.d3w,.d3v,.d3n){color:var(--c-tx)!important;-webkit-text-fill-color:var(--c-tx)!important}
+html[data-skin="green"][data-theme]:not(#_) body #app .dh3 .d3l{color:var(--c-mu)!important;-webkit-text-fill-color:var(--c-mu)!important}
+html[data-skin="green"][data-theme]:not(#_) body #app .dh3 .d3pi{background:var(--c-gs)!important;background-image:none!important;box-shadow:none!important;border:0!important;color:var(--c-gdt)!important;-webkit-text-fill-color:var(--c-gdt)!important}
+html[data-skin="green"][data-theme]:not(#_) body #app .kc .mu,html[data-skin="green"][data-theme]:not(#_) body #app .dqa-b small{font-size:13px!important;letter-spacing:0!important}
+html[data-skin="green"][data-theme]:not(#_) body #app .dqa-b{box-shadow:none!important;background:var(--c-card)!important;background-image:none!important;border:1px solid var(--c-bd2)!important;border-color:var(--c-bd)!important}
+/* admin lists: one secondary button style, no gradients or shadows */
+html[data-skin="green"][data-theme]:not(#_) body #app :is(.acc-b,.stx-csv,.bnx-ib,.bnx-tg,.a2-ghost,.a2-del,.orw-b){box-shadow:none!important;background:var(--c-card)!important;background-image:none!important;border:1px solid var(--c-bd2)!important;color:var(--c-tx)!important;-webkit-text-fill-color:var(--c-tx)!important;min-height:40px!important}
+html[data-skin="green"][data-theme]:not(#_) body #app :is(.acc-b,.stx-csv,.bnx-ib,.bnx-tg,.a2-ghost,.orw-b) :is(span,svg){color:var(--c-tx)!important;-webkit-text-fill-color:var(--c-tx)!important}
+html[data-skin="green"][data-theme]:not(#_) body #app .acc-b span{font-size:13px!important}
+html[data-skin="green"][data-theme]:not(#_) body #app .acc-b.ed{border-color:var(--c-tx)!important}
+html[data-skin="green"][data-theme]:not(#_) body #app :is(.acc-b.rd,.bnx-del,.a2-del),html[data-skin="green"][data-theme]:not(#_) body #app :is(.acc-b.rd,.bnx-del,.a2-del) :is(span,svg){color:#c2410c!important;-webkit-text-fill-color:#c2410c!important}
+html[data-skin="green"][data-theme="dark"]:not(#_) body #app :is(.acc-b.rd,.bnx-del,.a2-del),html[data-skin="green"][data-theme="dark"]:not(#_) body #app :is(.acc-b.rd,.bnx-del,.a2-del) :is(span,svg){color:#fb923c!important;-webkit-text-fill-color:#fb923c!important}
+html[data-skin="green"][data-theme]:not(#_) body #app .bnx-tg.on{border-color:var(--c-tx)!important}
+html[data-skin="green"][data-theme]:not(#_) body #app :is(.acc-th,.bnx-new,.bnx-stt){box-shadow:none!important}
+html[data-skin="green"][data-theme]:not(#_) body #app .acc-th{border:1px solid var(--c-bd)!important}
+html[data-skin="green"][data-theme]:not(#_) body #app .bnx-new{border:1px solid var(--c-bd)!important}
+html[data-skin="green"][data-theme]:not(#_) body #app .bnx-up{background:var(--c-gd)!important;background-image:none!important;box-shadow:none!important}
+html[data-skin="green"][data-theme]:not(#_) body #app p.stx-e{border:1px solid var(--c-bd)!important;border-radius:20px!important;box-shadow:none!important}
+/* admin: nothing under 13px in labels and meta */
+html[data-skin="green"][data-theme]:not(#_) body #app :is(.wax-l,.acx-hd small,.stx-hd small,.acc-m,.acc-m s,.acc-l,.acc-bd i,.ocx-sh,.ntl-in small,.qrh,.bks-n){font-size:13px!important;letter-spacing:0!important}
+/* motion */
+html[data-skin="green"][data-theme]:not(#_) body #app :is(.acc-b,.stx-csv,.bnx-ib,.bnx-tg,.a2-ghost,.a2-del,.orw-b,.dqa-b,.acx-new,.bnx-sv,.a2-save){transition:transform 150ms var(--t-ease),border-color 150ms var(--t-ease),background-color 150ms var(--t-ease)!important}
+@media (hover:hover) and (pointer:fine){html[data-skin="green"][data-theme]:not(#_) body #app :is(.acc-b,.stx-csv,.bnx-ib,.bnx-tg,.a2-ghost,.a2-del,.orw-b,.dqa-b,.acx-new,.bnx-sv,.a2-save):hover{transform:translateY(-1px)!important}}
+html[data-skin="green"][data-theme]:not(#_) body #app :is(.acc-b,.stx-csv,.bnx-ib,.bnx-tg,.a2-ghost,.a2-del,.orw-b,.dqa-b,.acx-new,.bnx-sv,.a2-save):active{transform:translateY(1px) scale(.985)!important;transition-duration:90ms!important}
+html[data-skin="green"][data-theme]:not(#_) body #app .dh3 svg.d3c{background:transparent!important;border:0!important;box-shadow:none!important;outline:0!important}
+html[data-skin="green"][data-theme]:not(#_) body #app .dh3 .d3p{stroke:var(--c-gdt)!important}
+html[data-skin="green"][data-theme]:not(#_) body #app .dh3 .d3r{fill:var(--c-gdt)!important;stroke:var(--c-card)!important}
+html[data-skin="green"][data-theme]:not(#_) body #app .dh3 #d3g stop{stop-color:var(--c-gd)!important}
+html[data-skin="green"][data-theme]:not(#_) body #app :is(.acc-b,.stx-csv,.bnx-ib,.bnx-tg,.a2-ghost,.a2-del,.orw-b) svg,html[data-skin="green"][data-theme]:not(#_) body #app :is(.acc-b,.stx-csv,.bnx-ib,.bnx-tg,.a2-ghost,.a2-del,.orw-b) svg *{stroke:currentColor!important}
+html[data-skin="green"][data-theme]:not(#_) body #app :is(.acc-b,.stx-csv,.bnx-ib,.bnx-tg,.a2-ghost,.a2-del,.orw-b) svg *{color:inherit!important;-webkit-text-fill-color:inherit!important}
+/* ===== TASTE v5 END ===== */
+
 
 
 
