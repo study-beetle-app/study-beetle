@@ -6022,6 +6022,53 @@ html[data-skin="green"][data-theme]:not(#_) body #app :is(.cta,button.sm,.abt,.a
 html[data-skin="green"][data-theme]:not(#_) body #app :is(.cc2,.crc,.cat,.qa-t):active{transform:scale(.99)!important;transition-duration:90ms!important}
 @media (prefers-reduced-motion:reduce){html[data-skin="green"][data-theme]:not(#_) body #app *{transition:none!important}html[data-skin="green"][data-theme]:not(#_) body #app :is(.cc2,.crc):hover img{transform:none!important}}
 /* ===== TASTE v1 END ===== */
+/* ===== TASTE v2: course page and profile ===== */
+/* course: header, cover, title */
+html[data-skin="green"][data-theme]:not(#_) body #app .bar .bk{width:44px!important;height:44px!important;box-shadow:none!important;border:1px solid var(--c-bd)!important;background:var(--c-card)!important}
+html[data-skin="green"][data-theme]:not(#_) body #app img.cdp-hero{box-shadow:none!important;border:1px solid var(--c-bd)!important}
+html[data-skin="green"][data-theme]:not(#_) body #app h1.cdp-title{font-size:24px!important;line-height:1.3!important;letter-spacing:-.02em!important}
+html[data-skin="green"][data-theme]:not(#_) body #app :is(.cdp-meta span,.cdp-sub,.cdp-chh span,.cdp-ld,.cdp-tag){font-size:13px!important;letter-spacing:0!important}
+/* course: price block, one secondary button style */
+html[data-skin="green"][data-theme]:not(#_) body #app .cdp-price em{font-size:13px!important;letter-spacing:0!important;font-style:normal!important}
+html[data-skin="green"][data-theme="light"]:not(#_) body #app .cdp-price em{color:color-mix(in srgb,var(--off,#12b886) 42%,#1d1a14)!important;-webkit-text-fill-color:color-mix(in srgb,var(--off,#12b886) 42%,#1d1a14)!important}
+html[data-skin="green"][data-theme]:not(#_) body #app .cdp-soc :is(.lk,.shr),html[data-skin="green"][data-theme]:not(#_) body #app button.cdp-more,html[data-skin="green"][data-theme]:not(#_) body #app :is(.pf-out,.pf-pill){box-shadow:none!important;background:var(--c-card)!important;background-image:none!important;border:1px solid var(--c-bd2)!important;min-height:44px!important}
+html[data-skin="green"][data-theme]:not(#_) body #app .cdp-soc :is(.lk,.shr) small,html[data-skin="green"][data-theme]:not(#_) body #app .cdp-soc .avg small{font-size:13px!important}
+html[data-skin="green"][data-theme]:not(#_) body #app button.cdp-more{border-radius:14px!important;color:var(--c-tx)!important;-webkit-text-fill-color:var(--c-tx)!important;font-size:15px!important}
+/* course: sections read like a page: 16px text, 18px headings */
+html[data-skin="green"][data-theme]:not(#_) body #app :is(.cdp-sec,.cdp>.soc) h3{font-size:18px!important;font-weight:800!important;letter-spacing:-.015em!important}
+html[data-skin="green"][data-theme]:not(#_) body #app :is(.cdp-desc,.cdp-info,.cdp-feat li){font-size:16px!important;line-height:1.65!important}
+html[data-skin="green"][data-theme]:not(#_) body #app .cdp>.soc{background:var(--c-card)!important;border:1px solid var(--c-bd)!important;border-radius:20px!important;padding:16px 17px!important;box-shadow:none!important}
+html[data-skin="green"][data-theme]:not(#_) body #app .cdp>.soc .rvs{padding:0!important}
+html[data-skin="green"][data-theme]:not(#_) body #app .rvi{border-color:var(--c-bd)!important}
+/* course: lessons as one divided list, not a box per row */
+html[data-skin="green"][data-theme]:not(#_) body #app .cdp-ch{gap:0!important}
+html[data-skin="green"][data-theme]:not(#_) body #app .cdp-l{border:0!important;border-bottom:1px solid var(--c-bd)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;margin:0!important;padding:14px 2px!important}
+html[data-skin="green"][data-theme]:not(#_) body #app .cdp-l:last-child{border-bottom:0!important}
+html[data-skin="green"][data-theme]:not(#_) body #app .cdp-lt{font-size:15px!important;line-height:1.45!important}
+html[data-skin="green"][data-theme]:not(#_) body #app .cdp-stk small{font-size:13px!important}
+/* profile */
+html[data-skin="green"][data-theme]:not(#_) body #app .pf-sub{font-size:14px!important}
+html[data-skin="green"][data-theme]:not(#_) body #app .gst-l li{font-size:15px!important}
+html[data-skin="green"][data-theme]:not(#_) body #app .pf-h{font-size:17px!important;font-weight:800!important;letter-spacing:-.01em!important}
+html[data-skin="green"][data-theme]:not(#_) body #app .pf-row{min-height:52px!important}
+html[data-skin="green"][data-theme]:not(#_) body #app .pf-row>span{font-size:15px!important;color:var(--c-tx)!important;-webkit-text-fill-color:var(--c-tx)!important}
+html[data-skin="green"][data-theme]:not(#_) body #app a.pf-link{color:var(--c-tx)!important;-webkit-text-fill-color:var(--c-tx)!important}
+html[data-skin="green"][data-theme]:not(#_) body #app .pf-seg button{min-height:36px!important;padding:0 14px!important;font-size:13px!important}
+html[data-skin="green"][data-theme]:not(#_) body #app .pf-f span{font-size:13px!important}
+html[data-skin="green"][data-theme]:not(#_) body #app .pf-f input,html[data-skin="green"][data-theme]:not(#_) body #app .pf-ph input{font-size:16px!important}
+html[data-skin="green"][data-theme]:not(#_) body #app .pf-pill{font-size:13px!important;min-height:40px!important;border-radius:999px!important}
+html[data-skin="green"][data-theme]:not(#_) body #app .pf-out{border-radius:14px!important;color:var(--c-tx)!important;-webkit-text-fill-color:var(--c-tx)!important}
+html[data-skin="green"][data-theme]:not(#_) body #app .pf-link i{color:var(--c-mu)!important}
+html[data-skin="green"][data-theme]:not(#_) body #app :is(.pf-ver,.pf-note){font-size:13px!important}
+html[data-skin="green"][data-theme]:not(#_) body #app .cdp-meta{gap:6px!important;flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none}
+html[data-skin="green"][data-theme]:not(#_) body #app .cdp-meta span{padding:0 10px!important;white-space:nowrap!important;flex:none!important;min-height:36px!important}
+html[data-skin="green"][data-theme]:not(#_) body #app .pf-seg button:not(.on){color:var(--c-mu)!important;-webkit-text-fill-color:var(--c-mu)!important}
+/* motion for the new controls */
+html[data-skin="green"][data-theme]:not(#_) body #app :is(.bk,.lk,.shr,.cdp-more,.cdp-stk-b,.pf-seg button,.gst-go,.pf-save,.pf-out,.pf-del,.pf-pill,.pf-link,.wab){transition:transform 150ms var(--t-ease),background-color 150ms var(--t-ease),border-color 150ms var(--t-ease)!important}
+@media (hover:hover) and (pointer:fine){html[data-skin="green"][data-theme]:not(#_) body #app :is(.bk,.lk,.shr,.cdp-more,.cdp-stk-b,.gst-go,.pf-save,.pf-out,.pf-del,.pf-pill,.wab):hover{transform:translateY(-1px)!important}html[data-skin="green"][data-theme]:not(#_) body #app :is(.cdp-more,.pf-out,.pf-pill,.lk,.shr):hover{border-color:var(--c-tx)!important}}
+html[data-skin="green"][data-theme]:not(#_) body #app :is(.bk,.lk,.shr,.cdp-more,.cdp-stk-b,.pf-seg button,.gst-go,.pf-save,.pf-out,.pf-del,.pf-pill,.wab):active{transform:translateY(1px) scale(.985)!important;transition-duration:90ms!important}
+/* ===== TASTE v2 END ===== */
+
 
 /* GREEN-SKIN-HAND END */
 
